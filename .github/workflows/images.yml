@@ -34,7 +34,7 @@ jobs:
           - name: venus-web
             dockerfile: web/Dockerfile
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Image name
         id: name
         run: echo "image=ghcr.io/${GITHUB_REPOSITORY_themagnusv,,}/${{ matrix.name }}" >> "$GITHUB_OUTPUT"
