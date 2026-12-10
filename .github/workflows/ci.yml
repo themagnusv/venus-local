@@ -33,7 +33,7 @@ jobs:
         run: ./gradlew :server:app:installDist
       - name: Test reports
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-reports
           path: '**/build/reports/tests/'
