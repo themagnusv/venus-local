@@ -1,5 +1,5 @@
 # Build context: repository root.  docker build -f server/Dockerfile .
-FROM --platform=$BUILDPLATFORM eclipse-temurin:17-jdk AS build
+FROM --platform=$BUILDPLATFORM eclipse-temurin:24-jdk AS build
 WORKDIR /src
 ENV VENUS_SERVER_ONLY=1 GRADLE_OPTS="-Dorg.gradle.daemon=false"
 ARG GRADLE_JVM_ARGS="-Xmx512m -XX:MaxMetaspaceSize=512m -XX:+UseSerialGC -XX:ReservedCodeCacheSize=64m -XX:ActiveProcessorCount=1 -Dfile.encoding=UTF-8"
@@ -20,7 +20,7 @@ RUN ./gradlew --no-daemon -q \
     -Pkotlin.compiler.execution.strategy="$KOTLIN_COMPILER_EXECUTION_STRATEGY" \
     :server:app:installDist
 
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 # The source commit, shown on the server page; "dev" for local builds.
 ARG VENUS_VERSION=dev
 ENV VENUS_VERSION=$VENUS_VERSION
