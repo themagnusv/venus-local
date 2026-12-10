@@ -1,0 +1,29 @@
+.card {
+  background: var(--surface);
+  border-radius: var(--r-md);
+  box-shadow: var(--lift);
+  padding: 24px;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  min-height: 32px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 760px) {
+  .card {
+    padding: 16px;
+  }
+}

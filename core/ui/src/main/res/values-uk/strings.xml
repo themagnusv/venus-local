@@ -1,0 +1,62 @@
+<resources>
+    <string name="link_connecting">Підключення до батареї через Bluetooth…</string>
+    <string name="link_permission">Дозвольте Bluetooth, щоб застосунок міг змінювати налаштування батареї.</string>
+    <string name="link_permission_action">Дозволити</string>
+    <string name="link_radio_off">Увімкніть Bluetooth, щоб змінювати налаштування батареї.</string>
+    <string name="link_radio_action">Увімкнути</string>
+    <string name="link_not_found">Батарея не відповідає через Bluetooth. Підійдіть ближче та закрийте застосунок Marstek на всіх телефонах: батарея приймає лише одне підключення Bluetooth одночасно.</string>
+    <string name="link_failed">Не вдалося підключитися до батареї. Повторна спроба…</string>
+    <string name="offline">Батарея недоступна. Переконайтеся, що телефон підключено до тієї ж мережі Wi-Fi.</string>
+    <string name="device_removed">Цю батарею видалено.</string>
+
+    <string name="activity_standby">Очікування</string>
+    <string name="activity_charging">Заряджається</string>
+    <string name="activity_discharging">Розряджається</string>
+    <string name="activity_backup">Розряджається</string>
+    <string name="activity_sleeping">Сон</string>
+    <string name="activity_updating">Оновлення</string>
+    <string name="activity_bypass">Обхід</string>
+    <string name="activity_unknown">Підключення…</string>
+
+    <string name="mode_self_consumption">Самоспоживання</string>
+    <string name="mode_ai">AI-оптимізація</string>
+    <string name="mode_manual">Ручний</string>
+    <string name="mode_ups">ДБЖ (UPS)</string>
+    <string name="mode_passive">Дистанційне керування</string>
+    <string name="save">Зберегти</string>
+    <string name="connection_wifi">Підключено через Wi-Fi</string>
+    <string name="connection_wifi_off">Wi-Fi не відповідає</string>
+    <string name="connection_bluetooth">Зʼєднання Bluetooth</string>
+    <string name="connection_remote">Налаштування через Wi-Fi і домашній сервер</string>
+
+    <!-- Changes: progress and results, shown app-wide -->
+    <string name="change_mode_running">Перемикаю на «%1$s»…</string>
+    <string name="change_mode_done">Увімкнено режим «%1$s»</string>
+    <string name="change_rule_saving">Зберігаю правило…</string>
+    <string name="change_rule_deleting">Видаляю правило…</string>
+    <string name="change_run_starting">Запускаю…</string>
+    <string name="change_run_stopping">Зупиняю…</string>
+    <string name="change_clock_running">Встановлюю час…</string>
+    <string name="change_reset_running">Надсилаю скидання…</string>
+    <string name="change_failed">Не вдалося застосувати зміну. Спробуйте ще раз.</string>
+    <string name="change_mode_failed">Не вдалося змінити режим. Спробуйте ще раз.</string>
+    <string name="change_rule_saved">Правило збережено</string>
+    <string name="change_rule_deleted">Правило видалено</string>
+    <string name="change_rule_failed">Не вдалося зберегти правило. Спробуйте ще раз.</string>
+    <string name="change_run_stopped">Зупинено. Батарея повернулася до свого режиму.</string>
+    <string name="change_run_stop_failed">Не вдалося зупинити. Спробуйте ще раз.</string>
+    <string name="change_run_started">Розпочато. Коли час вийде, застосунок поверне батарею до її режиму.</string>
+    <string name="change_run_failed">Не вдалося почати. Спробуйте ще раз.</string>
+    <string name="change_setting_failed">Не вдалося змінити це налаштування. Спробуйте ще раз.</string>
+    <string name="change_error_bluetooth">Не вдалося звʼязатися з батареєю через Bluetooth. Підійдіть ближче та спробуйте ще раз.</string>
+    <string name="change_error_not_applied">Батарея не прийняла зміну.</string>
+    <string name="change_clock_done">Час встановлено</string>
+    <string name="change_reset_done">Команду скидання надіслано. Батарея перезапуститься.</string>
+    <string name="change_error_queued">Поки не вдається зв\'язатися з батареєю через Bluetooth. Вимкніть і ввімкніть батарею та тримайте застосунок відкритим: Bluetooth увімкнеться, щойно батарея стане доступною.</string>
+    <string name="change_firmware_running">Оновлюю прошивку батареї. Тримайте телефон поруч із батареєю та не закривайте застосунок.</string>
+    <string name="change_firmware_done">Прошивку оновлено</string>
+    <string name="change_firmware_failed_link">Оновлення зупинено: звʼязок Bluetooth втрачено. Батарея працює на поточній прошивці; спробуйте ще раз.</string>
+    <string name="change_firmware_failed_silent">Оновлення зупинено: батарея перестала відповідати. Вона працює на поточній прошивці; спробуйте ще раз.</string>
+    <string name="change_firmware_failed_refused">Батарея відхилила прошивку. Вона працює на поточній прошивці.</string>
+    <string name="change_firmware_failed_not_applied">Батарея перезапустилася, але досі працює на старій прошивці.</string>
+</resources>

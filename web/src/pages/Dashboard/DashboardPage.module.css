@@ -1,0 +1,38 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(380px, 430px) 1fr 1fr;
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+.block {
+  min-height: 300px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  opacity: 0.6;
+}
+
+.tall {
+  min-height: 460px;
+}
+
+.wide {
+  grid-column: span 2;
+  min-height: 460px;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+}

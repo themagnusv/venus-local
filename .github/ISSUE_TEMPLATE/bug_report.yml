@@ -1,0 +1,40 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: Part
+      multiple: true
+      options: [Android app, Server, Web UI, Home Assistant, Install / DNS]
+    validations:
+      required: true
+  - type: input
+    id: battery
+    attributes:
+      label: Battery and firmware
+      description: Model and Control (EMS) firmware, as shown in the app or web UI under battery details.
+      placeholder: Venus E 3.0, Control 148
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Venus Local version
+      description: App version (Settings › About) or server version (web UI › Server).
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant lines from `docker compose logs venus-local` or the web UI's live log. Remove anything you don't want public (addresses, ids).
+      render: text

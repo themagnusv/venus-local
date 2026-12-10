@@ -1,0 +1,25 @@
+<resources>
+    <string name="dashboard_grid">Grid</string>
+    <string name="dashboard_backup">Backup</string>
+    <string name="dashboard_solar">Solar</string>
+    <string name="dashboard_of_capacity">of %1$s kWh</string>
+    <string name="dashboard_mode">Mode</string>
+    <string name="dashboard_temperature">Temperature</string>
+    <string name="dashboard_settings">Settings</string>
+    <string name="dashboard_waiting">Looking for your battery…</string>
+    <string name="dashboard_waiting_long">The battery isn\'t answering yet</string>
+    <string name="dashboard_waiting_long_body">It may be restarting its Wi-Fi, which can take a few minutes. The app keeps trying over Wi-Fi and Bluetooth.</string>
+    <string name="dashboard_updated_ago">Updated %1$s ago</string>
+    <string name="dashboard_minutes">%1$d min</string>
+    <string name="dashboard_hours">%1$d h</string>
+    <string name="dashboard_time_left_reserve">Empty</string>
+    <string name="dashboard_hours_minutes">%1$d h %2$d min</string>
+    <string name="dashboard_time_until_reserve">≈ %1$s until empty</string>
+    <string name="dashboard_time_until_full">≈ %1$s until full</string>
+    <string name="dashboard_statistics">Statistics</string>
+    <string name="dashboard_statistics_desc">Energy, temperature, cells, signal and the live log</string>
+    <string name="dashboard_today">Today</string>
+    <string name="dashboard_total">In total</string>
+    <string name="dashboard_charged">Charged</string>
+    <string name="dashboard_discharged">Discharged</string>
+</resources>

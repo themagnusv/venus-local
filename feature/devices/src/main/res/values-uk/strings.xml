@@ -1,0 +1,42 @@
+<resources>
+    <string name="devices_title">Мої батареї</string>
+    <string name="devices_add">Додати батарею</string>
+    <string name="devices_online">У мережі</string>
+    <string name="devices_offline">Не в мережі</string>
+
+    <string name="add_title">Додати батарею</string>
+    <string name="add_none_title">Батарею поки не знайдено</string>
+    <string name="add_none_body">У цій мережі Wi-Fi жодна батарея не відповіла, і поблизу жодна не видна через Bluetooth. Переконайтеся, що батарея й телефон в одній мережі Wi-Fi, а на батареї ввімкнено Local API, або підійдіть ближче з увімкненим Bluetooth.</string>
+    <string name="add_search_again">Шукати знову</string>
+    <string name="add_already_added">Додано</string>
+    <string name="add_action">Додати</string>
+    <string name="add_manual_title">Ввести адресу вручну</string>
+    <string name="add_manual_hint">IP-адреса, напр. 192.168.0.111</string>
+    <string name="add_manual_action">Підключити</string>
+    <string name="add_manual_failed">За цією адресою батарея не відповіла.</string>
+    <string name="add_bluetooth_hint">Дозвольте Bluetooth, щоб також знаходити батареї поблизу, які не підключені до Wi-Fi.</string>
+    <string name="add_bluetooth_allow">Дозволити</string>
+    <string name="add_via_bluetooth">Лише Bluetooth</string>
+    <string name="devices_menu">Інші дії</string>
+    <string name="devices_rename">Перейменувати</string>
+    <string name="devices_remove">Видалити</string>
+    <string name="devices_rename_title">Перейменувати батарею</string>
+    <string name="devices_name">Назва</string>
+    <string name="devices_remove_title">Видалити %1$s?</string>
+    <string name="devices_remove_body">Застосунок забуде цю батарею. Сама батарея та її налаштування не зміняться, і ви зможете знову додати її будь-коли.</string>
+    <string name="save">Зберегти</string>
+    <string name="cancel">Скасувати</string>
+    <string name="devices_empty">Батарей поки немає</string>
+    <string name="add_searching_short">Шукаю батареї…</string>
+    <string name="add_found_count">Знайдено: %1$d</string>
+    <string name="add_none_body_hub">Домашній сервер ще не записав жодної батареї, і поблизу жодна не видна через Bluetooth. Перевірте, що батарея ввімкнена й підключена до вашого Wi-Fi, або підійдіть ближче з увімкненим Bluetooth.</string>
+    <string name="add_source_hub">Домашній сервер</string>
+    <string name="add_source_wifi">Мережа Wi-Fi</string>
+    <string name="add_source_bluetooth">Bluetooth поблизу</string>
+    <string name="add_via_hub">Домашній сервер</string>
+    <string name="add_via_wifi_short">Wi-Fi</string>
+    <string name="add_firmware">прошивка %1$s</string>
+    <string name="add_hub_title">Налаштувати домашній сервер</string>
+    <string name="add_hub_body">Він знаходить ваші батареї, нічого в них не питаючи, зберігає їхню історію і дає керувати ними через Wi-Fi.</string>
+    <string name="add_manual_desc">Один раз звертається до локального API батареї за цією адресою</string>
+</resources>

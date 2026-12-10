@@ -1,0 +1,1890 @@
+## VenusE3 on 0
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Mqtt
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt
+Bluetooth: Bluetooth, Mqtt (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 0, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Mqtt
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt
+Bluetooth: Bluetooth, Mqtt (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 147
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Mqtt
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt
+Bluetooth: Bluetooth, Mqtt (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 147, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Mqtt
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt
+Bluetooth: Bluetooth, Mqtt (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 1476
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Mqtt
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt
+Bluetooth: Bluetooth, Mqtt (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 1476, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Mqtt
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt
+Bluetooth: Bluetooth, Mqtt (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 148
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Mqtt
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt
+Bluetooth: Bluetooth, Mqtt (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 148, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Mqtt
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt
+Bluetooth: Bluetooth, Mqtt (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 149
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Mqtt
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt
+Bluetooth: Bluetooth, Mqtt (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 149, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Mqtt
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt
+Bluetooth: Bluetooth, Mqtt (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 150
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Wifi, Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt, Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Bluetooth, Mqtt, Wifi (write-only)
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 150, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Wifi, Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt, Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Bluetooth, Mqtt, Wifi (write-only)
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 151
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Wifi, Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt, Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Bluetooth, Mqtt, Wifi (write-only)
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 151, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Wifi, Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt, Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Bluetooth, Mqtt, Wifi (write-only)
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 1511
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Wifi, Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt, Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Bluetooth, Mqtt, Wifi (write-only)
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 1511, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Wifi, Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt, Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Bluetooth, Mqtt, Wifi (write-only)
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 401
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Wifi, Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt, Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Bluetooth, Mqtt, Wifi (write-only)
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 401, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Wifi, Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt, Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Bluetooth, Mqtt, Wifi (write-only)
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 160
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Wifi, Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt, Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Bluetooth, Mqtt, Wifi (write-only)
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE3 on 160, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt
+ModeManual: Wifi, Bluetooth, Mqtt
+ModeAi: Wifi, Mqtt
+ModeUps: Wifi, Bluetooth, Mqtt
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt
+DepthOfDischarge: Bluetooth, Mqtt, Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt
+PowerClass: Bluetooth, Mqtt, Wifi (write-only)
+BackupPower: Bluetooth, Mqtt
+LedLight: Bluetooth, Mqtt, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+LocalApi: Bluetooth, Mqtt
+Clock: Bluetooth (write-only), Mqtt (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt
+WifiSetup: Bluetooth (write-only)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 0
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth
+Bluetooth: Bluetooth
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 0, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 147
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth
+Bluetooth: Bluetooth
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 147, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 1476
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth
+Bluetooth: Bluetooth
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 1476, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 148
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth
+Bluetooth: Bluetooth
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 148, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 149
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth
+Bluetooth: Bluetooth
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 149, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 150
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi, Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 150, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 151
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi, Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 151, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 1511
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi, Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 1511, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 401
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi, Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 401, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 160
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi, Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusA on 160, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 0
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth
+Bluetooth: Bluetooth
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 0, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 147
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth
+Bluetooth: Bluetooth
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 147, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 1476
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth
+Bluetooth: Bluetooth
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 1476, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 148
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth
+Bluetooth: Bluetooth
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 148, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 149
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth
+Bluetooth: Bluetooth
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 149, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 150
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi, Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 150, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 151
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi, Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 151, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 1511
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi, Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 1511, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 401
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi, Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 401, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 160
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi, Bluetooth
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Bluetooth, Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+PeakShaving: Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+FirmwareUpdate: Bluetooth (write-only)
+## VenusD on 160, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Bluetooth, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Bluetooth, Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+PeakShaving: Mqtt (untested), Bluetooth (write-only)
+GridTargetOffset: Bluetooth
+SurplusFeedIn: Bluetooth, Mqtt (untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only), Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+FirmwareUpdate: Bluetooth (write-only)
+## VenusE on 0
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+Bluetooth: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+## VenusE on 0, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+## VenusE on 147
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+Bluetooth: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+## VenusE on 147, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+## VenusE on 1476
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+Bluetooth: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+## VenusE on 1476, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+## VenusE on 148
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+Bluetooth: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+## VenusE on 148, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+## VenusE on 149
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Bluetooth (write-only)
+BackupPower: Bluetooth
+Bluetooth: Bluetooth
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+DeviceDetails: Wifi, Bluetooth
+## VenusE on 149, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Mqtt (untested)
+Bluetooth: Bluetooth, Mqtt (write-only, untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+## VenusE on 150
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi, Bluetooth
+## VenusE on 150, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+## VenusE on 151
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi, Bluetooth
+## VenusE on 151, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+## VenusE on 1511
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi, Bluetooth
+## VenusE on 1511, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+## VenusE on 401
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi, Bluetooth
+## VenusE on 401, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+## VenusE on 160
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth
+ModeManual: Wifi, Bluetooth
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth
+DepthOfDischarge: Bluetooth, Wifi (write-only)
+MaxChargePower: Bluetooth
+MaxDischargePower: Bluetooth
+PowerClass: Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth
+LedLight: Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only)
+LocalApi: Bluetooth
+Clock: Bluetooth (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi, Bluetooth
+## VenusE on 160, untested routes shown
+Status: Wifi, Bluetooth
+ModeSelfConsumption: Wifi, Bluetooth, Mqtt (untested)
+ModeManual: Wifi, Bluetooth, Mqtt (untested)
+ModeAi: Wifi, Mqtt (untested)
+ModeUps: Wifi, Mqtt (untested)
+ModePassive: Wifi (write-only)
+Schedule: Bluetooth, Mqtt (untested)
+DepthOfDischarge: Bluetooth, Mqtt (untested), Wifi (write-only)
+MaxChargePower: Bluetooth, Mqtt (untested)
+MaxDischargePower: Bluetooth
+PowerClass: Mqtt (untested), Wifi (write-only), Bluetooth (write-only)
+BackupPower: Bluetooth, Mqtt (untested)
+LedLight: Mqtt (untested), Wifi (write-only)
+Bluetooth: Bluetooth, Wifi (write-only), Mqtt (write-only, untested)
+LocalApi: Bluetooth, Mqtt (untested)
+Clock: Bluetooth (write-only), Mqtt (write-only, untested)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi, Bluetooth, Mqtt (untested)
+## VenusC on 0
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 0, untested routes shown
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 147
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 147, untested routes shown
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 1476
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 1476, untested routes shown
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 148
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 148, untested routes shown
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 149
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 149, untested routes shown
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModePassive: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 150
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+DepthOfDischarge: Wifi (write-only)
+PowerClass: Wifi (write-only)
+LedLight: Wifi (write-only)
+Bluetooth: Wifi (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 150, untested routes shown
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+DepthOfDischarge: Wifi (write-only)
+PowerClass: Wifi (write-only)
+LedLight: Wifi (write-only)
+Bluetooth: Wifi (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 151
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+DepthOfDischarge: Wifi (write-only)
+PowerClass: Wifi (write-only)
+LedLight: Wifi (write-only)
+Bluetooth: Wifi (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 151, untested routes shown
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+DepthOfDischarge: Wifi (write-only)
+PowerClass: Wifi (write-only)
+LedLight: Wifi (write-only)
+Bluetooth: Wifi (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 1511
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+DepthOfDischarge: Wifi (write-only)
+PowerClass: Wifi (write-only)
+LedLight: Wifi (write-only)
+Bluetooth: Wifi (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 1511, untested routes shown
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+DepthOfDischarge: Wifi (write-only)
+PowerClass: Wifi (write-only)
+LedLight: Wifi (write-only)
+Bluetooth: Wifi (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 401
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+DepthOfDischarge: Wifi (write-only)
+PowerClass: Wifi (write-only)
+LedLight: Wifi (write-only)
+Bluetooth: Wifi (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 401, untested routes shown
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+DepthOfDischarge: Wifi (write-only)
+PowerClass: Wifi (write-only)
+LedLight: Wifi (write-only)
+Bluetooth: Wifi (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 160
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+DepthOfDischarge: Wifi (write-only)
+PowerClass: Wifi (write-only)
+LedLight: Wifi (write-only)
+Bluetooth: Wifi (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi
+## VenusC on 160, untested routes shown
+Status: Wifi
+ModeSelfConsumption: Wifi
+ModeManual: Wifi
+ModeAi: Wifi
+ModeUps: Wifi
+ModePassive: Wifi (write-only)
+DepthOfDischarge: Wifi (write-only)
+PowerClass: Wifi (write-only)
+LedLight: Wifi (write-only)
+Bluetooth: Wifi (write-only)
+FactoryReset: Wifi (write-only)
+DeviceDetails: Wifi

@@ -1,0 +1,12 @@
+<resources>
+    <string name="unit_w">Вт</string>
+    <string name="unit_kw">кВт</string>
+    <string name="unit_wh">Вт·год</string>
+    <string name="unit_kwh">кВт·год</string>
+    <string name="unit_v">В</string>
+    <string name="unit_mv">мВ</string>
+    <string name="unit_a">А</string>
+    <string name="unit_celsius">°C</string>
+    <string name="unit_dbm">дБм</string>
+    <string name="unit_percent">%</string>
+</resources>

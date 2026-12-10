@@ -1,0 +1,147 @@
+## VenusE3 on 148
+BackupPower off: cd=11,bc=0 -> ok
+BackupPower on: cd=11,bc=1 -> ok
+Bluetooth off: cd=55,adv=0 -> ok
+Bluetooth on: cd=55,adv=1 -> ok
+DepthOfDischarge 59: cd=56,dod=59 -> ok
+LedLight off: cd=59,led=0 -> ok
+LedLight on: cd=59,led=1 -> ok
+LocalApi off: cd=30,api=0,port=30000 -> ok
+LocalApi on: cd=30,api=1,port=30000 -> ok
+LocalApiPort 33279: cd=30,api=1,port=33279 -> ok
+MaxChargePower 1250: cd=16,cp=1250 -> ok
+PowerClass 600: cd=15,vs=600 -> ok
+PowerClass 800: cd=15,vs=800 -> ok
+PowerClass 2500: cd=15,vs=2500 -> ok
+UpsChargePower 1300: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=1 -> ok
+mode SelfConsumption: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=0 | cd=2,md=0 -> ok
+mode AiOptimization: cd=2,md=5,nl=1 -> ok
+mode Manual: cd=2,md=1 -> ok
+mode Ups: cd=2,md=1 | cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=1 -> ok
+rule save: cd=3,md=1,nm=1,bt=02:05,et=03:45,wk=17,vv=800,as=1 -> ok
+rule delete: cd=3,md=1,nm=1,bt=00:00,et=00:00,wk=0,vv=0,as=0 -> ok
+clock: cd=4,yy=2026,mm=11,rr=29,hh=9,mn=5 -> ok
+## VenusE3 on 151
+BackupPower off: cd=11,bc=0 -> ok
+BackupPower on: cd=11,bc=1 -> ok
+Bluetooth off: cd=55,adv=0 -> ok
+Bluetooth on: cd=55,adv=1 -> ok
+DepthOfDischarge 59: cd=56,dod=59 -> ok
+LedLight off: cd=59,led=0 -> ok
+LedLight on: cd=59,led=1 -> ok
+LocalApi off: cd=30,api=0,port=30000 -> ok
+LocalApi on: cd=30,api=1,port=30000 -> ok
+LocalApiPort 33279: cd=30,api=1,port=33279 -> ok
+MaxChargePower 1250: cd=16,cp=1250 -> ok
+PowerClass 600: cd=15,vs=600 -> ok
+PowerClass 800: cd=15,vs=800 -> ok
+PowerClass 2500: cd=15,vs=2500 -> ok
+UpsChargePower 1300: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=1 -> ok
+mode SelfConsumption: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=0 | cd=2,md=0 -> ok
+mode AiOptimization: cd=2,md=5,nl=1 -> ok
+mode Manual: cd=2,md=1 -> ok
+mode Ups: cd=2,md=1 | cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=1 -> ok
+rule save: cd=3,md=1,nm=1,bt=02:05,et=03:45,wk=17,vv=800,as=1 -> ok
+rule delete: cd=3,md=1,nm=1,bt=00:00,et=00:00,wk=0,vv=0,as=0 -> ok
+clock: cd=4,yy=2026,mm=11,rr=29,hh=9,mn=5 -> ok
+## VenusE3 on 401
+BackupPower off: cd=11,bc=0 -> ok
+BackupPower on: cd=11,bc=1 -> ok
+Bluetooth off: cd=55,adv=0 -> ok
+Bluetooth on: cd=55,adv=1 -> ok
+DepthOfDischarge 59: cd=56,dod=59 -> ok
+LedLight off: cd=59,led=0 -> ok
+LedLight on: cd=59,led=1 -> ok
+LocalApi off: cd=30,api=0,port=30000 -> ok
+LocalApi on: cd=30,api=1,port=30000 -> ok
+LocalApiPort 33279: cd=30,api=1,port=33279 -> ok
+MaxChargePower 1250: cd=16,cp=1250 -> ok
+PowerClass 600: cd=15,vs=600 -> ok
+PowerClass 800: cd=15,vs=800 -> ok
+PowerClass 2500: cd=15,vs=2500 -> ok
+UpsChargePower 1300: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=1 -> ok
+mode SelfConsumption: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=0 | cd=2,md=0 -> ok
+mode AiOptimization: cd=2,md=5,nl=1 -> ok
+mode Manual: cd=2,md=1 -> ok
+mode Ups: cd=2,md=1 | cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=1 -> ok
+rule save: cd=3,md=1,nm=1,bt=02:05,et=03:45,wk=17,vv=800,as=1 -> ok
+rule delete: cd=3,md=1,nm=1,bt=00:00,et=00:00,wk=0,vv=0,as=0 -> ok
+clock: cd=4,yy=2026,mm=11,rr=29,hh=9,mn=5 -> ok
+## VenusD on 151, untested routes shown
+BackupPower off: cd=11,bc=0 -> ok
+BackupPower on: cd=11,bc=1 -> ok
+Bluetooth off: cd=55,adv=0 -> ok
+Bluetooth on: cd=55,adv=1 -> ok
+DepthOfDischarge 59: cd=56,dod=59 -> ok
+LedLight off: cd=59,led=0 -> ok
+LedLight on: cd=59,led=1 -> ok
+LocalApi off: cd=30,api=0,port=30000 -> ok
+LocalApi on: cd=30,api=1,port=30000 -> ok
+LocalApiPort 33279: cd=30,api=1,port=33279 -> ok
+MaxChargePower 1250: cd=16,cp=1250 -> ok
+PeakShaving off: cd=63,as=0 -> ok
+PeakShaving on: cd=63,as=1,vv=600 -> ok
+PeakShavingLimit 1250: cd=63,as=1,vv=1250 -> ok
+PowerClass 800: cd=15,vs=800 -> ok
+PowerClass 2200: cd=15,vs=2200 -> ok
+PowerClass 2500: cd=15,vs=2500 -> ok
+SurplusFeedIn off: cd=43,full_d=0 -> ok
+SurplusFeedIn on: cd=43,full_d=1 -> ok
+UpsChargePower 1300: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=1 -> ok
+mode SelfConsumption: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=0 | cd=2,md=0 -> ok
+mode AiOptimization: cd=2,md=5,nl=1 -> ok
+mode Manual: cd=2,md=1 -> ok
+mode Ups: cd=2,md=1 | cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=1 -> ok
+rule save: cd=3,md=1,nm=1,bt=02:05,et=03:45,wk=17,vv=800,as=1 -> ok
+rule delete: cd=3,md=1,nm=1,bt=00:00,et=00:00,wk=0,vv=0,as=0 -> ok
+clock: cd=4,yy=2026,mm=11,rr=29,hh=9,mn=5 -> ok
+## VenusA on 151, untested routes shown
+BackupPower off: cd=11,bc=0 -> ok
+BackupPower on: cd=11,bc=1 -> ok
+Bluetooth off: cd=55,adv=0 -> ok
+Bluetooth on: cd=55,adv=1 -> ok
+DepthOfDischarge 59: cd=56,dod=59 -> ok
+LedLight off: cd=59,led=0 -> ok
+LedLight on: cd=59,led=1 -> ok
+LocalApi off: cd=30,api=0,port=30000 -> ok
+LocalApi on: cd=30,api=1,port=30000 -> ok
+LocalApiPort 33279: cd=30,api=1,port=33279 -> ok
+MaxChargePower 750: cd=16,cp=750 -> ok
+PeakShaving off: cd=63,as=0 -> ok
+PeakShaving on: cd=63,as=1,vv=600 -> ok
+PeakShavingLimit 750: cd=63,as=1,vv=750 -> ok
+PowerClass 800: cd=15,vs=800 -> ok
+PowerClass 1200: cd=15,vs=1200 -> ok
+PowerClass 1500: cd=15,vs=1500 -> ok
+SurplusFeedIn off: cd=43,full_d=0 -> ok
+SurplusFeedIn on: cd=43,full_d=1 -> ok
+UpsChargePower 800: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-800,as=1 -> ok
+mode SelfConsumption: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-800,as=0 | cd=2,md=0 -> ok
+mode AiOptimization: cd=2,md=5,nl=1 -> ok
+mode Manual: cd=2,md=1 -> ok
+mode Ups: cd=2,md=1 | cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-800,as=1 -> ok
+rule save: cd=3,md=1,nm=1,bt=02:05,et=03:45,wk=17,vv=800,as=1 -> ok
+rule delete: cd=3,md=1,nm=1,bt=00:00,et=00:00,wk=0,vv=0,as=0 -> ok
+clock: cd=4,yy=2026,mm=11,rr=29,hh=9,mn=5 -> ok
+## VenusE on 151, untested routes shown
+BackupPower off: cd=11,bc=0 -> ok
+BackupPower on: cd=11,bc=1 -> ok
+Bluetooth off: cd=55,adv=0 -> ok
+Bluetooth on: cd=55,adv=1 -> ok
+DepthOfDischarge 60: cd=56,dod=60 -> ok
+LedLight off: cd=59,led=0 -> ok
+LedLight on: cd=59,led=1 -> ok
+LocalApi off: cd=30,api=0,port=30000 -> ok
+LocalApi on: cd=30,api=1,port=30000 -> ok
+LocalApiPort 33279: cd=30,api=1,port=33279 -> ok
+MaxChargePower 1250: cd=16,cp=1250 -> ok
+PowerClass 800: cd=15,vs=800 -> ok
+PowerClass 2500: cd=15,vs=2500 -> ok
+UpsChargePower 1300: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=1 -> ok
+mode SelfConsumption: cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=0 | cd=2,md=0 -> ok
+mode AiOptimization: cd=2,md=5,nl=1 -> ok
+mode Manual: cd=2,md=1 -> ok
+mode Ups: cd=2,md=1 | cd=3,md=1,nm=9,bt=00:00,et=23:59,wk=127,vv=-1300,as=1 -> ok
+rule save: cd=3,md=1,nm=1,bt=02:05,et=03:45,wk=17,vv=800,as=1 -> ok
+rule delete: cd=3,md=1,nm=1,bt=00:00,et=00:00,wk=0,vv=0,as=0 -> ok
+clock: cd=4,yy=2026,mm=11,rr=29,hh=9,mn=5 -> ok

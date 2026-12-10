@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Статистика</string>
+    <string name="stats_day">День</string>
+    <string name="stats_month">Місяць</string>
+    <string name="stats_year">Рік</string>
+    <string name="stats_total">Усього</string>
+    <string name="stats_previous">Попередній</string>
+    <string name="stats_next">Наступний</string>
+    <string name="stats_charged">Заряджено з мережі</string>
+    <string name="stats_delivered">Віддано</string>
+    <string name="stats_energy_chart">Енергія</string>
+    <string name="stats_chart_hint">Над лінією: заряджено з мережі. Під лінією: віддано в будинок і в резервну розетку.</string>
+    <string name="stats_charge_chart">Рівень заряду</string>
+
+    <string name="signal_title">Історія сигналу Wi-Fi</string>
+    <string name="signal_latest">Останній</string>
+    <string name="signal_average">Середній</string>
+    <string name="signal_weakest">Найслабший</string>
+    <string name="signal_excellent">Відмінний</string>
+    <string name="signal_good">Добрий</string>
+    <string name="signal_fair">Слабкий</string>
+    <string name="signal_poor">Поганий</string>
+    <string name="signal_empty">Поки немає вимірювань сигналу. Домашній сервер записує їх кожні кілька хвилин.</string>
+    <string name="signal_explain">Через слабкий або нестабільний сигнал батарея випадає з Wi-Fi. Якщо він часто нижчий за «Добрий», перемістіть роутер або додайте точку доступу ближче до батареї.</string>
+
+    <string name="hub_title">Домашній сервер</string>
+    <string name="hub_intro">Статистика та історія надходять із сервера Venus Local у вашій домашній мережі, який записує дані батареї цілодобово. Вкажіть його адресу.</string>
+    <string name="hub_address">Адреса сервера</string>
+    <string name="hub_token">Пароль</string>
+    <string name="hub_token_hint">Той, що обрано у вебсторінці</string>
+    <string name="hub_save">Перевірити й зберегти</string>
+    <string name="hub_remove">Забути цей сервер</string>
+    <string name="hub_connected">Підключено. Сервер записує батарей: %d.</string>
+    <string name="hub_where">Адреса: IP сервера і порт 8080, наприклад 192.168.0.132:8080. Як запустити його в Docker, див. server/README.md.</string>
+    <string name="hub_missing_title">Домашнього сервера ще немає</string>
+    <string name="hub_missing_body">Історію записує сервер Venus Local у вашій мережі. Налаштуйте його один раз, і статистика з\'явиться тут.</string>
+    <string name="hub_setup_action">Налаштувати сервер</string>
+    <string name="hub_failed_title">Не вдається зв\'язатися із сервером</string>
+    <string name="hub_failed_body">Перевірте, що він працює, а телефон підключений до домашньої мережі.</string>
+    <string name="hub_retry">Спробувати ще</string>
+    <string name="hub_search">Шукати в мережі</string>
+    <string name="hub_searching">Шукаю сервер…</string>
+    <string name="hub_search_none">У цій мережі сервер не знайдено. Перевірте, що він запущений, або введіть адресу.</string>
+    <string name="hub_search_no_wifi">Підключіть телефон до Wi-Fi, щоб шукати.</string>
+    <string name="hub_found">Знайдено</string>
+
+    <string name="range_day">24 години</string>
+    <string name="range_week">7 днів</string>
+    <string name="range_month">30 днів</string>
+    <string name="history_empty">За цей період ще нічого не записано.</string>
+
+    <string name="page_energy">Енергія</string>
+    <string name="page_energy_detail">Віддано %1$s</string>
+    <string name="page_power">Заряд і потужність</string>
+    <string name="page_temperature">Температура</string>
+    <string name="page_temperature_detail">Силові ключі %1$s</string>
+    <string name="page_cells">Комірки батареї</string>
+    <string name="page_cells_detail">%1$d комірок · %2$s</string>
+    <string name="page_signal">Сигнал Wi-Fi</string>
+    <string name="page_events">Події</string>
+    <string name="page_events_unit">за 24 год</string>
+
+    <string name="stats_where_title">Куди пішла енергія</string>
+    <string name="stats_to_backup">Резервна розетка</string>
+    <string name="stats_to_grid">Будинок / підключення до мережі</string>
+
+    <string name="power_chart">Потужність</string>
+    <string name="power_battery">Батарея (+ заряд)</string>
+    <string name="power_grid">Підключення до мережі</string>
+    <string name="power_backup">Резервна розетка</string>
+    <string name="power_lowest_charge">Найнижчий заряд</string>
+    <string name="power_highest_charge">Найвищий заряд</string>
+    <string name="power_hint">Батарея вище нуля: заряджається, нижче: розряджається. Підключення до мережі вище нуля: батарея живить будинок, нижче: бере з мережі.</string>
+    <string name="power_peak_charge">Найшвидший заряд</string>
+    <string name="power_peak_discharge">Найшвидший розряд</string>
+    <string name="power_backup_average">Середнє навантаження резервної розетки</string>
+
+    <string name="temp_chart">Температура</string>
+    <string name="temp_battery">Комірки (найтепліша)</string>
+    <string name="temp_cells">Комірки</string>
+    <string name="temp_mosfet">Силові ключі</string>
+    <string name="temp_bms">Плата BMS</string>
+    <string name="temp_lowest">Найнижча</string>
+    <string name="temp_average">Середня</string>
+    <string name="temp_highest">Найвища</string>
+    <string name="temp_sensors">Датчики зараз</string>
+    <string name="temp_sensor">Датчик комірок %1$d</string>
+    <string name="temp_explain">Комірки LiFePO4 найкраще почуваються між 15 і 35 °C. Нижче 0 °C батарея не заряджається; силові ключі під навантаженням гріються сильніше, це нормально.</string>
+
+    <string name="cells_empty">Поки немає даних комірок. Домашній сервер читає BMS батареї кожні 5 хвилин.</string>
+    <string name="cells_spread">Різниця</string>
+    <string name="cells_pack">Напруга батареї</string>
+    <string name="cells_now">%1$d комірок · %2$s</string>
+    <string name="cells_just_now">щойно</string>
+    <string name="cells_minutes_ago">%1$d хв тому</string>
+    <string name="cells_range_chart">Найвища і найнижча комірка</string>
+    <string name="cells_highest">Найвища комірка</string>
+    <string name="cells_lowest">Найнижча комірка</string>
+    <string name="cells_spread_chart">Різниця між комірками</string>
+    <string name="cells_current_chart">Струм</string>
+    <string name="cells_current">Струм (+ заряд)</string>
+    <string name="cells_bms">BMS</string>
+    <string name="cells_soc">Заряд (BMS)</string>
+    <string name="cells_charge_voltage">Заряджає до</string>
+    <string name="cells_capacity">Ємність</string>
+    <string name="cells_average">Середня комірка</string>
+    <string name="cells_error">Код помилки</string>
+    <string name="cells_warning">Код попередження</string>
+    <string name="cells_explain">Система керування батареєю (BMS) вирівнює комірки наприкінці кожного заряджання. Невелика різниця — це норма, і вона більшає біля повного заряду, біля розряду та під великим струмом. Варто зважати, якщо різниця тримається понад 100 мВ посередині діапазону або росте тиждень за тижнем.</string>
+
+    <string name="events_none">Подій ще немає.</string>
+    <string name="events_none_short">Нічого нового</string>
+    <string name="events_incidents">Збої батареї</string>
+    <string name="events_alerts">Сповіщення</string>
+
+    <string name="log_title">Живий журнал</string>
+    <string name="log_row_desc">MQTT, домашній сервер і запити застосунку в реальному часі</string>
+    <string name="log_mqtt">MQTT</string>
+    <string name="log_http">Хмара</string>
+    <string name="log_hub">Сервер</string>
+    <string name="log_app">Застосунок</string>
+    <string name="log_search">Пошук</string>
+    <string name="log_search_hint">Фільтр, наприклад cd=14</string>
+    <string name="log_pause">Пауза</string>
+    <string name="log_resume">Продовжити</string>
+    <string name="log_clear">Очистити</string>
+    <string name="log_latest">Найновіші</string>
+    <string name="log_empty">Чекаю на рядки…</string>
+    <string name="log_hub_error">Журнал сервера недоступний: %1$s</string>
+    <string name="log_to_battery">до батареї</string>
+    <string name="log_from_battery">від батареї</string>
+    <string name="cells_view_voltage">Напруга</string>
+    <string name="cells_view_difference">Від середньої</string>
+    <string name="cells_max_short">Найвища</string>
+    <string name="cells_min_short">Найнижча</string>
+    <string name="cells_avg_short">Середня</string>
+    <string name="cells_grid_hint">Кожна смужка показує, наскільки комірка відходить від середнього: ліворуч — нижче, праворуч — вище, край — 50 мВ. Фіолетовий — норма, жовтий — комірка відстає чи випереджає, червоний — розбалансування.</string>
+    <string name="cells_balance_good">Комірки збалансовані</string>
+    <string name="cells_balance_watch">Комірки розходяться: варто стежити</string>
+    <string name="cells_balance_off">Комірки розбалансовані</string>
+    <string name="cells_balance_detail">%1$d мВ між найвищою та найнижчою коміркою.</string>
+    <string name="cells_limit_mid">Посередині діапазону заряду нормально до %1$d мВ.</string>
+    <string name="cells_limit_edge">Біля повного заряду, біля розряду чи під великим струмом нормально до %1$d мВ.</string>
+</resources>

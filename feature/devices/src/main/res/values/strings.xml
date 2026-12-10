@@ -1,0 +1,42 @@
+<resources>
+    <string name="devices_title">My batteries</string>
+    <string name="devices_add">Add battery</string>
+    <string name="devices_online">Online</string>
+    <string name="devices_offline">Offline</string>
+
+    <string name="add_title">Add battery</string>
+    <string name="add_none_title">No battery found yet</string>
+    <string name="add_none_body">No battery answered on this Wi-Fi network and none is advertising over Bluetooth nearby. Make sure the battery and this phone are on the same Wi-Fi with the battery\'s Local API on, or come closer with Bluetooth on.</string>
+    <string name="add_search_again">Search again</string>
+    <string name="add_already_added">Added</string>
+    <string name="add_action">Add</string>
+    <string name="add_manual_title">Enter address manually</string>
+    <string name="add_manual_hint">IP address, e.g. 192.168.0.111</string>
+    <string name="add_manual_action">Connect</string>
+    <string name="add_manual_failed">No battery answered at that address.</string>
+    <string name="add_bluetooth_hint">Allow Bluetooth to also find batteries nearby that aren\'t on Wi-Fi.</string>
+    <string name="add_bluetooth_allow">Allow</string>
+    <string name="add_via_bluetooth">Bluetooth only</string>
+    <string name="devices_menu">More options</string>
+    <string name="devices_rename">Rename</string>
+    <string name="devices_remove">Remove</string>
+    <string name="devices_rename_title">Rename battery</string>
+    <string name="devices_name">Name</string>
+    <string name="devices_remove_title">Remove %1$s?</string>
+    <string name="devices_remove_body">The app forgets this battery. The battery itself and its settings are not changed, and you can add it again any time.</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="devices_empty">No batteries yet</string>
+    <string name="add_searching_short">Looking for batteries…</string>
+    <string name="add_found_count">Found: %1$d</string>
+    <string name="add_none_body_hub">The home server hasn\'t recorded a battery yet, and none is advertising over Bluetooth nearby. Check that the battery is on and connected to your Wi-Fi, or come closer to it with Bluetooth on.</string>
+    <string name="add_source_hub">Home server</string>
+    <string name="add_source_wifi">Wi-Fi network</string>
+    <string name="add_source_bluetooth">Bluetooth nearby</string>
+    <string name="add_via_hub">Home server</string>
+    <string name="add_via_wifi_short">Wi-Fi</string>
+    <string name="add_firmware">firmware %1$s</string>
+    <string name="add_hub_title">Set up the home server</string>
+    <string name="add_hub_body">It finds your batteries without asking them anything, keeps their history and lets you control them over Wi-Fi.</string>
+    <string name="add_manual_desc">Asks the battery\'s local API at that address, once</string>
+</resources>

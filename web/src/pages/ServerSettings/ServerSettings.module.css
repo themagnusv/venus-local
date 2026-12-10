@@ -1,0 +1,175 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.placeholder {
+  height: 160px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  opacity: 0.6;
+}
+
+/* ---- label / value rows (as the Server page) ---- */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.rows div + div {
+  border-top: 1px solid var(--raise);
+}
+
+.rows dt {
+  color: var(--text-2);
+}
+
+.rows dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* ---- password ---- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.field {
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--field-line);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+.field[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.done {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.done svg {
+  color: var(--green);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--red-soft);
+}
+
+.error svg {
+  flex: none;
+  color: var(--red);
+}
+
+.env {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+/* ---- raw logs, support, about ---- */
+
+/* The choices wrap on a narrow phone; the spinner has its own slot, so nothing moves while saving. */
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.below {
+  margin-top: 16px;
+}
+
+.choices {
+  min-width: 0;
+}
+
+.choices > [role="group"] {
+  width: fit-content;
+  flex-wrap: wrap;
+}
+
+.spinSlot {
+  display: flex;
+  flex: none;
+  width: 16px;
+}
+
+.link {
+  color: var(--cyan);
+  font-weight: 550;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.note {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+@media (max-width: 1100px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}

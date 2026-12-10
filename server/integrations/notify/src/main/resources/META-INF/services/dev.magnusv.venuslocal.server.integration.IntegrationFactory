@@ -1,0 +1,4 @@
+dev.magnusv.venuslocal.server.integrations.notify.NtfyFactory
+dev.magnusv.venuslocal.server.integrations.notify.HomeAssistantWebhookFactory
+dev.magnusv.venuslocal.server.integrations.notify.TelegramFactory
+dev.magnusv.venuslocal.server.integrations.notify.PushoverFactory

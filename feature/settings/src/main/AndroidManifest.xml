@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Listing nearby networks for the battery's Wi-Fi setup. Never used for location. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission
+        android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation" />
+    <!-- ACCESS_FINE_LOCATION (needed for Wi-Fi scans up to Android 12) is declared in the app manifest,
+         which merges it with the Bluetooth module's narrower declaration. -->
+</manifest>

@@ -1,0 +1,67 @@
+/* DESIGN.md as CSS: the web's tokens. Colour means something; change it there first. */
+:root {
+  --night: #07090c;
+  --rail: #0b0e12;
+  --surface: #14171c;
+  --raise: #1c2027;
+  --highest: #262b33;
+  --line: #2e343d;
+  /* An input's edge: 3:1 against its card in either theme. */
+  --field-line: #2e343d;
+  --text: #f2f4f7;
+  --text-2: #9aa3ae;
+  --text-3: #7e8794;
+  --cyan: #3dd6d0;
+  --cyan-dim: #1f6f6c;
+  --on-cyan: #06211f;
+  /* Text on a coloured chip (green, amber, …). */
+  --on-act: #08110c;
+  --green: #4cd787;
+  --amber: #ffb547;
+  --red: #ff6b6b;
+  --red-soft: #ffc2c2;
+  --violet: #a78bfa;
+  --slate: #7fa3c6;
+
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-pill: 999px;
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.45), 0 6px 18px -6px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --page: 32px;
+  --gap: 16px;
+
+  /* What the battery is doing, set per battery card: green charging, amber supplying, cyan holding. */
+  --act: var(--cyan);
+}
+
+/*
+ * The light theme: the dark one inverted (DESIGN.md), every colour darkened until text in it reads on
+ * white (4.5:1 or more); surfaces lift with a soft shadow instead of a lighter tone.
+ */
+:root[data-theme="light"] {
+  --night: #f3f5f7;
+  --rail: #eceff2;
+  --surface: #ffffff;
+  --raise: #eef1f4;
+  --highest: #e1e5ea;
+  --line: #d3d9e0;
+  --field-line: #8a939e;
+  --text: #11151a;
+  --text-2: #4b5562;
+  --text-3: #5f6874;
+  --cyan: #077571;
+  --cyan-dim: #a9e2de;
+  --on-cyan: #ffffff;
+  --on-act: #ffffff;
+  --green: #17773f;
+  --amber: #9c5800;
+  --red: #cc3333;
+  --red-soft: #a12a2a;
+  --violet: #6a4bd0;
+  --slate: #48698b;
+  --lift: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 18px -6px rgba(16, 24, 40, 0.14);
+  color-scheme: light;
+}

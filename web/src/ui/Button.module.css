@@ -1,0 +1,90 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 16px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s, filter 0.15s, transform 0.1s;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.primary {
+  background: var(--cyan);
+  color: var(--on-cyan);
+}
+
+.primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.primary:disabled {
+  background: var(--raise);
+  color: var(--text-3);
+  cursor: not-allowed;
+}
+
+.ghost,
+.quiet,
+.danger {
+  background: transparent;
+  padding: 8px 12px;
+}
+
+.ghost {
+  color: var(--cyan);
+}
+
+.ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--cyan) 8%, transparent);
+}
+
+.quiet {
+  color: var(--text-2);
+}
+
+.quiet:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--raise);
+}
+
+.danger {
+  color: var(--red);
+}
+
+.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--red) 8%, transparent);
+}
+
+.ghost:disabled,
+.quiet:disabled,
+.danger:disabled {
+  color: var(--text-3);
+  cursor: not-allowed;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hidden {
+  display: inline-flex;
+  visibility: hidden;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}

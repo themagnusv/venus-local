@@ -1,0 +1,595 @@
+openapi: 3.1.0
+info:
+  title: Venus Local API v2
+  version: "2"
+  description: |
+    The batteries as their driver describes them, and changes to them. Served by the home server on
+    the hub API port (8080 by default) while the MQTT broker runs; batteries appear once the hub has
+    recorded them.
+
+    Every change goes through the battery's change queue, one at a time, and is sent to the battery
+    once (never resent). A request waits up to 60 s for the outcome; after that it answers 202 and the
+    outcome follows as a `change` event.
+
+    Access: with `API_TOKEN` and/or `WEB_PASSWORD` set, a program sends `Authorization: Bearer <API_TOKEN>`
+    (or `Bearer <web password>`, so the app keeps working once a password is chosen in the web page);
+    a browser signs in at `/api/v2/session` and then uses its session cookie (changes from a browser also
+    need an `X-Requested-With` header). With neither set the API is open, and the first visitor of the web
+    UI may choose the web password once (`POST /api/v2/session/password`); from then on signing in is
+    needed. The web password is stored only as a hash (`data/web-password`); `WEB_PASSWORD` is hashed into
+    it at start and wins. `/api/v1/health` and `/api/v2/session` are always open.
+servers:
+  - url: http://localhost:8080
+security:
+  - token: []
+paths:
+  /api/v2/devices:
+    get:
+      summary: Batteries controlled through the hub
+      responses:
+        "200":
+          description: Every battery with its status and abilities
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Device" } }
+  /api/v2/devices/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      summary: One battery
+      responses:
+        "200": { description: The battery, content: { application/json: { schema: { $ref: "#/components/schemas/Device" } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      summary: Remove a battery
+      description: >
+        The server forgets the battery: its record, readings and events, and stops recording and
+        controlling it (Home Assistant drops its entities). The battery itself and its settings are
+        not changed. It is recorded again only when the server finds it the way it finds a new battery
+        (local network discovery or BATTERIES), then as a new battery.
+      responses:
+        "204": { description: Removed }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v2/devices/{id}/details:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      summary: Firmware parts, addresses and network of one battery
+      responses:
+        "200": { description: Details, content: { application/json: { schema: { $ref: "#/components/schemas/DeviceDetails" } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v2/devices/{id}/name:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    put:
+      summary: Rename a battery
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [name], properties: { name: { type: string, minLength: 1, maxLength: 60 } } }
+      responses:
+        "200": { description: The battery with its new name, content: { application/json: { schema: { $ref: "#/components/schemas/Device" } } } }
+        "400": { $ref: "#/components/responses/BadValue" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v2/devices/{id}/settings:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      summary: The battery's settings, with what's needed to show and change each
+      responses:
+        "200":
+          description: Settings
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Setting" } }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/v2/devices/{id}/settings/{setting}:
+    parameters:
+      - { $ref: "#/components/parameters/id" }
+      - { name: setting, in: path, required: true, schema: { type: string }, example: DepthOfDischarge }
+    put:
+      summary: Change a setting
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [value]
+              properties:
+                value: { description: "true/false for toggles, a whole number otherwise", oneOf: [{ type: boolean }, { type: integer }] }
+      responses:
+        "200": { $ref: "#/components/responses/Applied" }
+        "202": { $ref: "#/components/responses/StillRunning" }
+        "400": { $ref: "#/components/responses/BadValue" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/NotPossible" }
+        "502": { $ref: "#/components/responses/Unanswered" }
+  /api/v2/devices/{id}/mode:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    put:
+      summary: Switch the work mode
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mode]
+              properties:
+                mode: { type: string, description: "One of the device's `modes`", example: Manual }
+      responses:
+        "200": { $ref: "#/components/responses/Applied" }
+        "202": { $ref: "#/components/responses/StillRunning" }
+        "400": { $ref: "#/components/responses/BadValue" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/NotPossible" }
+        "502": { $ref: "#/components/responses/Unanswered" }
+  /api/v2/devices/{id}/schedule:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      summary: Manual-mode rules and their limits
+      responses:
+        "200": { description: The schedule, content: { application/json: { schema: { $ref: "#/components/schemas/Schedule" } } } }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "503": { description: "The battery's rules haven't arrived yet (before its first status); ask again" }
+  /api/v2/devices/{id}/schedule/rules/{slot}:
+    parameters:
+      - { $ref: "#/components/parameters/id" }
+      - { name: slot, in: path, required: true, schema: { type: integer, minimum: 0 } }
+    put:
+      summary: Save a rule into a slot
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/Rule" } } }
+      responses:
+        "200": { $ref: "#/components/responses/Applied" }
+        "202": { $ref: "#/components/responses/StillRunning" }
+        "400": { $ref: "#/components/responses/BadValue" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/NotPossible" }
+        "502": { $ref: "#/components/responses/Unanswered" }
+    delete:
+      summary: Clear a slot
+      responses:
+        "200": { $ref: "#/components/responses/Applied" }
+        "202": { $ref: "#/components/responses/StillRunning" }
+        "400": { $ref: "#/components/responses/BadValue" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/NotPossible" }
+        "502": { $ref: "#/components/responses/Unanswered" }
+  /api/v2/devices/{id}/clock/sync:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    post:
+      summary: Set the battery's clock to the server's time (its schedules run on it)
+      responses:
+        "200": { $ref: "#/components/responses/Applied" }
+        "202": { $ref: "#/components/responses/StillRunning" }
+        "400": { $ref: "#/components/responses/BadValue" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Refused" }
+        "422": { $ref: "#/components/responses/NotPossible" }
+        "502": { $ref: "#/components/responses/Unanswered" }
+  /api/v2/session:
+    get:
+      summary: Whether signing in is needed, and whether this caller is
+      security: []
+      responses:
+        "200": { description: Session state, content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } } }
+    post:
+      summary: Sign a browser in with the API token or WEB_PASSWORD
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [secret], properties: { secret: { type: string } } } } }
+      responses:
+        "200": { description: "Signed in; the session cookie (HttpOnly, SameSite=Strict, 30 days from last use) is set", content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } } }
+        "401": { description: Wrong token or password, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    delete:
+      summary: Sign out
+      security: []
+      responses:
+        "204": { description: Signed out }
+  /api/v2/session/password:
+    post:
+      summary: The first visitor chooses the web password, while the API is open (once); signs this browser in
+      description: Needs the `X-Requested-With` header.
+      security: []
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [password], properties: { password: { type: string, minLength: 8 } } } } }
+      responses:
+        "200": { description: "Password stored (as a hash) and this browser signed in", content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } } }
+        "400": { description: Shorter than 8 characters, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "403": { description: Missing X-Requested-With, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "409": { description: A password or token exists already, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    put:
+      summary: Changes the web password; every other session ends and this browser gets a new one
+      description: Signed in (or the token), with `X-Requested-With` from a browser. Not while `WEB_PASSWORD` sets the password.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [current, password], properties: { current: { type: string }, password: { type: string, minLength: 8 } } } } }
+      responses:
+        "200": { description: Changed, content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } } }
+        "400": { description: Shorter than 8 characters, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "401": { description: "The current password is wrong, or not signed in", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "403": { description: Missing X-Requested-With, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "409": { description: "WEB_PASSWORD sets the password, or there is none", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+  /api/v2/server:
+    get:
+      summary: The server itself
+      responses:
+        "200": { description: Version, uptime, history store, availability and outages, content: { application/json: { schema: { $ref: "#/components/schemas/ServerInfo" } } } }
+  /api/v2/server/settings:
+    get:
+      summary: "The server's settings the web page may change (absent, 404, with the stand-in cloud off: nothing to set)"
+      description: |
+        A value set in `.env` wins and is locked; it is also stored, so after the line is removed it keeps
+        working and becomes editable.
+      responses:
+        "200": { description: Settings, content: { application/json: { schema: { $ref: "#/components/schemas/ServerSettings" } } } }
+  /api/v2/server/settings/logKeepHours:
+    put:
+      summary: Hours of raw logs kept (LOG_KEEP_HOURS); takes effect at the next prune
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [value], properties: { value: { type: integer, minimum: 1, maximum: 2160 } } } } }
+      responses:
+        "200": { description: Changed, content: { application/json: { schema: { $ref: "#/components/schemas/ServerSettings" } } } }
+        "400": { description: Out of range, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "409": { description: Set in .env, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+  /api/v2/activity:
+    get:
+      summary: Each battery's calls to this server and its broker status
+      description: Batteries the hub records first, then any other address that called (another battery, the vendor app).
+      responses:
+        "200":
+          description: Activity
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Activity" } } } }
+  /api/v2/integrations:
+    get:
+      summary: Every integration found, built in or plugin, how it's doing, and its settings
+      description: Secrets are never sent back, only whether they are set.
+      responses:
+        "200":
+          description: Integrations
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/IntegrationStatus" } } } }
+  /api/v2/integrations/{id}:
+    put:
+      summary: Switches an integration on or off and stores its settings, then starts it again
+      description: |
+        Values by environment name; a blank secret keeps the stored one, another blank value removes it.
+        A value set in `.env` wins and can't be changed here.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string }, example: ntfy }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/IntegrationChange" } } }
+      responses:
+        "200": { description: Stored and started again, content: { application/json: { schema: { $ref: "#/components/schemas/IntegrationStatus" } } } }
+        "400": { description: "A setting it doesn't have, a required one left empty, or settings it can't start with (nothing is stored)", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "404": { description: No such integration, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "409": { description: Set in .env, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+  /api/v2/integrations/{id}/test:
+    post:
+      summary: Sends a test message (ntfy, webhook) or says whether it is connected (Home Assistant)
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: How the test went, content: { application/json: { schema: { type: object, required: [ok, text], properties: { ok: { type: boolean }, text: { type: string } } } } } }
+        "404": { description: No such integration, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+  /api/v2/alerts/kinds:
+    get:
+      summary: Which alert kinds go to integrations (switched-off ones are still recorded)
+      responses:
+        "200": { description: Kind to on, content: { application/json: { schema: { $ref: "#/components/schemas/AlertKinds" } } } }
+    put:
+      summary: Switches alert kinds on or off
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: "#/components/schemas/AlertKinds" } } }
+      responses:
+        "200": { description: All kinds after the change, content: { application/json: { schema: { $ref: "#/components/schemas/AlertKinds" } } } }
+        "400": { description: An unknown kind, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+  /api/v2/alerts/active:
+    get:
+      summary: What's wrong right now (open low battery and offline conditions)
+      responses:
+        "200":
+          description: Open conditions, oldest first
+          content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Alert" } } } }
+  /api/v2/support:
+    get:
+      summary: A support package to attach to a bug report
+      description: |
+        A zip with the server's state, setup check, activity, integrations, batteries, events, battery
+        failures and the newest log lines of the last `days`. Addresses, MACs, device ids, the vendor-cloud id,
+        MQTT topic ids and Wi-Fi names are replaced by placeholders; tokens and passwords are never included.
+      parameters:
+        - { name: days, in: query, schema: { type: integer, minimum: 1, maximum: 30, default: 7 } }
+      responses:
+        "200": { description: The zip, content: { application/zip: { schema: { type: string, format: binary } } } }
+  /api/v2/setup:
+    get:
+      summary: Whether the setup works
+      description: |
+        Judged from what the batteries do: they reach this server (DNS points at it), get their time,
+        have their uploads taken, stay on the local broker, and get recorded. Each finding says what to fix.
+      responses:
+        "200":
+          description: Findings
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/SetupFinding" } }
+  /api/v2/events:
+    get:
+      summary: Live events (Server-Sent Events)
+      description: |
+        Starts with each battery's current values, then sends every change. The SSE event name is the
+        message's `type`: `status`, `online`, `mode`, `setting`, `change` or `alert` (low battery, offline,
+        back online, battery failure). Every 20 s a `ping` event (data `{}`) shows the connection is alive;
+        a client that hears nothing for longer should reconnect (it gets the current values again).
+      responses:
+        "200":
+          description: An endless event stream
+          content:
+            text/event-stream:
+              schema: { $ref: "#/components/schemas/Event" }
+components:
+  securitySchemes:
+    token: { type: http, scheme: bearer }
+  parameters:
+    id: { name: id, in: path, required: true, schema: { type: string }, description: "The battery's id (its Bluetooth MAC without separators)", example: 0a1b2c3de4f5 }
+  responses:
+    NotFound:
+      description: No such battery, setting or ability
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    Applied: { description: Applied, content: { application/json: { schema: { $ref: "#/components/schemas/ChangeResult" } } } }
+    StillRunning: { description: "Still being applied; the outcome follows as a `change` event", content: { application/json: { schema: { $ref: "#/components/schemas/ChangeResult" } } } }
+    BadValue: { description: "The value doesn't fit (wrong type, out of range)", content: { application/json: { schema: { $ref: "#/components/schemas/ChangeResult" } } } }
+    Refused: { description: "The battery didn't take it, or a newer change replaced it", content: { application/json: { schema: { $ref: "#/components/schemas/ChangeResult" } } } }
+    NotPossible: { description: Not possible on this battery right now, content: { application/json: { schema: { $ref: "#/components/schemas/ChangeResult" } } } }
+    Unanswered: { description: "The battery didn't answer", content: { application/json: { schema: { $ref: "#/components/schemas/ChangeResult" } } } }
+  schemas:
+    Device:
+      type: object
+      required: [id, name, model, online, modes, features]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        model: { type: string, example: Venus E 3.0 }
+        firmware: { type: string, example: "151" }
+        online: { type: boolean, description: The battery answers over the hub's MQTT link }
+        status: { $ref: "#/components/schemas/Status" }
+        modes: { type: array, items: { type: string }, example: [SelfConsumption, AiOptimization, Manual, Ups] }
+        features: { type: array, items: { type: string, enum: [schedule, clock, timedRun, factoryReset] } }
+    Status:
+      type: object
+      required: [ts, soc]
+      properties:
+        ts: { type: string, format: date-time }
+        soc: { type: integer, description: "Charge, %" }
+        activity: { type: string, enum: [Standby, Charging, Discharging, Backup, Sleeping, Updating, Bypass] }
+        storedWh: { type: integer }
+        capacityWh: { type: integer }
+        batteryW: { type: integer, description: "Cell side: + charging, − discharging" }
+        gridW: { type: integer, description: "Grid side: − charging, + delivering" }
+        backupW: { type: integer }
+        solarW: { type: integer }
+        temperatureC: { type: number }
+        mode: { type: string }
+        chargedTodayWh: { type: integer }
+        dischargedTodayWh: { type: integer }
+        chargedTotalWh: { type: integer }
+        dischargedTotalWh: { type: integer }
+        timeLeft: { $ref: "#/components/schemas/TimeLeft" }
+        wifiRssi: { type: integer, description: "dBm, as the hub last read it" }
+        reservePercent: { type: integer, description: "What the battery keeps: 100 − its usable capacity" }
+    TimeLeft:
+      type: object
+      description: How long until the battery stops on its own at its current rate; absent while idle or in bypass.
+      required: [kind]
+      properties:
+        kind: { type: string, enum: [untilReserve, atReserve, untilFull] }
+        minutes: { type: integer, description: "Rounded like the app: to 5 below an hour, 10 below two, 15 above" }
+        reservePercent: { type: integer }
+    DeviceDetails:
+      type: object
+      required: [id, name, model, firmware, properties]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        model: { type: string }
+        firmware:
+          type: array
+          items: { type: object, properties: { part: { type: string, example: Control }, version: { type: string, example: "151" } } }
+        properties:
+          type: object
+          description: Only what's known
+          properties:
+            SerialNumber: { type: string }
+            WifiNetwork: { type: string }
+            WifiSignal: { type: string, example: "-30 dBm" }
+            IpAddress: { type: string }
+            BluetoothAddress: { type: string }
+            WifiMac: { type: string }
+        lastSeen: { type: string, format: date-time }
+    Alert:
+      type: object
+      required: [kind, severity, title, message, at]
+      properties:
+        deviceId: { type: string }
+        deviceName: { type: string }
+        kind: { type: string, enum: [LowBattery, BatteryRecovered, Offline, BackOnline, BatteryFailure, GridLost, GridBack] }
+        severity: { type: string, enum: [info, warning] }
+        title: { type: string }
+        message: { type: string }
+        at: { type: string, format: date-time, description: "When it happened; for an open condition, when it started" }
+        params: { type: object, additionalProperties: { type: string }, description: "The values in the texts (name, soc, minutes), for a page that writes them in its own language" }
+    Setting:
+      type: object
+      required: [id, kind, readable]
+      properties:
+        id: { type: string, description: "A well-known id (DepthOfDischarge, LedLight, ...) or one the driver defines" }
+        title: { type: string, description: "The driver's own name, for ids that aren't well-known" }
+        kind: { type: string, enum: [toggle, number, choice] }
+        value: { oneOf: [{ type: boolean }, { type: integer }] }
+        pending: { oneOf: [{ type: boolean }, { type: integer }], description: "Being applied right now" }
+        readable: { type: boolean, description: "False when the battery can't report it; value is then the last one sent" }
+        unit: { type: string, enum: [W, "%"] }
+        min: { type: integer }
+        max: { type: integer }
+        step: { type: integer }
+        options: { type: array, items: { type: integer } }
+    Rule:
+      type: object
+      required: [start, end, days, action, powerW, enabled]
+      properties:
+        slot: { type: integer, description: "Ignored on PUT; the path's slot counts" }
+        start: { type: string, example: "02:00" }
+        end: { type: string, example: "05:30" }
+        days: { type: array, items: { type: string, enum: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY] } }
+        action: { type: string, enum: [Charge, Discharge, SelfConsumption] }
+        powerW: { type: integer }
+        enabled: { type: boolean }
+    Schedule:
+      type: object
+      properties:
+        rules: { type: array, items: { $ref: "#/components/schemas/Rule" } }
+        maxRules: { type: integer }
+        chargePowerW: { $ref: "#/components/schemas/Range" }
+        dischargePowerW: { $ref: "#/components/schemas/Range" }
+        powerStepW: { type: integer }
+        actions: { type: array, items: { type: string, enum: [Charge, Discharge, SelfConsumption] }, description: What a rule may do on this battery }
+    Range:
+      type: object
+      properties: { min: { type: integer }, max: { type: integer } }
+    ChangeResult:
+      type: object
+      required: [ok]
+      properties:
+        ok: { type: boolean }
+        error: { type: string }
+    Event:
+      type: object
+      required: [type, deviceId, ts]
+      properties:
+        type: { type: string, enum: [status, online, mode, setting, change, alert] }
+        deviceId: { type: string, description: "Absent for an alert the server can't tie to one battery" }
+        ts: { type: string, format: date-time }
+        status: { $ref: "#/components/schemas/Status" }
+        online: { type: boolean }
+        setting: { $ref: "#/components/schemas/Setting" }
+        mode: { type: string }
+        subject: { type: string, description: "For change: setting:<id>, mode, rule:<slot>, timedRun, clock, factoryReset", example: "setting:LedLight" }
+        ok: { type: boolean }
+        error: { type: string }
+    SetupFinding:
+      type: object
+      required: [id, state, title, detail]
+      properties:
+        id: { type: string, enum: [cloud, time, uploads, broker, history] }
+        state: { type: string, enum: [ok, warn, fail, "off"] }
+        title: { type: string }
+        detail: { type: string, description: What to do about it }
+    Session:
+      type: object
+      required: [required, signedIn]
+      properties:
+        required: { type: boolean, description: "The API needs a token or a signed-in browser" }
+        signedIn: { type: boolean }
+        canSetPassword: { type: boolean, description: "The API is open and the first visitor may choose the web password" }
+        passwordSet: { type: boolean, description: "A web password exists (it can be changed)" }
+        passwordLocked: { type: boolean, description: "WEB_PASSWORD sets it; only .env changes it" }
+    ServerSettings:
+      type: object
+      required: [logKeepHours]
+      properties:
+        logKeepHours: { $ref: "#/components/schemas/ServerSetting" }
+    ServerSetting:
+      type: object
+      required: [value, locked, min, max]
+      properties:
+        value: { type: integer }
+        locked: { type: boolean, description: "Set in .env" }
+        min: { type: integer }
+        max: { type: integer }
+    ServerInfo:
+      type: object
+      required: [version, startedAt, zone, cloud, broker, historyStore, availability]
+      properties:
+        version: { type: string, description: "The image's source commit; dev for a local build" }
+        startedAt: { type: string, format: date-time }
+        zone: { type: string, example: Europe/Kyiv }
+        cloud: { type: boolean, description: The stand-in cloud answers the batteries }
+        broker: { type: boolean, description: "The batteries' MQTT broker is set up" }
+        historyStore: { type: string, enum: [SQLite, PostgreSQL] }
+        historyBytes: { type: integer }
+        dataBytes: { type: integer }
+        logBytes: { type: integer, description: "The raw logs (hourly cloud-*.jsonl files)" }
+        availability:
+          type: object
+          properties:
+            recordedSince: { type: string, format: date-time }
+            last7Days: { type: number, description: "0..1" }
+            last30Days: { type: number }
+            outages:
+              type: array
+              description: Newest first, at most 50
+              items:
+                type: object
+                properties:
+                  from: { type: string, format: date-time }
+                  to: { type: string, format: date-time }
+                  seconds: { type: integer }
+                  clean: { type: boolean, description: "Stopped on purpose (restart, update); false: power loss or crash" }
+    Activity:
+      type: object
+      properties:
+        deviceId: { type: string, description: For a battery the hub records }
+        name: { type: string }
+        address: { type: string }
+        cloudId: { type: string, description: "Its id at the vendor cloud, from its time request" }
+        modelCode: { type: string, example: VNSE3-0 }
+        firmware: { type: integer, description: Control firmware it reports }
+        lastTimeRequest: { type: string, format: date-time }
+        timeRequestEverySeconds: { type: integer }
+        lastUpload: { type: string, format: date-time, description: "Telemetry upload, or firmware 148's reporting call" }
+        uploadEverySeconds: { type: integer }
+        lastBrokerStatus: { type: string, format: date-time }
+        brokerOnline: { type: boolean }
+    IntegrationStatus:
+      type: object
+      required: [id, configured, text, since]
+      properties:
+        id: { type: string, example: homeassistant }
+        configured: { type: boolean }
+        ok: { type: boolean, description: Absent while not configured or switched off }
+        text: { type: string, example: "Connected to tcp://homeassistant.local:1883" }
+        since: { type: string, format: date-time }
+        enabled: { type: boolean, description: "False when switched off in the web page" }
+        fields:
+          type: array
+          items:
+            type: object
+            required: [name, secret, required, locked, set]
+            properties:
+              name: { type: string, example: NTFY_URL, description: The environment name }
+              secret: { type: boolean }
+              required: { type: boolean }
+              locked: { type: boolean, description: Set in .env }
+              set: { type: boolean }
+              value: { type: string, description: "Non-secret ones only" }
+              default: { type: string, description: "What applies while it is empty" }
+    IntegrationChange:
+      type: object
+      properties:
+        enabled: { type: boolean }
+        values: { type: object, additionalProperties: { type: string } }
+        clear: { type: array, items: { type: string }, description: "Secrets to remove, by name (a blank secret in values keeps it)" }
+    AlertKinds:
+      type: object
+      additionalProperties: { type: boolean }
+      example: { LowBattery: true, BatteryRecovered: true, Offline: true, BackOnline: true, BatteryFailure: true, GridLost: false, GridBack: false }
+    Error:
+      type: object
+      properties: { error: { type: string } }
