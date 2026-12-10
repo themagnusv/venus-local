@@ -1,6 +1,6 @@
 # The web UI: built from web/ (plus the licence texts), served by Caddy, which also passes /api to the
 # server (same origin: the session cookie and the event stream just work). Build context: the repo root.
-FROM --platform=$BUILDPLATFORM node:22-alpine AS build
+FROM --platform=$BUILDPLATFORM node:25-alpine AS build
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
