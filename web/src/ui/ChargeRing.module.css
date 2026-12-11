@@ -1,0 +1,33 @@
+.wrap {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  align-self: center;
+  margin-top: 4px;
+}
+
+.wrap svg {
+  position: absolute;
+  inset: 0;
+}
+
+.arc {
+  transition: stroke-dasharray 1.2s var(--ease), stroke 0.3s;
+}
+
+.inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    width: 248px;
+    height: 248px;
+  }
+}

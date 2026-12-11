@@ -1,0 +1,172 @@
+# Venus Local
+
+[![CI](https://github.com/themagnusv/venus-local/actions/workflows/ci.yml/badge.svg)](https://github.com/themagnusv/venus-local/actions/workflows/ci.yml)
+[![Images](https://github.com/themagnusv/venus-local/actions/workflows/images.yml/badge.svg)](https://github.com/themagnusv/venus-local/actions/workflows/images.yml)
+[![Release](https://img.shields.io/github/v/release/themagnusv/venus-local?sort=semver)](https://github.com/themagnusv/venus-local/releases/latest)
+[![Server image](https://img.shields.io/badge/ghcr.io-venus--local-blue?logo=docker)](https://github.com/themagnusv/venus-local/pkgs/container/venus-local)
+[![Web image](https://img.shields.io/badge/ghcr.io-venus--web-blue?logo=docker)](https://github.com/themagnusv/venus-local/pkgs/container/venus-web)
+[![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-blue)](LICENSE)
+
+Cloud-free control of **Marstek Venus** home batteries: an Android app, a small self-hosted server
+and a web UI. Everything stays on your network and keeps working when the internet is down, which
+is exactly when the vendor app stops working.
+
+<p>
+  <img src="docs/images/web-dashboard.png" width="64%" alt="Web UI dashboard">
+  <img src="docs/images/app-dashboard.png" width="22%" alt="App dashboard">
+</p>
+
+## Why
+
+The vendor app needs Marstek's cloud: no internet, no login, no control. A Venus battery that can't
+reach the cloud also misbehaves: it resets its network chip or restarts every few minutes, backup
+output included. Venus Local answers the battery's cloud calls and runs its MQTT broker on your own
+network, so a firewalled battery stays stable and keeps the right time, and you control it over
+Wi-Fi or Bluetooth.
+
+## Features
+
+**App** (Android)
+- Dashboard: charge, stored energy, live power flow to the grid and the backup socket, mode,
+  temperature; opens instantly from the last known state
+- Modes: self-consumption, AI optimisation, manual schedule with per-rule power, UPS; timed
+  charge and discharge
+- Settings: backup power, usable capacity, charging and output limits, LED, Bluetooth, local API,
+  clock sync and more
+- Statistics: energy, power, temperature, battery cells, Wi-Fi signal, events, live server log
+- Wi-Fi setup and firmware updates over Bluetooth
+- Works over the server, the battery's local API or Bluetooth, and follows the battery when its
+  address changes
+
+**Server** (Docker)
+- Stands in for the vendor cloud and its MQTT broker
+- Records every battery: history, statistics, alerts, events and protection trips, in SQLite or
+  PostgreSQL/TimescaleDB
+- Controls over Wi-Fi through MQTT, one change at a time, verified by reading back
+- [API](docs/api-v2.yaml) with a live event stream; [integration plugins](docs/integrations.md)
+- Home Assistant (readings and controls), ntfy, Home Assistant webhook, Telegram, Pushover
+- Installer, setup check and optional DNS
+
+**Web UI** (optional)
+- Dashboard, mode and schedule, settings, statistics, events, server status, live log, server
+  settings and integrations
+- Light and dark, phone and desktop
+
+Everything is in English and Ukrainian.
+
+## Supported batteries
+
+| Model | Status |
+|---|---|
+| Venus E 3.0 | Tested on hardware (Control firmware 148) |
+| Venus A, D, E v1/v2, C | Modelled from public protocol research; testers wanted |
+
+What works on which model and firmware: [`docs/firmware-coverage.md`](docs/firmware-coverage.md)
+and [`docs/feature-routes.md`](docs/feature-routes.md). Compared with the vendor app:
+[`docs/parity.md`](docs/parity.md).
+
+## Screenshots
+
+| Web UI | |
+|---|---|
+| ![Dashboard, dark](docs/images/web-dashboard-dark.png) | ![Statistics](docs/images/web-stats.png) |
+
+| App | | |
+|---|---|---|
+| ![Dashboard](docs/images/app-dashboard.png) | ![Mode](docs/images/app-mode.png) | ![Statistics](docs/images/app-stats.png) |
+
+## Install
+
+You need an always-on machine on the same network as the battery (a Raspberry Pi 4 is plenty) with
+Docker and ports 80, 443, 8080 and 8883 free.
+
+```sh
+git clone https://github.com/themagnusv/venus-local.git
+cd venus-local
+./deploy/install.sh
+```
+
+The installer asks a few questions (your network, time zone, DNS, web UI and its password), writes
+`.env`, starts the server, tells you what to change on the router and runs the setup check. By hand:
+
+```sh
+cp .env.example .env    # edit it
+docker compose up -d
+```
+
+Then point the battery's DNS at the server, so it finds it under the vendor's names: either the
+optional DNS container (`dns` profile) or a rewrite in the DNS you already run (AdGuard Home,
+Pi-hole, OpenWrt, Unbound). Keep the battery on Wi-Fi: over Ethernet it rejects the local broker.
+Details: [`server/README.md`](server/README.md#2-point-the-batterys-dns-at-it).
+
+`./deploy/check.sh` (or Server in the web UI) checks the setup from what the battery actually does
+and says what to fix.
+
+### Compose profiles
+
+Set `COMPOSE_PROFILES` in `.env`, comma-separated:
+
+| Profile | Adds |
+|---|---|
+| `web` | The web UI on `WEB_PORT` (default 8081) |
+| `dns` | A DNS server that points the vendor's names at this server and forwards the rest |
+| `postgres` | PostgreSQL/TimescaleDB for history instead of the SQLite file |
+
+## Configuration
+
+Everything is in `.env`; [`.env.example`](.env.example) lists it with comments and
+[`server/README.md`](server/README.md#configuration) explains every option. The essentials:
+
+| Variable | Meaning |
+|---|---|
+| `TZ` | Your time zone; the battery's schedules and the statistics follow it |
+| `API_TOKEN` | Token for the API (`Authorization: Bearer …`); the installer generates one |
+| `WEB_PASSWORD` | The web UI's password; left empty, the first visitor chooses it |
+| `COMPOSE_PROFILES` | Optional parts, see above |
+| `VENUS_TAG` | Image release to run (default `latest`) |
+
+Integrations can also be set up in the web UI (Server › Integrations); a value in `.env` wins.
+
+## App
+
+Download the APK from the [latest release](https://github.com/themagnusv/venus-local/releases/latest)
+and install it (Android 8 or newer). Add the battery by Wi-Fi search, Bluetooth or its address,
+and the server under Statistics to get history and control over the server.
+
+The app has no analytics and no cloud. It needs the location permission only because Android
+requires it to list nearby Wi-Fi networks. Wi-Fi passwords go to the battery over Bluetooth when you
+join a network and are never stored. The only internet access is the optional firmware update:
+images come from the community
+[marstek-firmware-archiv](https://github.com/sphings79/marstek-firmware-archiv) and are checked
+against its published size and checksum before anything is sent to the battery.
+
+## Home Assistant
+
+Set `HA_MQTT_URL` (and user and password) to Home Assistant's MQTT broker, in `.env` or the web UI.
+The batteries appear through MQTT discovery with their readings and controls: mode, charge power,
+settings. Switches that can cut power (backup output, Bluetooth, local API) are read-only unless
+`HA_ALLOW_RISKY=1`. See [`server/README.md`](server/README.md#home-assistant).
+
+## Development
+
+```sh
+./gradlew test                    # unit tests: app, driver, server
+./gradlew :app:assembleDebug      # debug APK
+cd web && npm ci && npm run dev   # web UI against a fake server
+```
+
+The project layout, conventions and release process are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Protocol notes: [Bluetooth](docs/ble-protocol.md), [MQTT](docs/mqtt-protocol.md), the
+[cloud endpoints](server/README.md#what-the-battery-calls).
+
+## Credits and licence
+
+Built on public protocol research by the projects listed in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Venus Local is free software under the [GNU Affero General Public License v3.0](LICENSE) or any later
+version: you may use, change and share it, and a changed version you distribute or run for others
+must be offered under the same licence, with its source.
+
+"Marstek" and "Venus" are trademarks of their owner. This project is not affiliated with or
+endorsed by Marstek.

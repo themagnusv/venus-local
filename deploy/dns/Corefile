@@ -1,0 +1,24 @@
+# DNS for the battery (compose profile "dns"). The names the battery calls are answered with this
+# server's address; every other name goes to your normal resolver, unchanged.
+#
+# SERVER_IP          this server's LAN address
+# UPSTREAM_DNS       your normal resolver(s), e.g. the router: "192.168.0.1" (space-separated for more)
+# BATTERY_MQTT_HOST  the battery's AWS IoT broker name; only this one name is answered, so other
+#                    devices that use AWS IoT keep working
+
+marstekcloud.com hamedata.com {$BATTERY_MQTT_HOST} {
+    template IN A {
+        answer "{{ .Name }} 60 IN A {$SERVER_IP}"
+    }
+    # No IPv6 address: the battery then uses the IPv4 one above.
+    template IN AAAA {
+        rcode NOERROR
+    }
+    log
+}
+
+. {
+    forward . {$UPSTREAM_DNS}
+    cache 300
+    errors
+}

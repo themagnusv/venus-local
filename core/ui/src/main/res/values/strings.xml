@@ -1,0 +1,62 @@
+<resources>
+    <string name="link_connecting">Connecting to the battery over Bluetooth…</string>
+    <string name="link_permission">Allow Bluetooth so the app can change battery settings.</string>
+    <string name="link_permission_action">Allow</string>
+    <string name="link_radio_off">Turn on Bluetooth to change battery settings.</string>
+    <string name="link_radio_action">Turn on</string>
+    <string name="link_not_found">The battery isn\'t answering over Bluetooth. Move closer, and close the Marstek app on any phone: the battery accepts only one Bluetooth connection at a time.</string>
+    <string name="link_failed">Couldn\'t connect to the battery. Retrying…</string>
+    <string name="offline">Can\'t reach the battery. Make sure your phone is on the same Wi-Fi.</string>
+    <string name="device_removed">This battery was removed.</string>
+
+    <string name="activity_standby">Standby</string>
+    <string name="activity_charging">Charging</string>
+    <string name="activity_discharging">Discharging</string>
+    <string name="activity_backup">Discharging</string>
+    <string name="activity_sleeping">Sleeping</string>
+    <string name="activity_updating">Updating</string>
+    <string name="activity_bypass">Bypass</string>
+    <string name="activity_unknown">Connecting…</string>
+
+    <string name="mode_self_consumption">Self-consumption</string>
+    <string name="mode_ai">AI optimisation</string>
+    <string name="mode_manual">Manual</string>
+    <string name="mode_ups">UPS</string>
+    <string name="mode_passive">Remote control</string>
+    <string name="save">Save</string>
+    <string name="connection_wifi">Connected over Wi-Fi</string>
+    <string name="connection_wifi_off">Wi-Fi not answering</string>
+    <string name="connection_bluetooth">Bluetooth link</string>
+    <string name="connection_remote">Settings over Wi-Fi via the home server</string>
+
+    <!-- Changes: progress and results, shown app-wide -->
+    <string name="change_mode_running">Switching to %1$s…</string>
+    <string name="change_mode_done">Switched to %1$s</string>
+    <string name="change_rule_saving">Saving the rule…</string>
+    <string name="change_rule_deleting">Deleting the rule…</string>
+    <string name="change_run_starting">Starting…</string>
+    <string name="change_run_stopping">Stopping…</string>
+    <string name="change_clock_running">Setting the clock…</string>
+    <string name="change_reset_running">Sending the reset…</string>
+    <string name="change_failed">Couldn\'t apply the change. Please try again.</string>
+    <string name="change_mode_failed">Couldn\'t change the mode. Please try again.</string>
+    <string name="change_rule_saved">Rule saved</string>
+    <string name="change_rule_deleted">Rule deleted</string>
+    <string name="change_rule_failed">Couldn\'t save the rule. Please try again.</string>
+    <string name="change_run_stopped">Stopped. The battery is back in its mode.</string>
+    <string name="change_run_stop_failed">Couldn\'t stop. Please try again.</string>
+    <string name="change_run_started">Started. When the time is up, the app switches the battery back to its mode.</string>
+    <string name="change_run_failed">Couldn\'t start. Please try again.</string>
+    <string name="change_setting_failed">Couldn\'t change this setting. Please try again.</string>
+    <string name="change_error_bluetooth">Couldn\'t reach the battery over Bluetooth. Move closer and try again.</string>
+    <string name="change_error_not_applied">The battery didn\'t accept the change.</string>
+    <string name="change_clock_done">Clock set</string>
+    <string name="change_reset_done">Reset sent. The battery will restart.</string>
+    <string name="change_error_queued">Can\'t reach the battery over Bluetooth yet. Turn the battery off and on and keep this app open; Bluetooth comes back on as soon as the battery is reachable.</string>
+    <string name="change_firmware_running">Updating the battery\'s firmware. Keep the phone near the battery and this app open.</string>
+    <string name="change_firmware_done">Firmware updated</string>
+    <string name="change_firmware_failed_link">Firmware update stopped: the Bluetooth link was lost. The battery keeps its current firmware; try again.</string>
+    <string name="change_firmware_failed_silent">Firmware update stopped: the battery stopped answering. It keeps its current firmware; try again.</string>
+    <string name="change_firmware_failed_refused">The battery refused the firmware. It keeps its current firmware.</string>
+    <string name="change_firmware_failed_not_applied">The battery restarted but still runs the old firmware.</string>
+</resources>

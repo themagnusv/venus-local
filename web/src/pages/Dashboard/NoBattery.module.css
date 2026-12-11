@@ -1,0 +1,23 @@
+.empty {
+  max-width: 560px;
+  margin: 56px auto;
+  text-align: center;
+}
+
+.ring {
+  animation: turn 2.4s linear infinite;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty h1 {
+  margin: 20px 0 24px;
+  font-size: 28px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+

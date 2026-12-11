@@ -1,0 +1,15 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--gap);
+  padding: 12px 16px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--red) 8%, transparent);
+  color: var(--red-soft);
+  font-size: 14px;
+}
+
+.banner svg {
+  color: var(--red);
+}

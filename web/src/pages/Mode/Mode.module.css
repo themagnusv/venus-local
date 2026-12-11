@@ -1,0 +1,656 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* ---- mode cards ---- */
+
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  align-items: start;
+}
+
+.mode {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--lift), inset 0 0 0 2px transparent;
+  transition: box-shadow 0.2s var(--ease);
+}
+
+.mode[aria-current] {
+  box-shadow: var(--lift), inset 0 0 0 2px var(--cyan);
+}
+
+.modeIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  background: var(--raise);
+  color: var(--text-2);
+}
+
+.mode[aria-current] .modeIcon {
+  background: color-mix(in srgb, var(--cyan) 12%, transparent);
+  color: var(--cyan);
+}
+
+.modeBody p {
+  margin-top: 8px;
+  max-width: 52ch;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.modeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+
+.modeTop h2 {
+  font-size: 20px;
+  font-weight: 550;
+}
+
+.check {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  color: var(--cyan);
+}
+
+.extra {
+  grid-column: 2;
+}
+
+.ups {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--raise);
+  font-size: 14px;
+}
+
+.ups input {
+  max-width: 220px;
+}
+
+.upsLabel {
+  flex: 1;
+  color: var(--text-2);
+}
+
+.upsValue {
+  min-width: 80px;
+  text-align: right;
+  font-size: 20px;
+  font-weight: 550;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--red-soft);
+}
+
+.error svg {
+  flex: none;
+  color: var(--red);
+}
+
+/* ---- schedule ---- */
+
+.schedule {
+  min-width: 0;
+}
+
+.scheduleHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.scheduleActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  transition: background 0.15s, color 0.15s;
+}
+
+.iconButton:hover {
+  background: var(--raise);
+  color: var(--text);
+}
+
+.full {
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.dayPicker {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dayPicker button {
+  min-width: 52px;
+  padding: 8px 8px 4px;
+  border-radius: var(--r-xs);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+}
+
+.dayPicker button:hover {
+  color: var(--text);
+}
+
+.dayPicker button[aria-pressed="true"] {
+  background: var(--highest);
+  color: var(--text);
+}
+
+.dayPicker .today {
+  color: var(--text);
+}
+
+.dayPicker small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.miniDay {
+  position: relative;
+  display: block;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: var(--r-pill);
+  background: var(--raise);
+  overflow: hidden;
+}
+
+.miniDay i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.day {
+  position: relative;
+  height: 64px;
+  border-radius: var(--r-sm);
+  background: var(--rail);
+}
+
+.hour {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--surface);
+}
+
+.block {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 8px;
+  overflow: hidden;
+  border-radius: var(--r-xs);
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--on-act);
+  white-space: nowrap;
+  transition: box-shadow 0.2s, opacity 0.2s;
+}
+
+.block span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blockOff {
+  opacity: 0.28;
+}
+
+/* The signature: the rule being edited lifts and follows the editor. */
+.blockEdit {
+  top: 4px;
+  bottom: 4px;
+  z-index: 2;
+  box-shadow: 0 0 0 2px var(--text), var(--lift);
+}
+
+.now {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  z-index: 3;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: var(--r-pill);
+  background: var(--text);
+  pointer-events: none;
+}
+
+.hours {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 20px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.empty {
+  padding: 24px 0 8px;
+  max-width: 64ch;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -8px;
+}
+
+.rulesHead,
+.ruleMain {
+  display: grid;
+  grid-template-columns: 140px 200px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.rule {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.ruleMain {
+  min-width: 0;
+  text-align: left;
+  border-radius: var(--r-xs);
+  cursor: pointer;
+}
+
+.ruleMain:disabled {
+  cursor: default;
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.rulesHead {
+  padding: 0 8px 8px;
+  border-bottom: 1px solid var(--raise);
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.rule {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--raise);
+  border-radius: var(--r-xs);
+  font-size: 14px;
+  transition: background 0.15s;
+}
+
+.rule:hover {
+  background: color-mix(in srgb, var(--text) 2%, transparent);
+}
+
+.rule.open {
+  background: var(--raise);
+}
+
+.rowError {
+  grid-column: 1 / -1;
+}
+
+.off {
+  color: var(--text-3);
+}
+
+.time {
+  font-size: 20px;
+  font-weight: 550;
+}
+
+.days {
+  color: var(--text-2);
+}
+
+.off .days {
+  color: var(--text-3);
+}
+
+.what {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ---- editor ---- */
+
+.editor {
+  margin: 4px 0 12px;
+  padding: 20px;
+  border-radius: var(--r-sm);
+  background: var(--rail);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(4, auto) 1fr;
+  gap: 20px 28px;
+  align-items: start;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.time2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--field-line);
+}
+
+.time2.bad {
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.time2 b {
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.time2 select {
+  padding: 4px;
+  border: 0;
+  border-radius: var(--r-xs);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.dayToggles {
+  display: flex;
+  gap: 4px;
+}
+
+.dayToggles button {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 4px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  color: var(--text-2);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--field-line);
+  transition: background 0.15s, color 0.15s;
+}
+
+.dayToggles button[aria-pressed="true"] {
+  background: var(--highest);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text-3);
+}
+
+.presets {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.presets button {
+  color: var(--text-2);
+  transition: color 0.15s;
+}
+
+.presets button:hover {
+  color: var(--text);
+}
+
+.power {
+  min-width: 240px;
+}
+
+.powerHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.powerValue {
+  font-size: 20px;
+  font-weight: 550;
+  color: var(--text);
+}
+
+.quiet {
+  color: var(--text-3);
+}
+
+.editorActions {
+  display: flex;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.editorActions .error {
+  margin-top: 0;
+}
+
+/* ---- loading ---- */
+
+.placeholder {
+  min-height: 160px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  opacity: 0.6;
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton span {
+  border-radius: var(--r-sm);
+  background: var(--raise);
+  opacity: 0.5;
+}
+
+.tall {
+  min-height: 420px;
+}
+
+@media (max-width: 1100px) {
+  .fields {
+    grid-template-columns: auto auto 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .modes {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .mode[aria-current] {
+    order: -1;
+  }
+
+  .mode {
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .modeIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .modeTop h2 {
+    font-size: 16px;
+  }
+
+  .modeBody p {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .extra {
+    grid-column: 1 / -1;
+  }
+
+  .scheduleHead {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .scheduleActions {
+    justify-content: space-between;
+  }
+
+  .dayPicker button {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 4px 4px;
+  }
+
+  .block span {
+    display: none;
+  }
+
+  .block {
+    padding: 0;
+  }
+
+  .rulesHead {
+    display: none;
+  }
+
+  .ruleMain {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .editor {
+    padding: 16px;
+  }
+
+  /* Start and End side by side, the rest across. */
+  .fields {
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+  }
+
+  .fields > :nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  .field {
+    min-width: 0;
+  }
+
+  .time2 {
+    align-self: flex-start;
+  }
+
+  .field [role="group"] button {
+    flex: 1;
+    justify-content: center;
+    padding: 4px 8px;
+  }
+
+  /* Three actions fit a phone by their words; the colour still tells them apart. */
+  .field [role="group"] svg {
+    display: none;
+  }
+
+  .power {
+    min-width: 0;
+  }
+
+  .dayToggles button {
+    flex: 1;
+    min-width: 0;
+  }
+}

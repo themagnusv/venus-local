@@ -1,0 +1,44 @@
+# Venus Local web UI: the page, and /api passed to the server (VENUS_API, default venus-local:8080).
+# Plain HTTP on the home network; a domain with HTTPS is your own reverse proxy in front of this.
+{
+	admin off
+}
+
+:80 {
+	handle /api/* {
+		reverse_proxy {$VENUS_API:venus-local:8080} {
+			# The event stream: pass every message on at once.
+			flush_interval -1
+		}
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		# Nobody frames the page (its first visit chooses the password).
+		Content-Security-Policy "frame-ancestors 'none'"
+		X-Frame-Options DENY
+	}
+
+	# The licence texts as they are; a missing one is a 404, not the page.
+	handle /licenses/* {
+		root * /srv
+		header Content-Type "text/plain; charset=utf-8"
+		file_server
+	}
+
+	handle {
+		root * /srv
+		encode zstd gzip
+		# Built files have their hash in the name; fonts don't, so they're kept a week.
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@fonts path /fonts/*
+		header @fonts Cache-Control "public, max-age=604800"
+		# The page itself on every path (/, /b/…): always asked again, so a new image shows at once.
+		@page not path /assets/* /fonts/*
+		header @page Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

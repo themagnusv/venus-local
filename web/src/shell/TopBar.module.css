@@ -1,0 +1,200 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 60px;
+  padding: 0 var(--page);
+  background: color-mix(in srgb, var(--night) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--raise);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  height: 100%;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--text-2);
+  font-weight: 500;
+  font-size: 14px;
+  transition: color 0.15s;
+}
+
+.tab:hover,
+.on {
+  color: var(--text);
+}
+
+.on::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--cyan);
+}
+
+.tabIcon {
+  display: none;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary:hover,
+.menu[open] summary {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 200px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--lift), 0 0 0 1px var(--line);
+}
+
+.panel button {
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: var(--r-xs);
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.panel button:hover {
+  background: var(--raise);
+  color: var(--text);
+}
+
+/* The chosen language: a mark of its own, so a hovered row never looks chosen. */
+.panel button[aria-pressed="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* The settings' switch, with a bigger knob that carries the sun or the moon. */
+.theme {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  margin-right: 8px;
+  border-radius: var(--r-pill);
+  background: var(--highest);
+  flex: none;
+}
+
+.knob {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--amber);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform 0.2s var(--ease), color 0.2s;
+}
+
+.theme[aria-checked="true"] .knob {
+  transform: translateX(24px);
+  color: var(--text);
+}
+
+.out {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+  .bar {
+    gap: 12px;
+    padding: 0 16px;
+    height: 56px;
+    backdrop-filter: none;
+    background: var(--night);
+  }
+
+  .tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 64px;
+    justify-content: space-around;
+    gap: 0;
+    background: var(--rail);
+    border-top: 1px solid var(--raise);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 4px;
+    font-size: 11px;
+  }
+
+  .tabIcon {
+    display: block;
+  }
+
+  .on::after {
+    top: 0;
+    bottom: auto;
+    left: 30%;
+    right: 30%;
+  }
+}

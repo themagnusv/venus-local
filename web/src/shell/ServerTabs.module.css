@@ -1,0 +1,13 @@
+.tabs {
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: var(--gap);
+}
+
+/* Four tabs fit a phone in either language. */
+@media (max-width: 420px) {
+  .tabs a {
+    padding: 4px 8px;
+  }
+}

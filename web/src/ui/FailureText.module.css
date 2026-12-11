@@ -1,0 +1,13 @@
+.error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--red-soft);
+}
+
+.error svg {
+  flex: none;
+  color: var(--red);
+}

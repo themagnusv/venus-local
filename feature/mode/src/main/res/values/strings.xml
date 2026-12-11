@@ -1,0 +1,52 @@
+<resources>
+    <string name="mode_title">Mode</string>
+    <string name="mode_apply">Apply</string>
+
+    <string name="mode_self_consumption_desc">Stores surplus solar power and covers your home\'s demand, so you draw less from the grid. Needs a smart meter.</string>
+    <string name="mode_ai_desc">Charges when electricity is cheap and supplies your home when it\'s expensive. Relies on price data from the internet.</string>
+    <string name="mode_manual_desc">Charge and discharge on your own schedule</string>
+    <string name="mode_ups_desc">Keeps the battery full: it charges whenever the grid is available, so it\'s ready for the next outage</string>
+
+    <string name="rules_add">Add rule</string>
+    <string name="rules_empty">No rules yet. In this mode the battery only charges or discharges when a rule says so. The backup socket keeps working either way.</string>
+    <string name="rules_full">The schedule is full.</string>
+    <string name="rules_loading">Loading schedule…</string>
+    <string name="rules_off">Off</string>
+
+    <string name="rule_new">New rule</string>
+    <string name="rule_edit">Edit rule</string>
+    <string name="rule_time">Time</string>
+    <string name="rule_start">Start</string>
+    <string name="rule_end">End</string>
+    <string name="rule_action">What to do</string>
+    <string name="rule_charge">Charge</string>
+    <string name="rule_discharge">Discharge</string>
+    <string name="rule_self">Automatic</string>
+    <string name="rule_days">Days</string>
+    <string name="rule_enabled">Rule active</string>
+    <string name="rule_save">Save</string>
+    <string name="rule_delete">Delete rule</string>
+    <string name="rule_error_time">The end time must be after the start time. For overnight, add two rules.</string>
+    <string name="rule_error_days">Pick at least one day.</string>
+    <string name="rule_every_day">Every day</string>
+    <string name="rule_weekdays">Weekdays</string>
+    <string name="rule_weekends">Weekends</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="quick_title">Right now</string>
+    <string name="quick_charge">Charge now</string>
+    <string name="quick_charge_desc">Charge from the grid at a set power for a while</string>
+    <string name="quick_discharge">Supply the house now</string>
+    <string name="quick_discharge_desc">Discharge at a set power for a while</string>
+    <string name="quick_duration">For how long</string>
+    <string name="quick_running">%1$s · %2$d min left</string>
+    <string name="quick_stop">Stop</string>
+    <string name="duration_minutes">%d min</string>
+    <string name="duration_hours">%d h</string>
+    <string name="quick_start">Start</string>
+    <string name="ups_power">Charging power</string>
+    <string name="quick_needs_wifi">Needs the battery on Wi-Fi.</string>
+    <string name="rule_power_range">%1$d–%2$d W</string>
+    <string name="rules_refresh">Reload schedule</string>
+    <string name="mode_switching">Switching… waiting for the battery to confirm</string>
+</resources>

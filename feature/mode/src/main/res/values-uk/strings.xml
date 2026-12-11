@@ -1,0 +1,52 @@
+<resources>
+    <string name="mode_title">Режим</string>
+    <string name="mode_apply">Застосувати</string>
+
+    <string name="mode_self_consumption_desc">Накопичує надлишок сонячної енергії та покриває потреби вашого дому, тож ви берете менше з електромережі. Потрібен розумний лічильник.</string>
+    <string name="mode_ai_desc">Заряджається, коли електроенергія дешева, і живить ваш дім, коли вона дорога. Використовує дані про ціни з інтернету.</string>
+    <string name="mode_manual_desc">Заряджання й розряджання за вашим власним розкладом</string>
+    <string name="mode_ups_desc">Тримає батарею повністю зарядженою: вона заряджається щоразу, коли є електромережа, тож буде готова до наступного відключення</string>
+
+    <string name="rules_add">Додати правило</string>
+    <string name="rules_empty">Правил поки немає. У цьому режимі батарея заряджається чи розряджається лише тоді, коли так задано правилом. Резервна розетка працює в будь-якому разі.</string>
+    <string name="rules_full">Розклад заповнено.</string>
+    <string name="rules_loading">Завантаження розкладу…</string>
+    <string name="rules_off">Вимк.</string>
+
+    <string name="rule_new">Нове правило</string>
+    <string name="rule_edit">Змінити правило</string>
+    <string name="rule_time">Час</string>
+    <string name="rule_start">Початок</string>
+    <string name="rule_end">Кінець</string>
+    <string name="rule_action">Що робити</string>
+    <string name="rule_charge">Заряджати</string>
+    <string name="rule_discharge">Розряджати</string>
+    <string name="rule_self">Автоматично</string>
+    <string name="rule_days">Дні</string>
+    <string name="rule_enabled">Правило активне</string>
+    <string name="rule_save">Зберегти</string>
+    <string name="rule_delete">Видалити правило</string>
+    <string name="rule_error_time">Час завершення має бути пізніше за час початку. Для нічного періоду додайте два правила.</string>
+    <string name="rule_error_days">Виберіть принаймні один день.</string>
+    <string name="rule_every_day">Щодня</string>
+    <string name="rule_weekdays">Будні</string>
+    <string name="rule_weekends">Вихідні</string>
+    <string name="cancel">Скасувати</string>
+
+    <string name="quick_title">Просто зараз</string>
+    <string name="quick_charge">Зарядити зараз</string>
+    <string name="quick_charge_desc">Заряджати від електромережі із заданою потужністю протягом певного часу</string>
+    <string name="quick_discharge">Живити будинок зараз</string>
+    <string name="quick_discharge_desc">Розряджати із заданою потужністю протягом певного часу</string>
+    <string name="quick_duration">Тривалість</string>
+    <string name="quick_running">%1$s · ще %2$d хв</string>
+    <string name="quick_stop">Зупинити</string>
+    <string name="duration_minutes">%d хв</string>
+    <string name="duration_hours">%d год</string>
+    <string name="quick_start">Почати</string>
+    <string name="ups_power">Потужність заряду</string>
+    <string name="quick_needs_wifi">Батарея має бути підключена до Wi-Fi.</string>
+    <string name="rule_power_range">%1$d–%2$d Вт</string>
+    <string name="rules_refresh">Оновити розклад</string>
+    <string name="mode_switching">Перемикаю… чекаю на підтвердження від батареї</string>
+</resources>

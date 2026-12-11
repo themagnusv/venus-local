@@ -1,0 +1,25 @@
+<resources>
+    <string name="dashboard_grid">Мережа</string>
+    <string name="dashboard_backup">Резерв</string>
+    <string name="dashboard_solar">Сонце</string>
+    <string name="dashboard_of_capacity">з %1$s кВт·год</string>
+    <string name="dashboard_mode">Режим</string>
+    <string name="dashboard_temperature">Температура</string>
+    <string name="dashboard_settings">Налаштування</string>
+    <string name="dashboard_waiting">Шукаємо вашу батарею…</string>
+    <string name="dashboard_waiting_long">Батарея ще не відповідає</string>
+    <string name="dashboard_waiting_long_body">Можливо, вона перезапускає Wi-Fi, а це може тривати кілька хвилин. Застосунок продовжує спроби через Wi-Fi та Bluetooth.</string>
+    <string name="dashboard_updated_ago">Оновлено %1$s тому</string>
+    <string name="dashboard_minutes">%1$d хв</string>
+    <string name="dashboard_hours">%1$d год</string>
+    <string name="dashboard_time_left_reserve">Розряджено</string>
+    <string name="dashboard_hours_minutes">%1$d год %2$d хв</string>
+    <string name="dashboard_time_until_reserve">≈ %1$s до розряду</string>
+    <string name="dashboard_time_until_full">≈ %1$s до заряду</string>
+    <string name="dashboard_statistics">Статистика</string>
+    <string name="dashboard_statistics_desc">Енергія, температура, комірки, сигнал і живий журнал</string>
+    <string name="dashboard_today">Сьогодні</string>
+    <string name="dashboard_total">Загалом</string>
+    <string name="dashboard_charged">Заряджено</string>
+    <string name="dashboard_discharged">Віддано</string>
+</resources>

@@ -1,0 +1,332 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+/* ---- rows ---- */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: -8px 0;
+}
+
+.item + .item,
+.item + .linkRow,
+.linkRow + .item {
+  border-top: 1px solid var(--raise);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 0;
+}
+
+.linkRow {
+  margin: 0 -8px;
+  padding: 8px;
+  border-radius: var(--r-xs);
+  transition: background 0.15s;
+}
+
+.linkRow:hover {
+  background: var(--raise);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.desc {
+  max-width: 64ch;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.value {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.valueButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  margin-right: -8px;
+  border-radius: var(--r-xs);
+  font-size: 14px;
+  color: var(--text);
+  transition: background 0.15s;
+}
+
+.valueButton:hover:not(:disabled),
+.valueButton[aria-expanded="true"] {
+  background: var(--raise);
+}
+
+.valueButton svg {
+  color: var(--text-2);
+  transition: transform 0.2s var(--ease);
+}
+
+.valueButton[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.valueButton:disabled {
+  cursor: default;
+}
+
+.rowNote {
+  margin: 0 0 12px 32px;
+}
+
+/* ---- editor and confirmations under a row ---- */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 12px 32px;
+  padding: 16px;
+  border-radius: var(--r-sm);
+  background: var(--rail);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.panel b {
+  font-size: 14px;
+  font-weight: 550;
+}
+
+/* Text buttons in a panel start on the title's line, and the panel ends close under them. */
+.panel:has(.actions > button:first-child:not([data-variant="primary"])) {
+  padding-bottom: 12px;
+}
+
+.panel .actions > button:first-child:not([data-variant="primary"]) {
+  margin-left: -12px;
+}
+
+.panel p {
+  max-width: 64ch;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.big {
+  font-size: 20px;
+  font-weight: 550;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.field {
+  width: 160px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--field-line);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+.field[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.cardNote {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+/* ---- the battery ---- */
+
+.battery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nameRow h2 {
+  font-size: 20px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.rename {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rename .field {
+  width: 100%;
+}
+
+.fieldLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+}
+
+.details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--raise);
+  font-size: 14px;
+}
+
+.details dt {
+  color: var(--text-2);
+}
+
+.details dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.subhead {
+  margin: 8px 0 -8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.removeArea {
+  display: flex;
+}
+
+.removeArea .panel {
+  margin: 0;
+}
+
+/* ---- loading ---- */
+
+.placeholder {
+  min-height: 160px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  opacity: 0.6;
+}
+
+.rows .placeholder {
+  min-height: 200px;
+  margin: 8px 0;
+  background: var(--raise);
+  opacity: 0.5;
+}
+
+.tall {
+  min-height: 420px;
+}
+
+@media (max-width: 1100px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .row {
+    min-height: 48px;
+  }
+
+  .panel,
+  .rowNote {
+    margin-left: 0;
+  }
+}
+
+/* Text buttons line up with the values and labels around them, not their own padding. */
+.end > button:last-child:not([role="switch"]),
+.nameRow > button {
+  margin-right: -12px;
+}
+
+.removeArea > button {
+  margin-left: -12px;
+}

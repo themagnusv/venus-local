@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Statistics</string>
+    <string name="stats_day">Day</string>
+    <string name="stats_month">Month</string>
+    <string name="stats_year">Year</string>
+    <string name="stats_total">Total</string>
+    <string name="stats_previous">Previous</string>
+    <string name="stats_next">Next</string>
+    <string name="stats_charged">Charged from grid</string>
+    <string name="stats_delivered">Delivered</string>
+    <string name="stats_energy_chart">Energy</string>
+    <string name="stats_chart_hint">Above the line: charged from the grid. Below: delivered to the house and the backup socket.</string>
+    <string name="stats_charge_chart">Charge level</string>
+
+    <string name="signal_title">Wi-Fi signal history</string>
+    <string name="signal_latest">Latest</string>
+    <string name="signal_average">Average</string>
+    <string name="signal_weakest">Weakest</string>
+    <string name="signal_excellent">Excellent</string>
+    <string name="signal_good">Good</string>
+    <string name="signal_fair">Fair</string>
+    <string name="signal_poor">Poor</string>
+    <string name="signal_empty">No signal readings yet. The home server records them every few minutes.</string>
+    <string name="signal_explain">A weak or unsteady signal makes the battery drop off Wi-Fi. If it\'s often below \"Good\", move the router or add an access point closer to the battery.</string>
+
+    <string name="hub_title">Home server</string>
+    <string name="hub_intro">Statistics and history come from the Venus Local server running at home, which records the battery around the clock. Enter its address.</string>
+    <string name="hub_address">Server address</string>
+    <string name="hub_token">Password</string>
+    <string name="hub_token_hint">The one chosen in the web page</string>
+    <string name="hub_save">Check and save</string>
+    <string name="hub_remove">Forget this server</string>
+    <string name="hub_connected">Connected. The server records %d battery(ies).</string>
+    <string name="hub_where">The address is the server\'s IP and port 8080, for example 192.168.0.132:8080. See server/README.md for setting it up with Docker.</string>
+    <string name="hub_missing_title">No home server yet</string>
+    <string name="hub_missing_body">History is recorded by the Venus Local server on your network. Set it up once and statistics appear here.</string>
+    <string name="hub_setup_action">Set up home server</string>
+    <string name="hub_failed_title">Can\'t reach the home server</string>
+    <string name="hub_failed_body">Check that it\'s running and that the phone is on your home network.</string>
+    <string name="hub_retry">Try again</string>
+    <string name="hub_search">Search this network</string>
+    <string name="hub_searching">Searching for the server…</string>
+    <string name="hub_search_none">No server found on this network. Check that it\'s running, or enter its address.</string>
+    <string name="hub_search_no_wifi">Connect the phone to Wi-Fi to search.</string>
+    <string name="hub_found">Found</string>
+
+    <string name="range_day">24 hours</string>
+    <string name="range_week">7 days</string>
+    <string name="range_month">30 days</string>
+    <string name="history_empty">Nothing recorded in this period yet.</string>
+
+    <string name="page_energy">Energy</string>
+    <string name="page_energy_detail">Delivered %1$s</string>
+    <string name="page_power">Charge and power</string>
+    <string name="page_temperature">Temperature</string>
+    <string name="page_temperature_detail">Power switches %1$s</string>
+    <string name="page_cells">Battery cells</string>
+    <string name="page_cells_detail">%1$d cells · %2$s</string>
+    <string name="page_signal">Wi-Fi signal</string>
+    <string name="page_events">Events</string>
+    <string name="page_events_unit">in 24 h</string>
+
+    <string name="stats_where_title">Where the energy went</string>
+    <string name="stats_to_backup">Backup socket</string>
+    <string name="stats_to_grid">House / grid connection</string>
+
+    <string name="power_chart">Power</string>
+    <string name="power_battery">Battery (+ charging)</string>
+    <string name="power_grid">Grid connection</string>
+    <string name="power_backup">Backup socket</string>
+    <string name="power_lowest_charge">Lowest charge</string>
+    <string name="power_highest_charge">Highest charge</string>
+    <string name="power_hint">Battery above zero: charging, below: discharging. Grid connection above zero: the battery feeds the house, below: it draws from the grid.</string>
+    <string name="power_peak_charge">Fastest charging</string>
+    <string name="power_peak_discharge">Fastest discharging</string>
+    <string name="power_backup_average">Average load on the backup socket</string>
+
+    <string name="temp_chart">Temperature</string>
+    <string name="temp_battery">Cells (warmest)</string>
+    <string name="temp_cells">Cells</string>
+    <string name="temp_mosfet">Power switches</string>
+    <string name="temp_bms">BMS board</string>
+    <string name="temp_lowest">Lowest</string>
+    <string name="temp_average">Average</string>
+    <string name="temp_highest">Highest</string>
+    <string name="temp_sensors">Sensors now</string>
+    <string name="temp_sensor">Cell sensor %1$d</string>
+    <string name="temp_explain">LiFePO4 cells are happiest between 15 and 35 °C. Below 0 °C the battery won\'t charge; the power switches run warmer under load, which is normal.</string>
+
+    <string name="cells_empty">No cell readings yet. The home server reads the battery\'s BMS every 5 minutes.</string>
+    <string name="cells_spread">Difference</string>
+    <string name="cells_pack">Pack voltage</string>
+    <string name="cells_now">%1$d cells · %2$s</string>
+    <string name="cells_just_now">just now</string>
+    <string name="cells_minutes_ago">%1$d min ago</string>
+    <string name="cells_range_chart">Highest and lowest cell</string>
+    <string name="cells_highest">Highest cell</string>
+    <string name="cells_lowest">Lowest cell</string>
+    <string name="cells_spread_chart">Difference between cells</string>
+    <string name="cells_current_chart">Current</string>
+    <string name="cells_current">Current (+ charging)</string>
+    <string name="cells_bms">BMS</string>
+    <string name="cells_soc">Charge (BMS)</string>
+    <string name="cells_charge_voltage">Charges up to</string>
+    <string name="cells_capacity">Capacity</string>
+    <string name="cells_average">Average cell</string>
+    <string name="cells_error">Error code</string>
+    <string name="cells_warning">Warning code</string>
+    <string name="cells_explain">The battery\'s management system (BMS) evens the cells out at the top of each charge. A small difference is normal, and it grows near full, near empty and under heavy current. Worth acting on: a difference that stays above about 100 mV in the middle of the range, or keeps growing week after week.</string>
+
+    <string name="events_none">No events recorded yet.</string>
+    <string name="events_none_short">Nothing new</string>
+    <string name="events_incidents">Battery failures</string>
+    <string name="events_alerts">Alerts</string>
+
+    <string name="log_title">Live log</string>
+    <string name="log_row_desc">MQTT, the home server and the app\'s own requests as they happen</string>
+    <string name="log_mqtt">MQTT</string>
+    <string name="log_http">Cloud</string>
+    <string name="log_hub">Server</string>
+    <string name="log_app">App</string>
+    <string name="log_search">Search</string>
+    <string name="log_search_hint">Filter, e.g. cd=14</string>
+    <string name="log_pause">Pause</string>
+    <string name="log_resume">Resume</string>
+    <string name="log_clear">Clear</string>
+    <string name="log_latest">Newest</string>
+    <string name="log_empty">Waiting for lines…</string>
+    <string name="log_hub_error">Home server log unavailable: %1$s</string>
+    <string name="log_to_battery">to the battery</string>
+    <string name="log_from_battery">from the battery</string>
+    <string name="cells_view_voltage">Voltage</string>
+    <string name="cells_view_difference">From average</string>
+    <string name="cells_max_short">Highest</string>
+    <string name="cells_min_short">Lowest</string>
+    <string name="cells_avg_short">Average</string>
+    <string name="cells_grid_hint">Each bar shows how far a cell is from the average: left is below, right is above, the end of a side is 50 mV. Violet is normal, yellow means a cell is drifting, red means it\'s out of balance.</string>
+    <string name="cells_balance_good">Cells are balanced</string>
+    <string name="cells_balance_watch">Cells are drifting apart: keep an eye on it</string>
+    <string name="cells_balance_off">Cells are out of balance</string>
+    <string name="cells_balance_detail">%1$d mV between the highest and the lowest cell.</string>
+    <string name="cells_limit_mid">Up to %1$d mV is normal in the middle of the charge range.</string>
+    <string name="cells_limit_edge">Up to %1$d mV is normal near full, near empty or under heavy current.</string>
+</resources>

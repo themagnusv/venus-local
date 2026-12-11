@@ -1,0 +1,8 @@
+# Only the web sources and the licence texts reach the image build.
+*
+!web/
+web/node_modules
+web/dist
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!LICENSES/

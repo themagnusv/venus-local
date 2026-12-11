@@ -1,0 +1,12 @@
+.main {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 20px var(--page) 40px;
+}
+
+@media (max-width: 760px) {
+  .main {
+    /* The tabs sit at the bottom on a phone. */
+    padding: 16px 16px 96px;
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#07090C" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>Venus Local</title>
+    <script>
+      // The chosen theme (a cookie) before the first paint, so it doesn't flash; without one, the device's.
+      (function () {
+        var chosen = (/(?:^|;\s*)venus\.theme=(light|dark)/.exec(document.cookie) || [])[1];
+        var light = chosen === "light" || (chosen !== "dark" && matchMedia("(prefers-color-scheme: light)").matches);
+        document.documentElement.dataset.theme = light ? "light" : "dark";
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", light ? "#f3f5f7" : "#07090c");
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

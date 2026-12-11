@@ -1,0 +1,38 @@
+# Local research material (vendor binaries, third-party clones, screenshots of the vendor app)
+/apk/
+/ref/
+/shots/
+/work/
+
+# Build
+.gradle/
+build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.apk
+*.aab
+.kotlin/
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Vendor documents (copyrighted; fetch from the vendor)
+/docs/vendor/
+
+# Server runtime data (docker compose)
+/data/
+/certs/
+/pgdata/
+.env
+
+# Web UI
+/web/node_modules/
+/web/dist/
+*.tsbuildinfo
+
+# Tool output
+.playwright-mcp/

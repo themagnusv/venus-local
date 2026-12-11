@@ -1,0 +1,102 @@
+# Venus Local: stands in for the Marstek cloud on your LAN so the battery stays stable without
+# internet, and records it (history, statistics, alerts, API, Home Assistant).
+#
+# Easiest: ./deploy/install.sh (asks a few questions, writes .env, starts it, checks the setup).
+# By hand:
+#   cp .env.example .env               # then edit it
+#   docker compose up -d               # the server and its MQTT broker; history in data/history.db
+#
+# The images come from ghcr.io (VENUS_TAG in .env picks a release; default latest).
+# `docker compose build` builds them from this checkout instead.
+#
+# Optional parts, as compose profiles (COMPOSE_PROFILES in .env, comma-separated):
+#   dns       DNS that points the battery's vendor names at this server; see deploy/dns/Corefile
+#   postgres  PostgreSQL/TimescaleDB for history instead of the SQLite file (set DATABASE_URL too)
+#   web       the web UI on port WEB_PORT (default 8081): the dashboard in a browser
+services:
+  venus-local:
+    image: ghcr.io/themagnusv/venus-local:${VENUS_TAG:-latest}
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+      args:
+        GRADLE_JVM_ARGS: "${GRADLE_JVM_ARGS:--Xmx512m -XX:MaxMetaspaceSize=512m -XX:+UseSerialGC -XX:ReservedCodeCacheSize=64m -XX:ActiveProcessorCount=1 -Dfile.encoding=UTF-8}"
+        GRADLE_MAX_WORKERS: "${GRADLE_MAX_WORKERS:-1}"
+        KOTLIN_COMPILER_EXECUTION_STRATEGY: "${KOTLIN_COMPILER_EXECUTION_STRATEGY:-in-process}"
+    container_name: venus-local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+        required: false        # only with the postgres profile
+    env_file: .env             # all settings: see .env.example
+    environment:
+      MQTT_PORT: "0"           # the mqtt service below answers the battery's MQTT instead
+      MQTT_BROKER: tcp://mqtt:1883 # record every MQTT message, talk to the batteries
+    ports:
+      - "80:80"                # stand-in cloud: time endpoint
+      - "443:443"              # stand-in cloud: telemetry upload (TLS)
+      - "8080:8080"            # hub API (the app, the web UI and other systems)
+    volumes:
+      - ./data:/data           # history.db, logs of everything the battery sent, backups
+      - ./certs:/certs         # generated TLS certificate
+      - ./plugins:/plugins     # integration plugins (docs/integrations.md)
+
+  venus-web:
+    profiles: [web]
+    image: ghcr.io/themagnusv/venus-web:${VENUS_TAG:-latest}
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: venus-web
+    restart: unless-stopped
+    depends_on: [venus-local]
+    ports:
+      - "${WEB_PORT:-8081}:80" # the web UI; it passes /api to venus-local
+
+  mqtt:
+    # Stand-in for the vendor's cloud MQTT broker; keeps the battery from rebooting without internet.
+    image: eclipse-mosquitto:2.0.21
+    container_name: venus-local-mqtt
+    restart: unless-stopped
+    depends_on:
+      - venus-local            # generates the certificate on first start
+    ports:
+      - "8883:8883"            # stand-in cloud: MQTT over TLS
+    volumes:
+      - ./server/docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./certs:/certs:ro
+
+  dns:
+    profiles: [dns]
+    image: coredns/coredns:1.15.0
+    container_name: venus-local-dns
+    restart: unless-stopped
+    command: ["-conf", "/Corefile"]
+    environment:
+      SERVER_IP: ${SERVER_IP:-}             # this server's LAN address
+      UPSTREAM_DNS: ${UPSTREAM_DNS:-}       # your normal resolver, e.g. the router
+      BATTERY_MQTT_HOST: ${BATTERY_MQTT_HOST:-a40nr6osvmmaw-ats.iot.eu-west-3.amazonaws.com}
+    ports:
+      # On the LAN address only: many hosts already run a local resolver on 127.0.0.53:53.
+      - "${SERVER_IP:-0.0.0.0}:53:53/udp"
+      - "${SERVER_IP:-0.0.0.0}:53:53/tcp"
+    volumes:
+      - ./deploy/dns/Corefile:/Corefile:ro
+
+  db:
+    profiles: [postgres]
+    image: timescale/timescaledb:latest-pg17
+    container_name: venus-local-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: venus
+      POSTGRES_USER: venus
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-change-me}
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U venus -d venus"]
+      interval: 10s
+      timeout: 5s
+      retries: 10

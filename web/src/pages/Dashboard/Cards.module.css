@@ -1,0 +1,160 @@
+.today,
+.mode,
+.events {
+  display: flex;
+  flex-direction: column;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.fact {
+  padding: 4px 0 20px;
+}
+
+.fact + .fact {
+  padding-left: 20px;
+  border-left: 1px solid var(--raise);
+}
+
+.factLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.factValue {
+  margin-top: 6px;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.unit {
+  font-size: 0.5em;
+  font-weight: 450;
+  color: var(--text-2);
+  margin-left: 0.18em;
+  letter-spacing: 0;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.rows {
+  margin-top: auto;
+  border-top: 1px solid var(--raise);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--raise);
+  font-size: 14px;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  color: var(--text-2);
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modeName {
+  font-size: 24px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+
+.modeText {
+  margin: 8px 0 16px;
+  font-size: 14px;
+  color: var(--text-2);
+  max-width: 46ch;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 8px;
+  margin: 0 -8px;
+  border-radius: var(--r-xs);
+  border-bottom: 1px solid var(--raise);
+  font-size: 14px;
+  transition: background 0.15s;
+}
+
+.list li:last-child {
+  border-bottom: 0;
+}
+
+.list li.hot {
+  background: var(--raise);
+}
+
+.tile {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.eventText {
+  min-width: 0;
+}
+
+.list time {
+  color: var(--text-3);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.quiet {
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+.open {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  color: var(--text-2);
+  transition: background 0.15s, color 0.15s;
+}
+
+.open:hover {
+  background: var(--raise);
+  color: var(--text);
+}
