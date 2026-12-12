@@ -1,0 +1,69 @@
+name: F-Droid repository
+
+# After each release (or on demand), publishes the app's own F-Droid repository on GitHub Pages with
+# the APKs of the last three releases. Built by scripts/fdroid-repo.sh.
+#
+# Repository secrets for the repository key (not the app's signing key):
+#   FDROID_KEYSTORE_BASE64    the .p12, base64-encoded
+#   FDROID_KEYSTORE_PASSWORD
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}fdroid/repo/
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: fdroidserver
+        run: pip install fdroidserver
+      - name: Release APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir apks
+          gh release list --limit 3 --json tagName --jq '.[].tagName' | while read -r tag; do
+            gh release download "$tag" --pattern '*.apk' --dir apks
+          done
+          ls apks
+      - name: Repository
+        env:
+          KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
+          FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "The repository key secrets are not set" >&2
+            exit 1
+          fi
+          export FDROID_KEYSTORE="$RUNNER_TEMP/fdroid-repo.p12"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$FDROID_KEYSTORE"
+          owner=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          scripts/fdroid-repo.sh apks "https://$owner.github.io/${{ github.event.repository.name }}/fdroid/repo" "$RUNNER_TEMP/fdroid"
+          rm -f "$FDROID_KEYSTORE"
+          mkdir -p site/fdroid
+          cp -r "$RUNNER_TEMP/fdroid/repo" site/fdroid/repo
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5

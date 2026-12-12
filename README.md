@@ -129,9 +129,18 @@ Integrations can also be set up in the web UI (Server › Integrations); a value
 
 ## App
 
-Download the APK from the [latest release](https://github.com/themagnusv/venus-local/releases/latest)
-and install it (Android 8 or newer). Add the battery by Wi-Fi search, Bluetooth or its address,
-and the server under Statistics to get history and control over the server.
+Android 8 or newer. Install it one of these ways; the first two keep it updated:
+
+- [Obtainium](https://obtainium.imranr.dev/):
+  [add Venus Local](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/themagnusv/venus-local)
+- F-Droid, Droid-ify or Neo Store: add the
+  [Venus Local repository](https://themagnusv.github.io/venus-local/fdroid/repo/) (link and QR
+  code on that page), fingerprint
+  `0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3`
+- the APK from the [latest release](https://github.com/themagnusv/venus-local/releases/latest)
+
+Add the battery by Wi-Fi search, Bluetooth or its address, and the server under Statistics to get
+history and control over the server.
 
 The app has no analytics and no cloud. It needs the location permission only because Android
 requires it to list nearby Wi-Fi networks. Wi-Fi passwords go to the battery over Bluetooth when you

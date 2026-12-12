@@ -90,11 +90,13 @@ No screen changes are needed for the standard capabilities and settings.
 
 ## Releasing
 
-1. Move the "Unreleased" entries in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading.
+1. Move the "Unreleased" entries in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading,
+   and add the app's notes as `fastlane/metadata/android/<language>/changelogs/<version code>.txt`.
 2. Commit, tag `vX.Y.Z` and push the tag.
 3. `release.yml` builds the signed APK and creates the GitHub release from that changelog section;
    `images.yml` publishes `ghcr.io/<owner>/venus-local` and `venus-web` as `X.Y.Z`, `X.Y` and
-   `latest`. Every push to `main` publishes `main` and `sha-<commit>`.
+   `latest`. Every push to `main` publishes `main` and `sha-<commit>`. After the release,
+   `fdroid.yml` republishes the F-Droid repository on GitHub Pages.
 
 The APK's version name is the tag; its version code is `X*10000 + Y*100 + Z`. Signing uses the
 repository secrets listed in `release.yml`; locally, `keystore.properties` (git-ignored) with

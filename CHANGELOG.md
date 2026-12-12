@@ -6,6 +6,9 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### App
+- Install and update through Obtainium or the project's own F-Droid repository.
+
 ## [0.1.1] - 2026-12-12
 
 ### App
