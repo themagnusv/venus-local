@@ -106,7 +106,8 @@ class MqttDeviceTest {
         val schedule = await { device.capabilities.value.get<ScheduleControl>() }
         assertEquals(emptyList<ScheduleRule>(), await { schedule.rules.value })
         val rule = ScheduleRule(0, LocalTime.of(2, 5), LocalTime.of(3, 45), setOf(DayOfWeek.MONDAY), ScheduleAction.Charge, Power(500), enabled = false)
-        assertTrue(schedule.save(rule).exceptionOrNull()?.toString(), schedule.save(rule).isSuccess)
+        val saved = schedule.save(rule)
+        assertTrue(saved.exceptionOrNull()?.toString(), saved.isSuccess)
         assertEquals(listOf(rule), schedule.rules.value)
         assertTrue(schedule.delete(0).isSuccess)
         assertEquals("cd=3,md=1,nm=0,bt=00:00,et=00:00,wk=0,vv=0,as=0", hub.sent.last())
