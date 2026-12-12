@@ -12,6 +12,12 @@ and a web UI. Everything stays on your network and keeps working when the intern
 is exactly when the vendor app stops working.
 
 <p>
+  <a href="https://themagnusv.github.io/venus-local/fdroid/repo?fingerprint=0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" height="60" alt="Get it on F-Droid"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/themagnusv/venus-local"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="60" alt="Get it on Obtainium"></a>
+  <a href="https://github.com/themagnusv/venus-local/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="60" alt="Get it on GitHub"></a>
+</p>
+
+<p>
   <img src="docs/images/web-dashboard.png" width="64%" alt="Web UI dashboard">
   <img src="docs/images/app-dashboard.png" width="22%" alt="App dashboard">
 </p>
@@ -77,8 +83,9 @@ and [`docs/feature-routes.md`](docs/feature-routes.md). Compared with the vendor
 
 ## Install
 
-The app works on its own over Wi-Fi or Bluetooth. The server keeps a battery without internet
-stable and adds history, the web UI and Home Assistant.
+The app works on its own over Bluetooth, and over Wi-Fi for status and modes. The server adds every
+setting over Wi-Fi, history, the web UI and Home Assistant, and keeps a battery without internet
+from restarting.
 
 ### App
 
@@ -86,9 +93,10 @@ Android 8 or newer.
 
 <details>
 <summary><b>F-Droid</b>, Droid-ify or Neo Store (updates included)</summary>
+<br>
 
-Scan the code in the app's add-repository screen, or open
-[the repository link](https://themagnusv.github.io/venus-local/fdroid/repo?fingerprint=0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3) on the phone.
+Scan the code in the app's add-repository screen, or open [the repository link](https://themagnusv.github.io/venus-local/fdroid/repo?fingerprint=0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3) on the phone. Venus Local has
+its own repository; it isn't in F-Droid's main one.
 
 <img src="docs/images/fdroid-repo-qr.png" width="180" alt="QR code of the Venus Local F-Droid repository">
 
@@ -99,16 +107,22 @@ Fingerprint `0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3`
 
 <details>
 <summary><b>Obtainium</b> (updates included)</summary>
+<br>
 
-[Add Venus Local](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/themagnusv/venus-local)
-on the phone, or add `https://github.com/themagnusv/venus-local` in Obtainium.
+Scan the code or open [the Obtainium link](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/themagnusv/venus-local) on the phone, or add
+`https://github.com/themagnusv/venus-local` in Obtainium.
+
+<img src="docs/images/obtainium-qr.png" width="180" alt="QR code to add Venus Local to Obtainium">
 
 </details>
 
 <details>
 <summary><b>APK</b> (updates by hand)</summary>
+<br>
 
-Download it from the [latest release](https://github.com/themagnusv/venus-local/releases/latest).
+Scan the code or open the [latest release](https://github.com/themagnusv/venus-local/releases/latest) on the phone and download the APK.
+
+<img src="docs/images/apk-qr.png" width="180" alt="QR code of the latest release">
 
 </details>
 
