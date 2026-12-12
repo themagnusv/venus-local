@@ -11,7 +11,7 @@ Cloud-free control of **Marstek Venus** home batteries: an Android app, a small 
 and a web UI. Everything stays on your network and keeps working when the internet is down, which
 is exactly when the vendor app stops working.
 
-<p>
+<p align="center">
   <a href="https://fdroid.link/#https://themagnusv.github.io/venus-local/fdroid/repo?fingerprint=0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" height="60" alt="Get it on F-Droid"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/themagnusv/venus-local"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="60" alt="Get it on Obtainium"></a>
   <a href="https://github.com/themagnusv/venus-local/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="60" alt="Get it on GitHub"></a>
