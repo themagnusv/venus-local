@@ -133,10 +133,14 @@ Android 8 or newer. Install it one of these ways; the first two keep it updated:
 
 - [Obtainium](https://obtainium.imranr.dev/):
   [add Venus Local](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/themagnusv/venus-local)
-- F-Droid, Droid-ify or Neo Store: add the
-  [Venus Local repository](https://themagnusv.github.io/venus-local/fdroid/repo/) (link and QR
-  code on that page), fingerprint
-  `0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3`
+- F-Droid, Droid-ify or Neo Store: scan the code below or open
+  [this link](https://themagnusv.github.io/venus-local/fdroid/repo?fingerprint=0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3)
+  on the phone
+
+  <img src="docs/images/fdroid-repo-qr.png" width="160" alt="QR code of the F-Droid repository">
+
+  Or add the repository by hand: `https://themagnusv.github.io/venus-local/fdroid/repo`,
+  fingerprint `0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3`
 - the APK from the [latest release](https://github.com/themagnusv/venus-local/releases/latest)
 
 Add the battery by Wi-Fi search, Bluetooth or its address, and the server under Statistics to get

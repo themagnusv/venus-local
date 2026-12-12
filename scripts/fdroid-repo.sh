@@ -51,3 +51,5 @@ chmod 600 "$out/config.yml"
 cd "$out"
 fdroid update --pretty
 rm -f keystore.p12
+# fdroid's landing page; the README has the link and the QR code.
+rm -f repo/index.html repo/index.css repo/index.png
