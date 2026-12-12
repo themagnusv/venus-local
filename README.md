@@ -77,6 +77,29 @@ and [`docs/feature-routes.md`](docs/feature-routes.md). Compared with the vendor
 
 ## Install
 
+The app works on its own over Wi-Fi or Bluetooth. The server keeps a battery without internet
+stable and adds history, the web UI and Home Assistant.
+
+### App
+
+Android 8 or newer.
+
+**F-Droid**, Droid-ify or Neo Store: scan the code in the app's add-repository screen, or open
+[the repository link](https://themagnusv.github.io/venus-local/fdroid/repo?fingerprint=0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3) on the phone.
+
+<img src="docs/images/fdroid-repo-qr.png" width="180" alt="QR code of the Venus Local F-Droid repository">
+
+Repository `https://themagnusv.github.io/venus-local/fdroid/repo`<br>
+Fingerprint `0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3`
+
+**Obtainium**:
+[add Venus Local](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/themagnusv/venus-local)
+
+**APK**: [latest release](https://github.com/themagnusv/venus-local/releases/latest), updated by
+hand.
+
+### Server
+
 You need an always-on machine on the same network as the battery (a Raspberry Pi 4 is plenty) with
 Docker and ports 80, 443, 8080 and 8883 free.
 
@@ -102,16 +125,6 @@ Details: [`server/README.md`](server/README.md#2-point-the-batterys-dns-at-it).
 `./deploy/check.sh` (or Server in the web UI) checks the setup from what the battery actually does
 and says what to fix.
 
-### Compose profiles
-
-Set `COMPOSE_PROFILES` in `.env`, comma-separated:
-
-| Profile | Adds |
-|---|---|
-| `web` | The web UI on `WEB_PORT` (default 8081) |
-| `dns` | A DNS server that points the vendor's names at this server and forwards the rest |
-| `postgres` | PostgreSQL/TimescaleDB for history instead of the SQLite file |
-
 ## Configuration
 
 Everything is in `.env`; [`.env.example`](.env.example) lists it with comments and
@@ -122,34 +135,26 @@ Everything is in `.env`; [`.env.example`](.env.example) lists it with comments a
 | `TZ` | Your time zone; the battery's schedules and the statistics follow it |
 | `API_TOKEN` | Token for the API (`Authorization: Bearer …`); the installer generates one |
 | `WEB_PASSWORD` | The web UI's password; left empty, the first visitor chooses it |
-| `COMPOSE_PROFILES` | Optional parts, see above |
+| `COMPOSE_PROFILES` | Optional parts, comma-separated (below) |
 | `VENUS_TAG` | Image release to run (default `latest`) |
+
+Optional parts for `COMPOSE_PROFILES`:
+
+| Profile | Adds |
+|---|---|
+| `web` | The web UI on `WEB_PORT` (default 8081) |
+| `dns` | A DNS server that points the vendor's names at this server and forwards the rest |
+| `postgres` | PostgreSQL/TimescaleDB for history instead of the SQLite file |
 
 Integrations can also be set up in the web UI (Server › Integrations); a value in `.env` wins.
 
 ## App
 
-Android 8 or newer. Install it one of these ways; the first two keep it updated:
-
-- [Obtainium](https://obtainium.imranr.dev/):
-  [add Venus Local](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/themagnusv/venus-local)
-- F-Droid, Droid-ify or Neo Store: scan the code below or open
-  [this link](https://themagnusv.github.io/venus-local/fdroid/repo?fingerprint=0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3)
-  on the phone
-
-  <img src="docs/images/fdroid-repo-qr.png" width="160" alt="QR code of the F-Droid repository">
-
-  Or add the repository by hand: `https://themagnusv.github.io/venus-local/fdroid/repo`,
-  fingerprint `0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3`
-- the APK from the [latest release](https://github.com/themagnusv/venus-local/releases/latest)
-
-Add the battery by Wi-Fi search, Bluetooth or its address, and the server under Statistics to get
+Add the battery by Wi-Fi search, Bluetooth or its address, and the server under Statistics for
 history and control over the server.
 
-The app has no analytics and no cloud. It needs the location permission only because Android
-requires it to list nearby Wi-Fi networks. Wi-Fi passwords go to the battery over Bluetooth when you
-join a network and are never stored. The only internet access is the optional firmware update:
-images come from the community
+No analytics and no cloud ([privacy](PRIVACY.md)). Location is asked for only because Android needs
+it to list nearby Wi-Fi networks. Firmware updates come from the community
 [marstek-firmware-archiv](https://github.com/sphings79/marstek-firmware-archiv) and are checked
 against its published size and checksum before anything is sent to the battery.
 
