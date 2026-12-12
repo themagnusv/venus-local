@@ -7,7 +7,15 @@ name: Install test
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - docs/**
+      - fastlane/**
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - docs/**
+      - fastlane/**
   workflow_dispatch:
 
 permissions:

@@ -9,7 +9,20 @@ on:
   push:
     branches: [main]
     tags: ['v*.*.*']
+    # Not applied to tags: a release always builds its images. The web image carries the notices.
+    paths:
+      - '**'
+      - '!**.md'
+      - '!docs/**'
+      - '!fastlane/**'
+      - THIRD_PARTY_NOTICES.md
   pull_request:
+    paths:
+      - '**'
+      - '!**.md'
+      - '!docs/**'
+      - '!fastlane/**'
+      - THIRD_PARTY_NOTICES.md
   workflow_dispatch:
 
 permissions:
