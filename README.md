@@ -84,7 +84,10 @@ stable and adds history, the web UI and Home Assistant.
 
 Android 8 or newer.
 
-**F-Droid**, Droid-ify or Neo Store: scan the code in the app's add-repository screen, or open
+<details>
+<summary><b>F-Droid</b>, Droid-ify or Neo Store (updates included)</summary>
+
+Scan the code in the app's add-repository screen, or open
 [the repository link](https://themagnusv.github.io/venus-local/fdroid/repo?fingerprint=0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3) on the phone.
 
 <img src="docs/images/fdroid-repo-qr.png" width="180" alt="QR code of the Venus Local F-Droid repository">
@@ -92,16 +95,30 @@ Android 8 or newer.
 Repository `https://themagnusv.github.io/venus-local/fdroid/repo`<br>
 Fingerprint `0E839BE0CB3BF0202C3F700F691C9A9D4FEA176C745DD5CE25DE3A15246F43D3`
 
-**Obtainium**:
-[add Venus Local](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/themagnusv/venus-local)
+</details>
 
-**APK**: [latest release](https://github.com/themagnusv/venus-local/releases/latest), updated by
-hand.
+<details>
+<summary><b>Obtainium</b> (updates included)</summary>
+
+[Add Venus Local](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/themagnusv/venus-local)
+on the phone, or add `https://github.com/themagnusv/venus-local` in Obtainium.
+
+</details>
+
+<details>
+<summary><b>APK</b> (updates by hand)</summary>
+
+Download it from the [latest release](https://github.com/themagnusv/venus-local/releases/latest).
+
+</details>
 
 ### Server
 
-You need an always-on machine on the same network as the battery (a Raspberry Pi 4 is plenty) with
-Docker and ports 80, 443, 8080 and 8883 free.
+An always-on machine on the same network as the battery (a Raspberry Pi 4 is plenty) with Docker
+and ports 80, 443, 8080 and 8883 free.
+
+<details>
+<summary><b>Installer</b></summary>
 
 ```sh
 git clone https://github.com/themagnusv/venus-local.git
@@ -109,21 +126,30 @@ cd venus-local
 ./deploy/install.sh
 ```
 
-The installer asks a few questions (your network, time zone, DNS, web UI and its password), writes
-`.env`, starts the server, tells you what to change on the router and runs the setup check. By hand:
+It asks a few questions (your network, time zone, DNS, web UI and its password), writes `.env`,
+starts the server, tells you what to change on the router and runs the setup check.
+
+</details>
+
+<details>
+<summary><b>By hand</b></summary>
 
 ```sh
-cp .env.example .env    # edit it
+git clone https://github.com/themagnusv/venus-local.git
+cd venus-local
+cp .env.example .env    # edit it, see Configuration
 docker compose up -d
 ```
 
 Then point the battery's DNS at the server, so it finds it under the vendor's names: either the
 optional DNS container (`dns` profile) or a rewrite in the DNS you already run (AdGuard Home,
-Pi-hole, OpenWrt, Unbound). Keep the battery on Wi-Fi: over Ethernet it rejects the local broker.
-Details: [`server/README.md`](server/README.md#2-point-the-batterys-dns-at-it).
+Pi-hole, OpenWrt, Unbound). Details:
+[`server/README.md`](server/README.md#2-point-the-batterys-dns-at-it).
 
-`./deploy/check.sh` (or Server in the web UI) checks the setup from what the battery actually does
-and says what to fix.
+</details>
+
+Keep the battery on Wi-Fi: over Ethernet it rejects the local broker. `./deploy/check.sh` (or
+Server in the web UI) checks the setup from what the battery actually does and says what to fix.
 
 ## Configuration
 
