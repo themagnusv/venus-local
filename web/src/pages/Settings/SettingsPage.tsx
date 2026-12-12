@@ -48,11 +48,10 @@ function Settings({ device, stale }: { device: Device; stale: boolean }) {
         opened={open?.id === s.id ? open.what : null} onOpen={(what) => setOpen(what ? { id: s.id, what } : null)}
       />
     ));
-  const card = (title: Key | null, items: Setting[], note?: Key) =>
+  const card = (title: Key | null, items: Setting[]) =>
     items.length > 0 && (
       <Card title={title ? t(title) : undefined} label={title ? undefined : t("settings.settings_title")}>
         <div className={styles.rows}>{rows(items)}</div>
-        {note && <p className={styles.cardNote}>{t(note)}</p>}
       </Card>
     );
 
@@ -66,7 +65,7 @@ function Settings({ device, stale }: { device: Device; stale: boolean }) {
             {cards ? rows(cards.main) : <div className={styles.placeholder} />}
           </div>
         </Card>
-        {cards && card("settings.setting_grid_limit", cards.gridLimit, cards.gridLimit.some((s) => s.id !== "MaxChargePower") ? "settings.grid_limit_note" : undefined)}
+        {cards && card("settings.setting_grid_limit", cards.gridLimit)}
         {cards && card("settings.group_advanced", cards.advanced)}
         {cards && card("settings.group_other", cards.other)}
       </div>
@@ -101,7 +100,6 @@ function TimeRow({ deviceId, canChange }: { deviceId: string; canChange: boolean
         <span className={styles.icon}><Icon name="clock" /></span>
         <span className={styles.text}>
           <span className={styles.title}>{t("settings.setting_time")}</span>
-          <span className={styles.desc}>{t("settings.details_clock_desc")}</span>
         </span>
         <span className={styles.end}>
           {canChange && (

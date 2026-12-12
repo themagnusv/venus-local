@@ -7,7 +7,6 @@ import { LineChart, type Series } from "../../ui/charts/LineChart";
 import { axis, niceStep } from "../../ui/charts/scale";
 import { autoTicks, moment } from "../../ui/charts/zoom";
 import { useZoom } from "../../ui/charts/Zoom";
-import styles from "./Stats.module.css";
 
 /** One value per sample, null where it's missing. */
 export const pick = (samples: SamplePoint[], f: (s: SamplePoint) => number | undefined) => samples.map((s) => f(s) ?? null);
@@ -59,7 +58,6 @@ export function PowerChart({ samples, ...given }: { samples: SamplePoint[] } & F
         label={t("stats.power_chart")} times={timesOf(samples)} series={series}
         axis={axis([...all, 0], step)} tick={watts} value={(v) => text(power(v))} {...frameProps(frame)}
       />
-      <p className={styles.hint}>{t("stats.power_hint")}</p>
     </Card>
   );
 }

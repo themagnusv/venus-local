@@ -5,14 +5,14 @@ import { Card } from "../../ui/Card";
 import { LineChart } from "../../ui/charts/LineChart";
 import { axis } from "../../ui/charts/scale";
 import { frameProps, pick, timesOf } from "./lines";
-import { Empty, Note, Placeholder, Rows } from "./parts";
+import { Empty, Placeholder, Rows } from "./parts";
 import { useHistory } from "./useStats";
 import styles from "./Stats.module.css";
 
 const dbm = (v: number) => `${v < 0 ? "−" : ""}${Math.abs(Math.round(v))} dBm`;
 const worded = (v: number) => `${signal(v)} · ${dbm(v)}`;
 
-/** The Wi-Fi signal over the window, as the app's page: the line with its guides, latest / average / weakest, the app's advice. */
+/** The Wi-Fi signal over the window, as the app's page: the line with its guides, latest / average / weakest. */
 export const SignalTab = memo(function SignalTab({ deviceId, zone }: { deviceId: string; zone: string }) {
   const { view, failed } = useHistory(deviceId, false);
   if (!view) return failed ? <Empty text={t("stats.hub_failed_title")} /> : <Placeholder />;
@@ -43,7 +43,6 @@ export const SignalTab = memo(function SignalTab({ deviceId, zone }: { deviceId:
             ]}
           />
         </Card>
-        <Note>{t("stats.signal_explain")}</Note>
       </div>
     </div>
   );

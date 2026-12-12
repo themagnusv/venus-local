@@ -56,6 +56,13 @@ android {
     buildFeatures {
         compose = true
     }
+
+    // F-Droid and IzzyOnDroid reject the encrypted dependency list AGP puts in the APK's signing
+    // block; Play reads it from the bundle.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = true
+    }
 }
 
 dependencies {

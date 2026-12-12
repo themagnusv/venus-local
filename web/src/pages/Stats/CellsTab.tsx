@@ -8,7 +8,7 @@ import { axis, niceStep } from "../../ui/charts/scale";
 import { Segmented } from "../../ui/Segmented";
 import { BALANCE_COLOR, BAR_COLOR, cell, limits, pack, summary, type Balance } from "./cells";
 import { frameProps, timesOf } from "./lines";
-import { Empty, Note, Placeholder, Rows, Tile } from "./parts";
+import { Empty, Placeholder, Rows, Tile } from "./parts";
 import { useHistory } from "./useStats";
 import styles from "./Stats.module.css";
 
@@ -50,10 +50,7 @@ export const CellsTab = memo(function CellsTab({ deviceId, zone }: { deviceId: s
             <i style={{ background: BALANCE_COLOR[state] }} />
             <div>
               <b>{t(HEADLINE[state])}</b>
-              <p>
-                {t("stats.cells_balance_detail", Math.round(s.spread))}{" "}
-                {t(l.edge ? "stats.cells_limit_edge" : "stats.cells_limit_mid", l.watch)}
-              </p>
+              <p>{t(l.edge ? "stats.cells_limit_edge" : "stats.cells_limit_mid", l.watch)}</p>
             </div>
           </div>
         </Card>
@@ -92,7 +89,6 @@ export const CellsTab = memo(function CellsTab({ deviceId, zone }: { deviceId: s
               );
             })}
           </div>
-          <p className={styles.hint}>{t("stats.cells_grid_hint")}</p>
         </Card>
 
         {history.length > 0 && <CellHistory history={history} frame={frame} />}
@@ -109,7 +105,6 @@ export const CellsTab = memo(function CellsTab({ deviceId, zone }: { deviceId: s
         <Card title={t("stats.cells_bms")}>
           <Rows rows={bmsRows(latest, s.average)} />
         </Card>
-        <Note>{t("stats.cells_explain")}</Note>
       </div>
     </div>
   );

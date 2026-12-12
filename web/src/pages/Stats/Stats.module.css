@@ -151,16 +151,11 @@
   text-align: right;
 }
 
-.hint,
-.note {
+.hint {
   margin-top: 16px;
   max-width: 72ch;
   font-size: 13px;
   color: var(--text-2);
-}
-
-.note {
-  margin: 0 4px;
 }
 
 .empty {

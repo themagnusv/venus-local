@@ -6,6 +6,16 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
+### App
+- About links the privacy policy.
+- Store listing texts, icon and screenshots for F-Droid.
+
+### Web UI
+- Shorter texts: labels instead of explanations; errors, empty states and confirm dialogs say it in
+  a few words.
+
 ## [0.1.0] - 2026-12-10
 
 First public release.

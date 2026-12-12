@@ -108,6 +108,7 @@
     <string name="about_intro">Venus Local controls your battery directly over your home Wi-Fi and Bluetooth. It works without the internet and sends nothing to any cloud.</string>
     <string name="about_licence">Licence</string>
     <string name="about_source">Source code</string>
+    <string name="about_privacy">Privacy</string>
     <string name="about_version">Version</string>
     <string name="about_credits">Built on the work of</string>
     <string name="about_testing">Testing</string>

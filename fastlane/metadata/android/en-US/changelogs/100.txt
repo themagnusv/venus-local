@@ -1,0 +1,4 @@
+First public release.
+- Dashboard, modes and schedule, settings, statistics and events, over Wi-Fi or Bluetooth, without the vendor's cloud
+- Wi-Fi setup and firmware updates over Bluetooth
+- English and Ukrainian

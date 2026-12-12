@@ -1,0 +1,24 @@
+Control your Marstek Venus home battery over Wi-Fi or Bluetooth, without the vendor's cloud. It keeps working when the internet is down.
+
+<b>Features</b>
+<ul>
+<li>Dashboard: charge, stored energy, live power to the grid and the backup socket, mode, temperature</li>
+<li>Modes: self-consumption, AI optimisation, manual schedule with per-rule power, UPS; timed charge and discharge</li>
+<li>Settings: backup power, usable capacity, charging and output limits, LED, Bluetooth, local API, clock sync</li>
+<li>Statistics: energy, power, temperature, battery cells, Wi-Fi signal, events</li>
+<li>Wi-Fi setup and firmware updates over Bluetooth</li>
+<li>Works over the battery's local API, Bluetooth, or the optional Venus Local server</li>
+</ul>
+
+<b>Server</b>
+The optional self-hosted server (Docker) stands in for the vendor cloud and its MQTT broker, so a battery without internet stays stable and keeps the right time. It records history and statistics and connects to Home Assistant.
+
+<b>Privacy</b>
+No account, no analytics, no tracking. The app talks only to your batteries and your own server. Firmware updates are downloaded from a public archive on GitHub when you ask for one.
+
+<b>Supported batteries</b>
+Tested on Venus E 3.0. Venus A, D, E v1/v2 and C are supported but not yet tested on hardware.
+
+"Marstek" and "Venus" are trademarks of their owner. Venus Local is not affiliated with or endorsed by Marstek.
+
+Source code and server: https://github.com/themagnusv/venus-local

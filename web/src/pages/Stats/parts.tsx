@@ -32,9 +32,6 @@ export function Rows({ rows }: { rows: [string, ReactNode][] }) {
   );
 }
 
-/** The app's explanation under a chart or a card. */
-export const Note = ({ children }: { children: ReactNode }) => <p className={styles.note}>{children}</p>;
-
 /** Nothing recorded in this period. */
 export const Empty = ({ text }: { text?: string }) => <p className={styles.empty}>{text ?? t("stats.history_empty")}</p>;
 

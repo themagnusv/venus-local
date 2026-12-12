@@ -27,7 +27,7 @@ interface Props {
 }
 
 /**
- * One setting as the app shows it: icon, title, the app's explanation, and its value or switch. A
+ * One setting as the app shows it: icon, title and its value or switch. A
  * number or choice opens an editor under the row; turning off what the app guards asks first.
  * [canChange] false (the battery or the server away): no value ("—") and no control.
  */
@@ -79,7 +79,6 @@ export function SettingRow({ deviceId, setting, canChange, opened, onOpen }: Pro
         <span className={styles.icon}>{info ? <Icon name={info.icon} /> : null}</span>
         <span className={styles.text}>
           <span className={styles.title}>{title}</span>
-          {info?.description && <span className={styles.desc}>{t(info.description)}</span>}
           {!setting.readable && <span className={styles.desc}>{t("settings.not_reported")}</span>}
         </span>
         <span className={styles.end}>

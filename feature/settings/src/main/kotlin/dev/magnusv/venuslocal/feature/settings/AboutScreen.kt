@@ -47,6 +47,7 @@ internal fun AboutScreen(onBack: () -> Unit, untested: StateFlow<Boolean>, onUnt
                 ValueRow(stringResource(R.string.about_version), version)
                 SettingRow(stringResource(R.string.about_licence), description = "AGPL-3.0", onClick = { uri.openUri("$SOURCE/blob/main/LICENSE") }) {}
                 SettingRow(stringResource(R.string.about_source), description = SOURCE.removePrefix("https://"), onClick = { uri.openUri(SOURCE) }) {}
+                SettingRow(stringResource(R.string.about_privacy), onClick = { uri.openUri("$SOURCE/blob/main/PRIVACY.md") }) {}
             }
             SectionCard(title = stringResource(R.string.about_testing)) {
                 SettingRow(

@@ -108,6 +108,7 @@
     <string name="about_intro">Venus Local керує батареєю напряму через домашній Wi-Fi та Bluetooth. Працює без інтернету й нічого не надсилає в жодну хмару.</string>
     <string name="about_licence">Ліцензія</string>
     <string name="about_source">Вихідний код</string>
+    <string name="about_privacy">Приватність</string>
     <string name="about_version">Версія</string>
     <string name="about_credits">Створено на основі роботи</string>
     <string name="about_testing">Тестування</string>

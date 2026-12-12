@@ -6,7 +6,7 @@ import { Card } from "../../ui/Card";
 import { LineChart, type Series } from "../../ui/charts/LineChart";
 import { axis } from "../../ui/charts/scale";
 import { frameProps, pick, timesOf } from "./lines";
-import { Empty, Note, Placeholder, Rows, Tile } from "./parts";
+import { Empty, Placeholder, Rows, Tile } from "./parts";
 import { useHistory } from "./useStats";
 import styles from "./Stats.module.css";
 
@@ -84,7 +84,6 @@ export const TemperatureTab = memo(function TemperatureTab({ deviceId, zone, onl
             />
           </Card>
         )}
-        <Note>{t("stats.temp_explain")}</Note>
       </div>
     </div>
   );
