@@ -13,7 +13,7 @@ NET=venus-pair-test
 A=10.213.77.10 B=10.213.77.11 SHARED=10.213.77.250
 work=$(mktemp -d)
 
-clean() { docker rm -fv vp-a vp-b vp-battery >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; }
+clean() { docker rm -fv vp-a vp-b vp-battery vp-pull >/dev/null 2>&1 || true; docker network rm $NET >/dev/null 2>&1 || true; }
 if [ "$TAG" = --clean ]; then clean; exit; fi
 finish() {
     status=$?
@@ -45,10 +45,17 @@ for m in "vp-a $A" "vp-b $B"; do
     docker run -d --privileged --name "$1" --hostname "$1" --network $NET --ip "$2" -e DOCKER_TLS_CERTDIR= venus-test-machine >/dev/null
 done
 printf 'FROM python:3-alpine\nRUN pip install -q paho-mqtt\n' | docker build -q -t venus-fake-battery - >/dev/null
-docker save "$IMAGES/venus-local:$TAG" "$IMAGES/venus-web:$TAG" $IMAGES/venus-address:1 eclipse-mosquitto:2.0.21 coredns/coredns:1.15.0 -o "$work/images.tar"
+docker save "$IMAGES/venus-local:$TAG" "$IMAGES/venus-web:$TAG" $IMAGES/venus-address:1 -o "$work/images.tar"
+# The others come through an empty Docker: the store of a used one can lack layers, and what it saves then doesn't load.
+docker run -d --privileged --name vp-pull -e DOCKER_TLS_CERTDIR= venus-test-machine >/dev/null
+wait_for 40 "Docker for the images" docker exec vp-pull docker info
+docker exec vp-pull sh -c 'docker pull -q eclipse-mosquitto:2.0.21 && docker pull -q coredns/coredns:1.15.0' >/dev/null
+docker exec vp-pull docker save eclipse-mosquitto:2.0.21 coredns/coredns:1.15.0 > "$work/others.tar"
+docker rm -fv vp-pull >/dev/null
 prepare() {
     wait_for 40 "$1: Docker" docker exec "$1" docker info
     docker exec -i "$1" docker load -q < "$work/images.tar" >/dev/null
+    docker exec -i "$1" docker load -q < "$work/others.tar" >/dev/null
     docker exec "$1" mkdir /venus
     tar -c deploy docker-compose.yml .env.example server/docker | docker exec -i "$1" tar -x -C /venus
     docker exec "$1" sed -i "s/^#VENUS_TAG=.*/VENUS_TAG=$TAG/" /venus/.env.example
