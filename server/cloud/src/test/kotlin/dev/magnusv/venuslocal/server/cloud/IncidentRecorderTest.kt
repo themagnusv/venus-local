@@ -44,4 +44,24 @@ class IncidentRecorderTest {
         assertEquals("Battery stopped answering", got[0].title)
         assertTrue(got[0].summary, got[0].summary.contains("no startup time request seen"))
     }
+
+    @Test fun `silence on a server the battery isn't on is no incident`() {
+        val got = mutableListOf<IncidentRecorder.Incident>()
+        val role = PairRole(paired = true)
+        val recorder = IncidentRecorder(Files.createTempDirectory("incidents"), {}, { synchronized(got) { got += it } }, after = Duration.ofMillis(200), role = role)
+        fun silent(times: Int) = repeat(times) { recorder.consume("""{"ts":"2026-11-22T01:00:0${it}Z","kind":"mqtt-unanswered","remote":"hub"}""") }
+        silent(8)
+        // It was here, went quiet, and turned up on the other server before the evidence was saved.
+        role.answered()
+        silent(4)
+        Thread.sleep(50)
+        role.peerSays(answeredMillisAgo = 0, winsTie = false)
+        Thread.sleep(600)
+        assertEquals(0, got.size)
+        role.answered()
+        recorder.consume("""{"ts":"2026-11-22T01:00:10Z","kind":"mqtt-answered","remote":"hub"}""")
+        silent(4)
+        Thread.sleep(600)
+        assertEquals(1, got.size)
+    }
 }

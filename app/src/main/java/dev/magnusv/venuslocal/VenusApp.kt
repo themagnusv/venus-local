@@ -13,6 +13,7 @@ import dev.magnusv.venuslocal.core.data.PreferencesHubConnection
 import dev.magnusv.venuslocal.core.data.PreferencesTestingSwitch
 import dev.magnusv.venuslocal.core.hubapi.HubConnection
 import dev.magnusv.venuslocal.core.hubapi.HubException
+import dev.magnusv.venuslocal.core.hubapi.useSharedAddress
 import dev.magnusv.venuslocal.core.hubapi.HubTraffic
 import dev.magnusv.venuslocal.core.hubapi.HubLive
 import dev.magnusv.venuslocal.core.device.driver.AppLog
@@ -28,6 +29,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 
 /** Composition root. Supported hardware is the [DriverRegistry] list; add new drivers there. */
 class VenusApp : Application() {
@@ -70,6 +75,10 @@ class VenusApp : Application() {
         }
         hub = PreferencesHubConnection(this, scope)
         hubLive = HubLive(hub, scope)
+        // With two servers the app belongs on the address they share, or it goes silent with one of them.
+        scope.launch {
+            combine(foreground, hub.settings) { shown, settings -> settings.takeIf { shown } }.filterNotNull().collectLatest { hub.useSharedAddress() }
+        }
         network = AndroidLocalNetwork(this)
         testing = PreferencesTestingSwitch(this, scope)
         val environment = DriverEnvironment(

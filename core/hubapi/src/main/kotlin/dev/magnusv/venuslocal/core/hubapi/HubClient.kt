@@ -28,6 +28,9 @@ class HubClient(address: String, private val token: String? = null) {
 
     suspend fun health(): HealthDto = get("/api/v1/health", HealthDto.serializer())
 
+    /** The server itself, and the second one when there are two. */
+    suspend fun server(): ServerInfoDto = get("/api/v2/server", ServerInfoDto.serializer())
+
     suspend fun devices(): List<DeviceDto> = get("/api/v1/devices", ListSerializer(DeviceDto.serializer()))
 
     suspend fun energy(deviceId: String, period: StatsPeriod, date: LocalDate): EnergyDto =

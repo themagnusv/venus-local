@@ -82,6 +82,9 @@ internal data class MqttStatus(
         mpptPower = null,
     )
 
+    /** The status as text again; [parse] reads it back. */
+    fun payload(): String = raw.entries.joinToString(",") { "${it.key}=${it.value}" }
+
     /** The slots in the Bluetooth 0x0A layout, so the schedule store takes them as they are; null if incomplete. */
     fun schedulePayload(): ByteArray? {
         if (slots.size != ScheduleCodec.SLOT_COUNT) return null

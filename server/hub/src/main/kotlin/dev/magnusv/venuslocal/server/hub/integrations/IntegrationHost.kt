@@ -1,6 +1,7 @@
 package dev.magnusv.venuslocal.server.hub.integrations
 
 import dev.magnusv.venuslocal.core.device.change.Change
+import dev.magnusv.venuslocal.server.cloud.PairRole
 import dev.magnusv.venuslocal.server.hub.devices.DeviceHost
 import dev.magnusv.venuslocal.server.integration.Alert
 import dev.magnusv.venuslocal.server.integration.AlertKind
@@ -14,6 +15,7 @@ import dev.magnusv.venuslocal.server.integration.TestResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -22,6 +24,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import java.net.URLClassLoader
 import java.nio.file.Files
 import java.nio.file.Path
@@ -46,6 +50,10 @@ class IntegrationHost(
     private val enabled: (id: String) -> Boolean = { true },
     /** Alert kinds sent to integrations; the others are still recorded. */
     private val sends: (AlertKind) -> Boolean = { true },
+    /** With a second server: whether the batteries are here. */
+    private val role: PairRole = PairRole(),
+    /** They have to be here for this long first, so a restart doesn't pass Home Assistant back and forth. */
+    private val settleMillis: Long = 20_000,
     private val logLine: (String) -> Unit,
 ) : Hub {
     private val _alerts = MutableSharedFlow<Alert>(extraBufferCapacity = 64)
@@ -82,8 +90,26 @@ class IntegrationHost(
 
     fun start() {
         factories = factories()
+        if (role.paired) followRole()
         val started = factories.mapNotNull { factory -> factory.id.takeIf { startOne(factory) } }
         log("integrations: ${started.joinToString().ifEmpty { "none configured" }}")
+    }
+
+    /** Whether integrations that need the batteries run here now. */
+    @Volatile private var batteriesHere = !role.paired
+
+    private fun followRole() = scope.launch {
+        var since: Long? = null
+        while (isActive) {
+            val now = System.nanoTime() / 1_000_000
+            since = if (role.active) since ?: now else null
+            val here = since?.let { now - it >= settleMillis } == true
+            if (here != batteriesHere) {
+                batteriesHere = here
+                factories.filter { it.needsBatteries }.forEach { runCatching { restart(it.id) } }
+            }
+            delay(minOf(1_000, settleMillis))
+        }
     }
 
     /** Stops [id] and starts it again with the settings as they are now (after the web page changed them); false for an unknown id. */
@@ -124,6 +150,7 @@ class IntegrationHost(
             when {
                 integration == null -> set(false, null, "Not configured").let { job.cancel(); false }
                 !on -> set(true, null, "Switched off").let { job.cancel(); false }
+                factory.needsBatteries && !batteriesHere -> set(true, null, "Runs on the other server").let { job.cancel(); false }
                 else -> {
                     set(true, true, "Started")
                     running[id] = integration to job

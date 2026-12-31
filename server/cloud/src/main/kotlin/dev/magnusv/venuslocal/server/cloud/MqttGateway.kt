@@ -33,6 +33,8 @@ class MqttGateway(
     private val clock: () -> Long = System::currentTimeMillis,
     /** Decisions the broker log can't show (a request that went unanswered, who asked), for the debug log. */
     private val event: (kind: String, fields: Map<String, String>) -> Unit = { _, _ -> },
+    /** With a second server: whether the batteries are on that one. */
+    private val role: PairRole = PairRole(),
 ) {
     private class Battery(val requestTopic: String) {
         @Volatile var status: String? = null
@@ -57,7 +59,7 @@ class MqttGateway(
             Files.readAllLines(file).filter { isRequestTopic(it) }.forEach { batteries.putIfAbsent(idOf(it), Battery(it)) }
         }
         if (pollSeconds > 0) {
-            scheduler.scheduleWithFixedDelay({ batteries.keys.forEach { poll(it) } }, pollSeconds, pollSeconds, TimeUnit.SECONDS)
+            scheduler.scheduleWithFixedDelay({ if (!role.onPeer) batteries.keys.forEach { poll(it) } }, pollSeconds, pollSeconds, TimeUnit.SECONDS)
         }
     }
 
@@ -74,6 +76,7 @@ class MqttGateway(
         if (isStatus(text)) {
             battery.status = text
             battery.statusAt = now
+            role.answered()
         }
         waiter?.takeIf { it.id == id && answers(it.command, text) }?.answer?.complete(text)
     }
@@ -93,6 +96,17 @@ class MqttGateway(
 
     private fun poll(id: String) {
         runCatching { request(id, POLL) }.onFailure { console("mqtt   poll of $id failed: ${it.message}") }
+    }
+
+    /** The batteries' request topics, for the other server: it can ask them before they announce themselves there. */
+    val topics: Set<String> get() = batteries.values.map { it.requestTopic }.toSet()
+
+    /** Topics the other server knows. */
+    fun learn(topics: Collection<String>) {
+        val new = topics.filter { isRequestTopic(it) && !batteries.containsKey(idOf(it)) }
+        if (new.isEmpty()) return
+        new.forEach { batteries.putIfAbsent(idOf(it), Battery(it)) }
+        saveTopics()
     }
 
     /** Topic ids of the batteries seen so far. */

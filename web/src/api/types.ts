@@ -160,6 +160,9 @@ export interface ServerInfo {
     /** Newest first, at most 50; clean: stopped on purpose (restart, update). */
     outages?: { from: string; to: string; seconds: number; clean: boolean }[];
   };
+  /** The second server for the same batteries; absent without one. */
+  peer?: { url: string; batteriesHere: boolean; reachable: boolean; lastContact?: string; version?: string; problem?: string; catchingUp: boolean; clockAheadMillis?: number };
+  sharedAddress?: string;
 }
 
 /** GET /api/v2/activity: a recorded battery's calls (with deviceId), or another caller's. */

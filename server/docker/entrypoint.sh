@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
 
+# "join" fetches the certificates from the first of two servers instead of making its own.
+[ "${1:-}" != join ] || exec /app/bin/venus-local-server "$@"
+
 # A self-signed certificate is enough: the battery does not verify the server certificate on the
 # upload path. Generated once and kept in the certs volume.
 KEYSTORE="${KEYSTORE:-/certs/server.p12}"

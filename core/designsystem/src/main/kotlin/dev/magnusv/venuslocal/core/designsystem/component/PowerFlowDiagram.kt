@@ -34,12 +34,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
@@ -50,6 +53,8 @@ import dev.magnusv.venuslocal.core.designsystem.format.quantity
 import dev.magnusv.venuslocal.core.designsystem.theme.EnergyColors
 import dev.magnusv.venuslocal.core.model.Power
 import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
 
 /**
  * Live energy flow around the battery. Each line animates in the direction energy actually moves
@@ -71,6 +76,8 @@ data class PowerFlowState(
     val solarLabel: String,
     /** +1 charging, −1 discharging, 0 still: the colour of the charge ring. */
     val flow: Int = 0,
+    /** The part of the charge the battery keeps, in percent: striped on the ring. */
+    val reserve: Int? = null,
 )
 
 @Composable
@@ -84,6 +91,7 @@ fun PowerFlowDiagram(state: PowerFlowState, modifier: Modifier = Modifier, heigh
     )
     val soc by animateFloatAsState(state.stateOfCharge / 100f, tween(900), label = "soc")
     val idle = MaterialTheme.colorScheme.outline
+    val night = MaterialTheme.colorScheme.background
     val ring by animateColorAsState(flowColor(state.flow), tween(MOTION_MILLIS), label = "ring")
 
     BoxWithConstraints(modifier.fillMaxWidth().height(height)) {
@@ -102,7 +110,7 @@ fun PowerFlowDiagram(state: PowerFlowState, modifier: Modifier = Modifier, heigh
             state.grid?.let { flowLine(grid, battery, ringRadius, it.watts, EnergyColors.Grid, idle, phase, towardsBattery = it.watts < 0) }
             state.backup?.let { flowLine(backup, battery, ringRadius, it.watts, EnergyColors.Backup, idle, phase, towardsBattery = false) }
             state.solar?.let { flowLine(solar, battery, ringRadius, it.watts, EnergyColors.Solar, idle, phase, towardsBattery = true) }
-            socRing(battery, ringRadius, soc, idle, ring)
+            socRing(battery, ringRadius, soc, idle, ring, night, state.reserve)
         }
 
         val density = LocalDensity.current
@@ -111,6 +119,13 @@ fun PowerFlowDiagram(state: PowerFlowState, modifier: Modifier = Modifier, heigh
         state.grid?.let { NodeBadge(Icons.Rounded.ElectricBolt, state.gridLabel, it, EnergyColors.Grid, grid.dp(NODE)) }
         state.backup?.let { NodeBadge(Icons.Rounded.Power, state.backupLabel, it, EnergyColors.Backup, backup.dp(NODE)) }
         state.solar?.let { NodeBadge(Icons.Rounded.WbSunny, state.solarLabel, it, EnergyColors.Solar, solar.dp(NODE)) }
+
+        state.reserve?.let { reserve ->
+            val at = with(density) { onRing(battery, ringRadius + RESERVE_LABEL_GAP.toPx(), ringAngle(reserve)) }
+            Box(Modifier.offset(at.dp(RESERVE_LABEL).x, at.dp(RESERVE_LABEL).y).size(RESERVE_LABEL), contentAlignment = Alignment.Center) {
+                Text("$reserve%", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, softWrap = false)
+            }
+        }
 
         val ringSize = with(density) { (ringRadius * 2).toDp() }
         Column(
@@ -191,17 +206,55 @@ private fun DrawScope.flowLine(
     }
 }
 
-/** The charge as a ring, like the light ring on the battery's front panel. */
-private fun DrawScope.socRing(center: Offset, radius: Float, soc: Float, track: Color, color: Color) {
-    val stroke = 10.dp.toPx()
+private val RING_STROKE = 10.dp
+private val RESERVE_LABEL = 40.dp
+private val RESERVE_LABEL_GAP = 20.dp
+
+/** Where [percent] is on the ring, in degrees: 0 % at the top, clockwise. */
+private fun ringAngle(percent: Int): Float = -90f + 3.6f * percent
+
+private fun onRing(center: Offset, radius: Float, degrees: Float): Offset {
+    val a = Math.toRadians(degrees.toDouble())
+    return Offset(center.x + radius * cos(a).toFloat(), center.y + radius * sin(a).toFloat())
+}
+
+/**
+ * The charge as a ring, like the light ring on the battery's front panel. The [reserve] is tinted and
+ * striped between two notches, over the charge too, so it stays visible on a full ring.
+ */
+private fun DrawScope.socRing(center: Offset, radius: Float, soc: Float, track: Color, color: Color, night: Color, reserve: Int?) {
+    val stroke = RING_STROKE.toPx()
+    val topLeft = Offset(center.x - radius, center.y - radius)
+    val size = Size(radius * 2, radius * 2)
     drawCircle(track.copy(alpha = 0.6f), radius, center, style = Stroke(stroke))
-    drawArc(
-        color = color,
-        startAngle = -90f,
-        sweepAngle = 360f * soc.coerceIn(0f, 1f),
-        useCenter = false,
-        topLeft = Offset(center.x - radius, center.y - radius),
-        size = androidx.compose.ui.geometry.Size(radius * 2, radius * 2),
-        style = Stroke(stroke, cap = StrokeCap.Round),
-    )
+    val kept = reserve?.takeIf { it > 0 }?.let { 3.6f * it.coerceAtMost(100) }
+    if (kept != null) drawArc(EnergyColors.Discharging.copy(alpha = 0.22f), -90f, kept, false, topLeft, size, style = Stroke(stroke))
+    // The round caps reach past both ends, so the arc is shortened by them and runs from the 0 mark.
+    val cap = Math.toDegrees((stroke / 2 / radius).toDouble()).toFloat()
+    val sweep = 360f * soc.coerceIn(0f, 1f)
+    if (sweep > 0f) {
+        drawArc(color, -90f + cap, (sweep - 2 * cap).coerceAtLeast(0.01f), false, topLeft, size, style = Stroke(stroke, cap = StrokeCap.Round))
+    }
+    if (kept == null) return
+
+    val outer = Rect(center, radius + stroke / 2)
+    val inner = Rect(center, radius - stroke / 2)
+    val zone = Path().apply {
+        arcTo(outer, -90f, kept.coerceAtMost(359.9f), forceMoveTo = true)
+        arcTo(inner, -90f + kept.coerceAtMost(359.9f), -kept.coerceAtMost(359.9f), forceMoveTo = false)
+        close()
+    }
+    clipPath(zone) {
+        val step = 6.dp.toPx()
+        var x = outer.left - outer.height
+        while (x < outer.right) {
+            drawLine(night.copy(alpha = 0.55f), Offset(x, outer.bottom), Offset(x + outer.height, outer.top), strokeWidth = 2.dp.toPx())
+            x += step
+        }
+    }
+    for (percent in listOf(0, reserve)) {
+        val angle = ringAngle(percent)
+        val reach = stroke / 2 + 2.dp.toPx()
+        drawLine(night, onRing(center, radius - reach, angle), onRing(center, radius + reach, angle), strokeWidth = 2.dp.toPx())
+    }
 }

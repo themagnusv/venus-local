@@ -25,14 +25,9 @@
     <string name="signal_explain">A weak or unsteady signal makes the battery drop off Wi-Fi. If it\'s often below \"Good\", move the router or add an access point closer to the battery.</string>
 
     <string name="hub_title">Home server</string>
-    <string name="hub_intro">Statistics and history come from the Venus Local server running at home, which records the battery around the clock. Enter its address.</string>
     <string name="hub_address">Server address</string>
     <string name="hub_token">Password</string>
-    <string name="hub_token_hint">The one chosen in the web page</string>
-    <string name="hub_save">Check and save</string>
     <string name="hub_remove">Forget this server</string>
-    <string name="hub_connected">Connected. The server records %d battery(ies).</string>
-    <string name="hub_where">The address is the server\'s IP and port 8080, for example 192.168.0.132:8080. See server/README.md for setting it up with Docker.</string>
     <string name="hub_missing_title">No home server yet</string>
     <string name="hub_missing_body">History is recorded by the Venus Local server on your network. Set it up once and statistics appear here.</string>
     <string name="hub_setup_action">Set up home server</string>
@@ -40,10 +35,22 @@
     <string name="hub_failed_body">Check that it\'s running and that the phone is on your home network.</string>
     <string name="hub_retry">Try again</string>
     <string name="hub_search">Search this network</string>
-    <string name="hub_searching">Searching for the server…</string>
-    <string name="hub_search_none">No server found on this network. Check that it\'s running, or enter its address.</string>
-    <string name="hub_search_no_wifi">Connect the phone to Wi-Fi to search.</string>
-    <string name="hub_found">Found</string>
+    <string name="hub_on_network">On this network</string>
+    <string name="hub_other_address">Other address</string>
+    <string name="hub_connect">Connect</string>
+    <string name="hub_search_none">No server found</string>
+    <string name="hub_search_no_wifi">No Wi-Fi</string>
+    <string name="hub_shared_address">Shared address</string>
+    <string name="hub_pair_not_in_sync">Not in sync</string>
+    <string name="hub_enter_password">Enter password</string>
+    <string name="hub_change">Change</string>
+    <string name="hub_state_online">Online</string>
+    <string name="hub_state_password">Password required</string>
+    <string name="hub_state_wrong_password">Wrong password</string>
+    <string name="hub_pair_battery_here">Battery is here</string>
+    <string name="hub_pair_in_sync">In sync</string>
+    <string name="hub_pair_catching_up">Catching up</string>
+    <string name="hub_pair_no_answer">No answer</string>
 
     <string name="range_day">24 hours</string>
     <string name="range_week">7 days</string>

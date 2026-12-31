@@ -1,0 +1,4 @@
+- Two home servers: the app shows both, the address they share and which one the battery is on
+- Home server on one page; the search starts by itself
+- The charge ring shows the reserve
+- Opens on the latest values from the home server

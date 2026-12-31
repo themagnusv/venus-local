@@ -1,14 +1,20 @@
 package dev.magnusv.venuslocal.server.hub.db
 
+import java.sql.PreparedStatement
 import java.sql.ResultSet
 import java.sql.Timestamp
 import java.sql.Types
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
+import java.util.UUID
 
 /** History in PostgreSQL (TimescaleDB when available); aggregation runs in the database. */
-class PostgresHistoryRepository(private val db: Database) : HistoryRepository {
+class PostgresHistoryRepository(private val db: Database) : HistoryRepository, RowSync.Dialect {
+    private val sync = RowSync(this)
+
+    init { db.connection { c -> sync.fillEventIds(c) } }
+
     override fun close() = db.close()
 
     override val kind = "PostgreSQL"
@@ -33,50 +39,17 @@ class PostgresHistoryRepository(private val db: Database) : HistoryRepository {
         }
     }
 
-    // Explicit deletes in one transaction, so nothing depends on each store's foreign keys being on
-    // (they cascade, but an SQLite file opened elsewhere may have them off).
-    override fun deleteDevice(id: String): Boolean = db.connection { c ->
-        c.autoCommit = false
-        try {
-            for (table in listOf("sample", "bms_sample", "event")) {
-                c.prepareStatement("DELETE FROM $table WHERE device_id = ?").use { st -> st.setString(1, id); st.executeUpdate() }
-            }
-            val deleted = c.prepareStatement("DELETE FROM device WHERE id = ?").use { st -> st.setString(1, id); st.executeUpdate() > 0 }
-            c.commit()
-            deleted
-        } catch (e: Exception) {
-            c.rollback()
-            throw e
-        } finally {
-            c.autoCommit = true
-        }
-    }
+    override fun deleteDevice(id: String): Boolean = db.connection { c -> sync.remove(c, id, Instant.now()) }
 
     override fun rename(id: String, name: String): Boolean = db.connection { c ->
-        c.prepareStatement("UPDATE device SET name = ? WHERE id = ?").use { st ->
-            st.setString(1, name); st.setString(2, id)
+        c.prepareStatement("UPDATE device SET name = ?, name_at = ? WHERE id = ?").use { st ->
+            st.setString(1, name); st.setTimestamp(2, Timestamp.from(Instant.now())); st.setString(3, id)
             st.executeUpdate() > 0
         }
     }
 
     override fun insertSample(s: Sample): Unit = db.connection { c ->
-        c.prepareStatement(
-            """
-            INSERT INTO sample (device_id, ts, soc, battery_w, grid_w, backup_w, solar_w, mode, temperature_c,
-                                wifi_rssi, charged_total_wh, discharged_total_wh, activity)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING
-            """.trimIndent(),
-        ).use { st ->
-            st.setString(1, s.deviceId); st.setTimestamp(2, Timestamp.from(s.ts)); st.setInt(3, s.soc)
-            st.setNullableInt(4, s.batteryW); st.setNullableInt(5, s.gridW); st.setNullableInt(6, s.backupW)
-            st.setNullableInt(7, s.solarW); st.setString(8, s.mode)
-            if (s.temperatureC != null) st.setDouble(9, s.temperatureC) else st.setNull(9, Types.REAL)
-            st.setNullableInt(10, s.wifiRssi)
-            if (s.chargedTotalWh != null) st.setLong(11, s.chargedTotalWh) else st.setNull(11, Types.BIGINT)
-            if (s.dischargedTotalWh != null) st.setLong(12, s.dischargedTotalWh) else st.setNull(12, Types.BIGINT)
-            st.setString(13, s.activity)
-            st.executeUpdate()
-        }
+        c.prepareStatement(RowSync.INSERT_SAMPLE).use { st -> bindSample(st, s); st.executeUpdate() }
         c.prepareStatement("UPDATE device SET last_seen = GREATEST(COALESCE(last_seen, ?), ?) WHERE id = ?").use { st ->
             st.setTimestamp(1, Timestamp.from(s.ts)); st.setTimestamp(2, Timestamp.from(s.ts)); st.setString(3, s.deviceId)
             st.executeUpdate()
@@ -132,22 +105,7 @@ class PostgresHistoryRepository(private val db: Database) : HistoryRepository {
     }
 
     override fun insertBms(b: BmsSample): Unit = db.connection { c ->
-        c.prepareStatement(
-            """
-            INSERT INTO bms_sample (device_id, ts, voltage_v, current_a, soc, capacity_wh, charge_voltage_v, bms_temp_c,
-                                    mosfet_temp_c, cell_temps_c, cells_mv, error_code, warning_code)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING
-            """.trimIndent(),
-        ).use { st ->
-            st.setString(1, b.deviceId); st.setTimestamp(2, Timestamp.from(b.ts))
-            st.setNullableDouble(3, b.voltageV); st.setNullableDouble(4, b.currentA)
-            st.setNullableInt(5, b.soc); st.setNullableInt(6, b.capacityWh); st.setNullableDouble(7, b.chargeVoltageV)
-            st.setNullableDouble(8, b.bmsTempC); st.setNullableDouble(9, b.mosfetTempC)
-            st.setArray(10, c.createArrayOf("real", b.cellTempsC.map { it.toFloat() }.toTypedArray()))
-            st.setArray(11, c.createArrayOf("integer", b.cellsMv.toTypedArray()))
-            st.setNullableInt(12, b.errorCode); st.setNullableInt(13, b.warningCode)
-            st.executeUpdate()
-        }
+        c.prepareStatement(RowSync.INSERT_BMS).use { st -> bindBms(st, b); st.executeUpdate() }
     }
 
     override fun latestBms(deviceId: String): BmsSample? = db.connection { c ->
@@ -191,7 +149,7 @@ class PostgresHistoryRepository(private val db: Database) : HistoryRepository {
     }
 
     /** Columns in the order of [latestBms]; [bms] returns the same shape. */
-    private fun bmsOf(deviceId: String, rs: ResultSet) = BmsSample(
+    override fun bmsOf(deviceId: String, rs: ResultSet) = BmsSample(
         deviceId = deviceId,
         ts = rs.getTimestamp(1).toInstant(),
         voltageV = rs.getNullableDouble(2),
@@ -275,9 +233,8 @@ class PostgresHistoryRepository(private val db: Database) : HistoryRepository {
     }
 
     override fun insertEvent(deviceId: String?, ts: Instant, kind: String, severity: String, title: String, message: String, params: Map<String, String>): Unit = db.connection { c ->
-        c.prepareStatement("INSERT INTO event (device_id, ts, kind, severity, title, message, params) VALUES (?, ?, ?, ?, ?, ?, ?)").use { st ->
-            st.setString(1, deviceId); st.setTimestamp(2, Timestamp.from(ts)); st.setString(3, kind)
-            st.setString(4, severity); st.setString(5, title); st.setString(6, message); st.setString(7, EventParams.encode(params))
+        c.prepareStatement(RowSync.INSERT_EVENT).use { st ->
+            sync.bindEvent(st, EventRow(0, deviceId, ts, kind, severity, title, message, params, UUID.randomUUID().toString()))
             st.executeUpdate()
         }
     }
@@ -288,26 +245,61 @@ class PostgresHistoryRepository(private val db: Database) : HistoryRepository {
             "ts >= ?".takeIf { from != null },
             kinds?.let { "kind IN (${it.joinToString { "?" }})" },
         ).takeIf { it.isNotEmpty() }?.joinToString(" AND ", prefix = "WHERE ") ?: ""
-        c.prepareStatement("SELECT id, device_id, ts, kind, severity, title, message, params FROM event $where ORDER BY ts DESC LIMIT ?").use { st ->
+        c.prepareStatement("SELECT ${RowSync.EVENT_COLUMNS} FROM event $where ORDER BY ts DESC LIMIT ?").use { st ->
             var i = 1
             if (deviceId != null) st.setString(i++, deviceId)
             if (from != null) st.setTimestamp(i++, Timestamp.from(from))
             kinds?.forEach { st.setString(i++, it) }
             st.setInt(i, limit)
             st.executeQuery().use { rs ->
-                buildList {
-                    while (rs.next()) add(
-                        EventRow(
-                            rs.getLong(1), rs.getString(2), rs.getTimestamp(3).toInstant(), rs.getString(4), rs.getString(5), rs.getString(6),
-                            rs.getString(7), EventParams.decode(rs.getString(8)),
-                        ),
-                    )
-                }
+                buildList { while (rs.next()) add(eventOf(rs)) }
             }
         }
     }
 
-    private fun sampleOf(rs: ResultSet) = Sample(
+    override fun syncDevices(): List<SyncDevice> = db.connection { c -> sync.devices(c) }
+
+    override fun removedDevices(): Map<String, Instant> = db.connection { c -> sync.removed(c) }
+
+    override fun samplesFrom(deviceId: String, from: Instant, limit: Int): List<Sample> = db.connection { c -> sync.samplesFrom(c, deviceId, from, limit) }
+
+    override fun bmsFrom(deviceId: String, from: Instant, limit: Int): List<BmsSample> = db.connection { c -> sync.bmsFrom(c, deviceId, from, limit) }
+
+    override fun eventsFrom(from: Instant, limit: Int): List<EventRow> = db.connection { c -> sync.eventsFrom(c, from, limit) }
+
+    override fun importRows(rows: SyncRows): ImportCount = db.connection { c -> sync.import(c, rows) }
+
+    override fun setTime(st: PreparedStatement, index: Int, value: Instant?) = st.setTimestamp(index, value?.let(Timestamp::from))
+
+    override fun getTime(rs: ResultSet, index: Int): Instant? = rs.getTimestamp(index)?.toInstant()
+
+    override fun bindSample(st: PreparedStatement, s: Sample) {
+        st.setString(1, s.deviceId); st.setTimestamp(2, Timestamp.from(s.ts)); st.setInt(3, s.soc)
+        st.setNullableInt(4, s.batteryW); st.setNullableInt(5, s.gridW); st.setNullableInt(6, s.backupW)
+        st.setNullableInt(7, s.solarW); st.setString(8, s.mode)
+        if (s.temperatureC != null) st.setDouble(9, s.temperatureC) else st.setNull(9, Types.REAL)
+        st.setNullableInt(10, s.wifiRssi)
+        if (s.chargedTotalWh != null) st.setLong(11, s.chargedTotalWh) else st.setNull(11, Types.BIGINT)
+        if (s.dischargedTotalWh != null) st.setLong(12, s.dischargedTotalWh) else st.setNull(12, Types.BIGINT)
+        st.setString(13, s.activity)
+    }
+
+    override fun bindBms(st: PreparedStatement, b: BmsSample) {
+        st.setString(1, b.deviceId); st.setTimestamp(2, Timestamp.from(b.ts))
+        st.setNullableDouble(3, b.voltageV); st.setNullableDouble(4, b.currentA)
+        st.setNullableInt(5, b.soc); st.setNullableInt(6, b.capacityWh); st.setNullableDouble(7, b.chargeVoltageV)
+        st.setNullableDouble(8, b.bmsTempC); st.setNullableDouble(9, b.mosfetTempC)
+        st.setArray(10, st.connection.createArrayOf("real", b.cellTempsC.map { it.toFloat() }.toTypedArray()))
+        st.setArray(11, st.connection.createArrayOf("integer", b.cellsMv.toTypedArray()))
+        st.setNullableInt(12, b.errorCode); st.setNullableInt(13, b.warningCode)
+    }
+
+    override fun eventOf(rs: ResultSet) = EventRow(
+        id = rs.getLong(1), deviceId = rs.getString(2), ts = getTime(rs, 3)!!, kind = rs.getString(4), severity = rs.getString(5),
+        title = rs.getString(6), message = rs.getString(7), params = EventParams.decode(rs.getString(8)), uid = rs.getString(9),
+    )
+
+    override fun sampleOf(rs: ResultSet) = Sample(
         deviceId = rs.getString("device_id"),
         ts = rs.getTimestamp("ts").toInstant(),
         soc = rs.getInt("soc"),
@@ -324,10 +316,10 @@ class PostgresHistoryRepository(private val db: Database) : HistoryRepository {
     )
 }
 
-private fun java.sql.PreparedStatement.setNullableInt(index: Int, value: Int?) =
+private fun PreparedStatement.setNullableInt(index: Int, value: Int?) =
     if (value != null) setInt(index, value) else setNull(index, Types.INTEGER)
 
-private fun java.sql.PreparedStatement.setNullableDouble(index: Int, value: Double?) =
+private fun PreparedStatement.setNullableDouble(index: Int, value: Double?) =
     if (value != null) setDouble(index, value) else setNull(index, Types.REAL)
 
 private fun ResultSet.getNumbers(index: Int): List<Number> =

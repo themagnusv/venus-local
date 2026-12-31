@@ -25,14 +25,9 @@
     <string name="signal_explain">Через слабкий або нестабільний сигнал батарея випадає з Wi-Fi. Якщо він часто нижчий за «Добрий», перемістіть роутер або додайте точку доступу ближче до батареї.</string>
 
     <string name="hub_title">Домашній сервер</string>
-    <string name="hub_intro">Статистика та історія надходять із сервера Venus Local у вашій домашній мережі, який записує дані батареї цілодобово. Вкажіть його адресу.</string>
     <string name="hub_address">Адреса сервера</string>
     <string name="hub_token">Пароль</string>
-    <string name="hub_token_hint">Той, що обрано у вебсторінці</string>
-    <string name="hub_save">Перевірити й зберегти</string>
     <string name="hub_remove">Забути цей сервер</string>
-    <string name="hub_connected">Підключено. Сервер записує батарей: %d.</string>
-    <string name="hub_where">Адреса: IP сервера і порт 8080, наприклад 192.168.0.132:8080. Як запустити його в Docker, див. server/README.md.</string>
     <string name="hub_missing_title">Домашнього сервера ще немає</string>
     <string name="hub_missing_body">Історію записує сервер Venus Local у вашій мережі. Налаштуйте його один раз, і статистика з\'явиться тут.</string>
     <string name="hub_setup_action">Налаштувати сервер</string>
@@ -40,10 +35,22 @@
     <string name="hub_failed_body">Перевірте, що він працює, а телефон підключений до домашньої мережі.</string>
     <string name="hub_retry">Спробувати ще</string>
     <string name="hub_search">Шукати в мережі</string>
-    <string name="hub_searching">Шукаю сервер…</string>
-    <string name="hub_search_none">У цій мережі сервер не знайдено. Перевірте, що він запущений, або введіть адресу.</string>
-    <string name="hub_search_no_wifi">Підключіть телефон до Wi-Fi, щоб шукати.</string>
-    <string name="hub_found">Знайдено</string>
+    <string name="hub_on_network">У цій мережі</string>
+    <string name="hub_other_address">Інша адреса</string>
+    <string name="hub_connect">Підключити</string>
+    <string name="hub_search_none">Сервер не знайдено</string>
+    <string name="hub_search_no_wifi">Немає Wi-Fi</string>
+    <string name="hub_shared_address">Спільна адреса</string>
+    <string name="hub_pair_not_in_sync">Не синхронізовано</string>
+    <string name="hub_enter_password">Ввести пароль</string>
+    <string name="hub_change">Змінити</string>
+    <string name="hub_state_online">Працює</string>
+    <string name="hub_state_password">Потрібен пароль</string>
+    <string name="hub_state_wrong_password">Неправильний пароль</string>
+    <string name="hub_pair_battery_here">Батарея тут</string>
+    <string name="hub_pair_in_sync">Синхронізовано</string>
+    <string name="hub_pair_catching_up">Наздоганяє</string>
+    <string name="hub_pair_no_answer">Не відповідає</string>
 
     <string name="range_day">24 години</string>
     <string name="range_week">7 днів</string>

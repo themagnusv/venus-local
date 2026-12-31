@@ -25,6 +25,8 @@ class IncidentRecorder(
     private val onIncident: (Incident) -> Unit = {},
     private val before: Duration = Duration.ofMinutes(60),
     private val after: Duration = Duration.ofMinutes(3),
+    /** With a second server: whether the batteries are the ones going quiet here, or are on the other one. */
+    private val role: PairRole = PairRole(),
 ) {
     data class Incident(val id: String, val at: Instant, val title: String, val summary: String, val folder: Path)
 
@@ -44,7 +46,7 @@ class IncidentRecorder(
         while (lines.isNotEmpty() && lines.first().at.isBefore(at.minus(before).minus(after))) lines.removeFirst()
         when (json.str("kind")) {
             "mqtt-answered" -> unansweredStreak = 0
-            "mqtt-unanswered" -> if (++unansweredStreak == SILENT_AFTER) trigger(at, "stopped answering ($SILENT_AFTER status requests in a row)")
+            "mqtt-unanswered" -> if (!role.lastHere) unansweredStreak = 0 else if (++unansweredStreak == SILENT_AFTER) trigger(at, "stopped answering ($SILENT_AFTER status requests in a row)")
             "mqtt-log" -> {
                 val text = json.str("line").orEmpty()
                 if ("already connected, closing old connection" in text && "Client mst_" in text) {
@@ -78,6 +80,8 @@ class IncidentRecorder(
         Files.writeString(folder.resolve("summary.md"), summary)
         val title = if (summary.contains(RESTARTED)) "Battery restarted" else "Battery stopped answering"
         console("incident: saved to $folder")
+        // It went to the other server, which knows how it is.
+        if (!role.lastHere) return console("incident: the battery is on the other server now; not reported")
         onIncident(Incident(id, at, title, summary, folder))
     }
 

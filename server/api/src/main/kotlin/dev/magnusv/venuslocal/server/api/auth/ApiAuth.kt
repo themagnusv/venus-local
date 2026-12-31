@@ -152,6 +152,17 @@ class ApiAuth(
         return ChangePassword.Ok(newSession(now))
     }
 
+    /** The other of two servers replaced the password file: that password counts from now on, and every session ends. */
+    @Synchronized
+    fun reloadPassword() {
+        val file = passwordFile ?: return
+        val now = readPassword(file) ?: return
+        if (passwordLocked || now == passwordHash) return
+        val first = passwordHash == null
+        passwordHash = now
+        if (!first) { sessions.clear(); save() }
+    }
+
     private fun newSession(now: Instant): String {
         val bytes = ByteArray(32).also(random::nextBytes)
         val session = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)

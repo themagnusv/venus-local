@@ -49,6 +49,20 @@ class AlertRules(private val settings: HubConfig.AlertSettings) {
         states.getOrPut(deviceId) { State() }.grid = gridLost(deviceId, name, lostAt)
     }
 
+    /**
+     * Taking over from the other server: what it reported and didn't close ([open], from the stored
+     * events) is still open here, and silence counts from now.
+     */
+    @Synchronized
+    fun takeOver(deviceId: String, open: List<Alert>, now: Instant) {
+        states[deviceId] = State(
+            low = open.firstOrNull { it.kind == AlertKind.LowBattery },
+            offline = open.firstOrNull { it.kind == AlertKind.Offline },
+            grid = open.firstOrNull { it.kind == AlertKind.GridLost },
+            lastReading = now,
+        )
+    }
+
     /** A successful reading of [soc] percent at [at], while the battery was doing [activity]. */
     @Synchronized
     fun onReading(deviceId: String, name: String, soc: Int, at: Instant, activity: BatteryActivity? = null): List<Alert> {

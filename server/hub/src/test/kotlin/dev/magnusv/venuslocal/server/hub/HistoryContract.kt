@@ -2,9 +2,13 @@ package dev.magnusv.venuslocal.server.hub
 
 import dev.magnusv.venuslocal.server.hub.db.BmsSample
 import dev.magnusv.venuslocal.server.hub.db.EnergyUnit
+import dev.magnusv.venuslocal.server.hub.db.EventRow
 import dev.magnusv.venuslocal.server.hub.db.HistoryRepository
+import dev.magnusv.venuslocal.server.hub.db.ImportCount
 import dev.magnusv.venuslocal.server.hub.db.Sample
 import dev.magnusv.venuslocal.server.hub.db.SqliteHistoryRepository
+import dev.magnusv.venuslocal.server.hub.db.SyncDevice
+import dev.magnusv.venuslocal.server.hub.db.SyncRows
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -174,6 +178,99 @@ abstract class HistoryContract {
         repo.insertEvent(null, Instant.parse("2026-11-14T12:00:00Z"), "battery-incident", "warning", "restart", "details")
         assertEquals(listOf("BatteryRecovered", "LowBattery"), repo.events(id, 10).map { it.kind })
         assertEquals("battery-incident", repo.events(null, 1).single().kind)
+    }
+
+    @Test
+    fun rowsFromTheOtherServerAreAddedOnceAndTheNewestReadingMovesOn() {
+        val id = "import-test"
+        repo.upsertDevice(id, "Battery", "Venus E 3.0", "192.168.0.5", 148)
+        val t0 = Instant.parse("2026-11-14T10:00:00Z")
+        // Stored here with microseconds; the other server knows the same reading to the millisecond.
+        repo.insertSample(Sample(id, t0.plusNanos(123_456_000), soc = 50))
+        repo.insertBms(BmsSample(id, t0.plusNanos(123_456_000), voltageV = 53.0))
+        val rows = SyncRows(
+            samples = listOf(Sample(id, t0.plusMillis(123), soc = 50), Sample(id, t0.plusSeconds(15), soc = 51), Sample(id, t0.plusSeconds(15), soc = 51)),
+            bms = listOf(BmsSample(id, t0.plusMillis(123), voltageV = 53.0), BmsSample(id, t0.plusSeconds(300), voltageV = 54.0, cellsMv = listOf(3389, 3380))),
+            events = listOf(EventRow(7, id, t0, "GridLost", "info", "lost", "", mapOf("name" to "Battery"), uid = "import-1")),
+        )
+        assertEquals(ImportCount(1, 1, 1), repo.importRows(rows))
+        assertEquals(ImportCount(0, 0, 0), repo.importRows(rows))
+        assertEquals(listOf(50, 51), repo.samplesFrom(id, t0, 10).map { it.soc })
+        assertEquals(listOf(3389, 3380), repo.latestBms(id)!!.cellsMv)
+        assertEquals(mapOf("name" to "Battery"), repo.events(id, 10).single().params)
+        assertEquals(t0.plusSeconds(15), repo.devices().single { it.id == id }.lastSeen)
+        // Readings of a battery nobody recorded are left out.
+        assertEquals(ImportCount(0, 0, 0), repo.importRows(SyncRows(samples = listOf(Sample("nobody", t0, soc = 1)))))
+    }
+
+    @Test
+    fun rowsAreReadInPagesOldestFirst() {
+        val id = "pages-test"
+        repo.upsertDevice(id, "Battery", "Venus E 3.0", null, null)
+        val t0 = Instant.parse("2026-10-14T10:00:00Z")
+        for (i in 0 until 5) {
+            repo.insertSample(Sample(id, t0.plusSeconds(i * 15L), soc = i))
+            repo.insertBms(BmsSample(id, t0.plusSeconds(i * 15L), soc = i))
+            repo.insertEvent(id, t0.plusSeconds(i * 15L), "GridLost", "info", "$i", "")
+        }
+        assertEquals(listOf(1, 2), repo.samplesFrom(id, t0.plusSeconds(15), 2).map { it.soc })
+        assertEquals(listOf(3, 4), repo.bmsFrom(id, t0.plusSeconds(45), 10).map { it.soc })
+        val events = repo.eventsFrom(t0.plusSeconds(15), 2)
+        assertEquals(listOf("1", "2"), events.map { it.title })
+        assertEquals(2, events.mapNotNull { it.uid }.distinct().size)
+    }
+
+    @Test
+    fun theNewerNameWinsAndTheServerThatHeardTheBatteryLastKnowsItsAddress() {
+        val id = "merge-test"
+        repo.upsertDevice(id, "Venus e4f5", "Venus E 3.0", "192.168.0.5", 148)
+        val theirs = repo.syncDevices().single { it.id == id }
+        val now = Instant.now()
+        fun name() = repo.syncDevices().single { it.id == id }
+        repo.importRows(SyncRows(devices = listOf(theirs.copy(name = "Garage", nameAt = now.minusSeconds(60), host = "192.168.0.9", lastSeen = now))))
+        assertEquals("Garage" to "192.168.0.9", name().let { it.name to it.host })
+        assertTrue(repo.rename(id, "Cellar"))
+        repo.importRows(SyncRows(devices = listOf(theirs.copy(name = "Garage", nameAt = now.minusSeconds(60), host = "192.168.0.5", lastSeen = now.minusSeconds(60)))))
+        assertEquals("Cellar" to "192.168.0.9", name().let { it.name to it.host })
+    }
+
+    @Test
+    fun aRemovedBatteryStaysRemovedUntilItIsFoundAgain() {
+        val id = "tombstone-test"
+        val old = SyncDevice(id, "Battery", null, "Venus E 3.0", null, 148, Instant.now().minusSeconds(7200), Instant.now().minusSeconds(60))
+        val sample = Sample(id, Instant.now().minusSeconds(60), soc = 50)
+        assertEquals(1, repo.importRows(SyncRows(devices = listOf(old), samples = listOf(sample))).samples)
+        assertTrue(repo.deleteDevice(id))
+        // The other server still has it.
+        assertEquals(0, repo.importRows(SyncRows(devices = listOf(old), samples = listOf(sample))).samples)
+        assertTrue(repo.syncDevices().none { it.id == id })
+        // Found again there, later: it comes back, without the old readings.
+        val again = old.copy(firstSeen = Instant.now().plusSeconds(60))
+        val fresh = Sample(id, Instant.now().plusSeconds(61), soc = 60)
+        assertEquals(1, repo.importRows(SyncRows(devices = listOf(again), samples = listOf(sample, fresh))).samples)
+        // The removal arriving once more leaves the found-again battery alone; a later one removes it.
+        repo.importRows(SyncRows(removed = repo.removedDevices().filterKeys { it == id }))
+        assertTrue(repo.syncDevices().any { it.id == id })
+        repo.importRows(SyncRows(removed = mapOf(id to Instant.now().plusSeconds(120))))
+        assertTrue(repo.syncDevices().none { it.id == id })
+        assertEquals(null, repo.firstSample(id))
+    }
+
+    @Test
+    fun anImportThatFailsLeavesNothingBehind() {
+        val id = "rollback-test"
+        repo.upsertDevice(id, "Battery", "Venus E 3.0", null, null)
+        val t0 = Instant.parse("2026-11-14T10:00:00Z")
+        // The events fail after the readings went in: those must not stay.
+        val broken = object : AbstractList<EventRow>() {
+            override val size = 1
+            override fun get(index: Int): EventRow = error("broken page")
+        }
+        val rows = SyncRows(samples = listOf(Sample(id, t0, soc = 1)), events = broken)
+        assertTrue(runCatching { repo.importRows(rows) }.isFailure)
+        assertEquals(null, repo.firstSample(id))
+        assertTrue(repo.events(id, 10).isEmpty())
+        assertEquals(1, repo.importRows(rows.copy(events = emptyList())).samples)
     }
 }
 

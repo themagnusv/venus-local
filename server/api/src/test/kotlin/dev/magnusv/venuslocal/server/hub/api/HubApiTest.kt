@@ -2,9 +2,16 @@ package dev.magnusv.venuslocal.server.hub.api
 
 import dev.magnusv.venuslocal.server.LogBuffer
 import dev.magnusv.venuslocal.server.cloud.BackupStore
+import dev.magnusv.venuslocal.server.cloud.PairRole
 import dev.magnusv.venuslocal.server.hub.TestDatabase
 import dev.magnusv.venuslocal.server.hub.db.BmsSample
 import dev.magnusv.venuslocal.server.hub.db.Sample
+import dev.magnusv.venuslocal.server.api.ServerSettings
+import dev.magnusv.venuslocal.server.hub.db.SqliteHistoryRepository
+import dev.magnusv.venuslocal.server.hub.peer.PeerJoin
+import dev.magnusv.venuslocal.server.hub.peer.PeerLink
+import dev.magnusv.venuslocal.server.hub.peer.PeerSeal
+import io.ktor.client.statement.bodyAsBytes
 import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.post
@@ -108,5 +115,77 @@ class HubApiTest {
         assertEquals(HttpStatusCode.Unauthorized, client.get("/api/v1/log").status)
         val page = client.get("/api/v1/log?after=1&limit=1") { header("Authorization", "Bearer secret") }.bodyAsText()
         assertTrue(page, page.contains("\"seq\":2,") && page.contains("\"source\":\"mqtt\"") && page.endsWith("\"next\":2}"))
+    }
+
+    @Test
+    fun changesAreRefusedWhileTheBatteryIsOnTheOtherServer() = testApplication {
+        val role = PairRole(paired = true)
+        role.peerSays(answeredMillisAgo = 1_000, winsTie = false)
+        application { with(HubApi(repo, zone, auth = null, role = role)) { module() } }
+        fun post() = runBlocking { client.post("/api/v1/devices/x/mqtt") { contentType(ContentType.Application.Json); setBody("""{"payload":"cd=59,led=0"}""") }.status }
+        assertEquals(HttpStatusCode.Conflict, post())
+        assertEquals(HttpStatusCode.OK, client.get("/api/v1/devices").status)
+        // It came here: the request goes on (and finds no broker in this test).
+        role.answered()
+        assertEquals(HttpStatusCode.NotFound, post())
+    }
+
+    @Test
+    fun theOtherServerNeedsItsSecretNotThePassword() = testApplication {
+        val dir = Files.createTempDirectory("peer")
+        SqliteHistoryRepository("jdbc:sqlite:${dir.resolve("history.db")}").use { store ->
+            val link = PeerLink("http://127.0.0.1:1", "0123456789abcdef", store, PairRole(paired = true), null, dir, "test", {})
+            application { with(HubApi(store, zone, auth = ApiAuth("secret", null), peer = link)) { module() } }
+            val seal = PeerSeal("0123456789abcdef")
+            val question = seal.sealRequest("""{"v":1,"server":"other"}""".toByteArray())
+            val answer = client.post(PeerLink.PATH) { setBody(question) }
+            assertEquals(HttpStatusCode.OK, answer.status)
+            assertTrue(seal.openReply(answer.bodyAsBytes(), question)!!.decodeToString().contains("\"version\":\"test\""))
+            assertEquals(HttpStatusCode.Forbidden, client.post(PeerLink.PATH) { setBody(ByteArray(100)) }.status)
+            assertEquals(HttpStatusCode.PayloadTooLarge, client.post(PeerLink.PATH) { setBody(ByteArray(PeerLink.MAX_REQUEST + 1)) }.status)
+            assertEquals(HttpStatusCode.Unauthorized, client.get("/api/v1/devices").status)
+            // A search, which has no password, can tell that the two belong together.
+            assertTrue(client.get("/api/v1/health").bodyAsText().contains("\"peer\":\"http://127.0.0.1:1\""))
+        }
+    }
+
+    @Test
+    fun aSecondMachineJoinsWithTheCodeAndNoPassword() = testApplication {
+        val data = Files.createTempDirectory("join")
+        val certs = Files.createTempDirectory("certs")
+        listOf("server.p12", "mqtt-cert.pem", "mqtt-key.pem").forEach { Files.writeString(certs.resolve(it), it) }
+        application { with(HubApi(repo, zone, auth = ApiAuth("secret", null), join = PeerJoin(data, certs, {}, env = { emptyMap() }))) { module() } }
+        val code = "00112233445566778899aabbccddeeff"
+        val question = PeerSeal(code).sealRequest("""{"address":"192.168.0.11"}""".toByteArray())
+        // 403 also tells the installer that this version can take a second server in.
+        assertEquals(HttpStatusCode.Forbidden, client.post(PeerJoin.PATH) { setBody(question) }.status)
+        Files.writeString(data.resolve("peer-invite"), "CODE=$code\nEXPIRES=99999999999\nPEER_SECRET=s\n")
+        assertEquals(HttpStatusCode.OK, client.post(PeerJoin.PATH) { setBody(question) }.status)
+        assertEquals(HttpStatusCode.Forbidden, client.post(PeerJoin.PATH) { setBody(question) }.status)
+        assertEquals(HttpStatusCode.PayloadTooLarge, client.post(PeerJoin.PATH) { setBody(ByteArray(PeerJoin.MAX_REQUEST + 1)) }.status)
+    }
+
+    @Test
+    fun withoutASecondServerThereIsNoSuchRoute() = testApplication {
+        application { with(HubApi(repo, zone, auth = null)) { module() } }
+        assertEquals(HttpStatusCode.NotFound, client.post(PeerLink.PATH) { setBody(ByteArray(100)) }.status)
+    }
+
+    @Test
+    fun settingsAndPasswordFromTheOtherServerCountAtOnce() {
+        val dir = Files.createTempDirectory("reload")
+        val (mine, theirs) = listOf("a", "b").map { ApiAuth(null, null, dir.resolve("$it-sessions"), dir.resolve("$it-password")) }
+        theirs.setPassword("the new password")
+        val session = (mine.setPassword("the old password") as ApiAuth.SetPassword.Ok).session
+        Files.copy(dir.resolve("b-password"), dir.resolve("a-password"), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        mine.reloadPassword()
+        assertTrue(mine.bearerOk("Bearer the new password") && !mine.bearerOk("Bearer the old password") && !mine.sessionOk(session))
+
+        val file = dir.resolve("settings.json")
+        val settings = ServerSettings(file, null) { if (it == "NTFY_TOKEN") "from env" else null }
+        ServerSettings(file, null).setValues(mapOf("NTFY_URL" to "https://ntfy.example/x", "NTFY_TOKEN" to "other"))
+        ServerSettings(file, null).setEnabled("telegram", false)
+        assertEquals(setOf("NTFY_URL", "telegram"), settings.reload())
+        assertEquals("https://ntfy.example/x" to "from env", settings.value("NTFY_URL") to settings.value("NTFY_TOKEN"))
     }
 }

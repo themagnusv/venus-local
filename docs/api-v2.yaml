@@ -526,6 +526,19 @@ components:
         historyBytes: { type: integer }
         dataBytes: { type: integer }
         logBytes: { type: integer, description: "The raw logs (hourly cloud-*.jsonl files)" }
+        peer:
+          type: object
+          description: The second server for the same batteries (PEER_URL); absent without one
+          required: [url, batteriesHere, reachable, catchingUp]
+          properties:
+            url: { type: string }
+            batteriesHere: { type: boolean, description: "The batteries are on this server; false: on the other one" }
+            reachable: { type: boolean }
+            lastContact: { type: string, format: date-time }
+            version: { type: string }
+            problem: { type: string, description: Why it can't be reached }
+            catchingUp: { type: boolean, description: Its history is still being fetched }
+            clockAheadMillis: { type: integer }
         availability:
           type: object
           properties:

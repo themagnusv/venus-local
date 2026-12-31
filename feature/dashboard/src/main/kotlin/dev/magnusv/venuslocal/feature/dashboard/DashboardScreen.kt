@@ -224,6 +224,7 @@ private fun DashboardContent(
                 backupLabel = stringResource(R.string.dashboard_backup),
                 solarLabel = stringResource(R.string.dashboard_solar),
                 flow = flow,
+                reserve = depthOfDischarge?.let { 100 - it },
             ),
         )
         EnergyCard(status, live.today, live.pending, stats.energy)

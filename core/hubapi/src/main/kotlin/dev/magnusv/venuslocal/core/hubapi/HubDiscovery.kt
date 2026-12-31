@@ -15,8 +15,26 @@ import java.net.Inet4Address
 import java.net.InetAddress
 import java.net.URI
 
-/** A hub that answered on the local network. [address] is ready to use as the hub address. */
-data class FoundHub(val address: String, val zone: String)
+/**
+ * A hub that answered on the local network. [address] is ready to use as the hub address; [peer] is the
+ * own address of the second server, if it has one.
+ */
+data class FoundHub(val address: String, val zone: String, val peer: String? = null)
+
+/**
+ * Two servers with a shared address answer three times: only the shared one is kept, since it leads to
+ * whichever is alive. It is the one that neither server calls the other's own. While that can't be told
+ * (one of them is off, or no address is shared) a pair shows as found once the search is [done], and as
+ * its first answer before that.
+ */
+fun List<FoundHub>.withPairsAsOne(done: Boolean): List<FoundHub> {
+    val own = mapNotNull { it.peer }.toSet()
+    val shared = filter { it.peer != null && it.address !in own && any { other -> other.address == it.peer } }
+    // Each server of a pair by the address the other one gives it.
+    val covered = shared.flatMap { s -> listOfNotNull(s.peer) + filter { it.address == s.peer }.mapNotNull { it.peer } }.toSet()
+    val left = filter { it.address !in covered }
+    return if (done) left else left.distinctBy { it.peer ?: it.address }
+}
 
 /**
  * Finds home hubs on the local network. Multicast discovery doesn't reach the LAN from a Docker
@@ -83,7 +101,7 @@ class HubDiscovery(
                     null -> get(host, port, "devices", timeoutMillis)?.let { json.decodeFromString(ListSerializer(DeviceDto.serializer()), it) } != null
                     else -> false
                 }
-                FoundHub("$host:$port", health.zone).takeIf { isHub }
+                FoundHub("$host:$port", health.zone, health.peer?.substringAfter("://")?.trimEnd('/')).takeIf { isHub }
             }.getOrNull()
         }
 

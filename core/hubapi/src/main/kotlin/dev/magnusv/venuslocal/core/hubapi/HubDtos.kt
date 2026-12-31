@@ -13,6 +13,8 @@ data class HealthDto(
     val zone: String,
     /** Identifies a Venus Local hub to network discovery; absent on other services and older hubs. */
     val service: String? = null,
+    /** The second server's own address when there are two, so a search shows the pair as one. */
+    val peer: String? = null,
 )
 
 @Serializable

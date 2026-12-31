@@ -36,3 +36,4 @@ keystore.properties
 
 # Tool output
 .playwright-mcp/
+__pycache__/

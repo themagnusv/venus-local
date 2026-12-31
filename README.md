@@ -50,6 +50,7 @@ Wi-Fi or Bluetooth.
   PostgreSQL/TimescaleDB
 - Controls over Wi-Fi through MQTT, one change at a time, verified by reading back
 - [API](docs/api-v2.yaml) with a live event stream; [integration plugins](docs/integrations.md)
+- [A second server](docs/two-servers.md) that takes over when the first one dies (optional)
 - Home Assistant (readings and controls), ntfy, Home Assistant webhook, Telegram, Pushover
 - Installer, setup check and optional DNS
 
@@ -135,13 +136,12 @@ and ports 80, 443, 8080 and 8883 free.
 <summary><b>Installer</b></summary>
 
 ```sh
-git clone https://github.com/themagnusv/venus-local.git
-cd venus-local
-./deploy/install.sh
+curl -fsSL https://raw.githubusercontent.com/themagnusv/venus-local/main/deploy/install.sh | sh
 ```
 
-It asks a few questions (your network, time zone, DNS, web UI and its password), writes `.env`,
-starts the server, tells you what to change on the router and runs the setup check.
+It downloads the newest release to `~/venus-local`, installs Docker if you want it to, and shows a menu:
+quick or custom setup, a second server, a check, updates. At the end it tells you what to change on the
+router. Later: `~/venus-local/deploy/install.sh`.
 
 </details>
 

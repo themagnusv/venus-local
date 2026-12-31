@@ -40,6 +40,8 @@ android {
     }
 
     buildTypes {
+        // Beside the released app, whose signature a debug build can't update.
+        debug { applicationIdSuffix = ".debug" }
         release {
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
             isMinifyEnabled = true

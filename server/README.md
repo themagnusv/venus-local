@@ -20,14 +20,13 @@ On any always-on machine on your LAN (a Raspberry Pi 4 or better is plenty) with
 443, 8080 and 8883 free:
 
 ```sh
-git clone https://github.com/themagnusv/venus-local.git
-cd venus-local
-./deploy/install.sh
+curl -fsSL https://raw.githubusercontent.com/themagnusv/venus-local/main/deploy/install.sh | sh
 ```
 
-The installer asks a few questions (your time zone, whether to run the DNS here, Home Assistant,
-alerts), writes `.env`, starts everything, tells you what to change on the router and runs the setup
-check. Run it again to change the answers; `./deploy/check.sh` repeats the check. By hand:
+The installer downloads the newest release to `~/venus-local`. *Quick setup* finds out what it can and asks
+the rest; *Custom setup* asks for everything. It writes `.env`, starts the server, tells you what to change
+on the router and runs the setup check. Run `./deploy/install.sh` there again to change the answers, check,
+update or [add a second server](../docs/two-servers.md). By hand, from a checkout:
 `cp .env.example .env`, edit it, `docker compose up -d`.
 
 Set `TZ` in `.env` to your time zone. The battery's schedules follow the clock this server gives it,

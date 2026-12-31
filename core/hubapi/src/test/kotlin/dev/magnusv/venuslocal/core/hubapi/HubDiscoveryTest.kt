@@ -48,6 +48,27 @@ class HubDiscoveryTest {
         }
     }
 
+    private fun hub(host: Int, peer: Int? = null) = FoundHub("192.168.0.$host:8080", "z", peer?.let { "192.168.0.$it:8080" })
+
+    @Test
+    fun `a pair shows as its shared address, whichever server holds it`() {
+        for (behind in listOf(10 to 11, 11 to 10)) {
+            val shared = hub(12, peer = behind.second)
+            val all = listOf(hub(10, peer = 11), hub(11, peer = 10), shared, hub(50))
+            for (order in listOf(all, all.reversed())) assertEquals(setOf(shared, hub(50)), order.withPairsAsOne(done = true).toSet())
+        }
+    }
+
+    @Test
+    fun `without a shared address or with one server off everything found stays`() {
+        val apart = listOf(hub(10, peer = 11), hub(11, peer = 10))
+        assertEquals(apart, apart.withPairsAsOne(done = true))
+        val oneOff = listOf(hub(12, peer = 11), hub(10, peer = 11))
+        assertEquals(oneOff, oneOff.withPairsAsOne(done = true))
+        assertEquals(oneOff.take(1), oneOff.withPairsAsOne(done = false))
+        assertEquals(listOf(hub(10), hub(50)), listOf(hub(10), hub(50)).withPairsAsOne(done = false))
+    }
+
     @Test
     fun `asks the stand-in cloud's address first`() = runBlocking {
         val asked = mutableListOf<String>()

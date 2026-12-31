@@ -11,10 +11,12 @@ import dev.magnusv.venuslocal.core.model.BatteryStatus
 import dev.magnusv.venuslocal.core.model.DeviceIdentity
 import dev.magnusv.venuslocal.server.integration.Alert
 import dev.magnusv.venuslocal.server.integration.AlertKind
+import dev.magnusv.venuslocal.server.integration.Severity
 import dev.magnusv.venuslocal.server.hub.alerts.AlertRules
 import dev.magnusv.venuslocal.server.hub.alerts.ProtectionFlags
 import dev.magnusv.venuslocal.driver.marstek.mqtt.VenusMqttReadings
 import dev.magnusv.venuslocal.server.cloud.MqttGateway
+import dev.magnusv.venuslocal.server.cloud.PairRole
 import dev.magnusv.venuslocal.server.hub.db.BmsSample
 import dev.magnusv.venuslocal.server.hub.db.DeviceRow
 import dev.magnusv.venuslocal.server.hub.db.HistoryRepository
@@ -63,6 +65,10 @@ class HubCollector(
     private val readings: LiveReadings? = null,
     /** Addresses that called the stand-in cloud lately: a new battery shows up here within minutes. */
     private val callers: () -> List<String> = { emptyList() },
+    /** With a second server: whether this one looks after the batteries. */
+    private val role: PairRole = PairRole(),
+    /** The records changed (a battery came from the other server, or was removed there). */
+    private val recordsChanged: suspend () -> Unit = {},
 ) {
     /**
      * Inside a container the hub's own subnet isn't the battery's, so the driver is pointed at the
@@ -98,7 +104,7 @@ class HubCollector(
         recording.remove(id)?.cancelAndJoin()
         synchronized(claimed) { claimed.remove(id) }
         mqttRecorded.remove(id)
-        alertLock.withLock { rules.forget(id); protection.forget(id) }
+        alertLock.withLock { rules.forget(id); protection.forget(id); duty.remove(id) }
         readings?.remove(id)
         log("hub: $id removed; no longer recorded")
     }
@@ -108,8 +114,9 @@ class HubCollector(
 
     fun start() {
         val known = runCatching { repository.devices() }.getOrDefault(emptyList())
+        if (role.paired && mqtt != null) return startPaired(mqtt)
         known.forEach(::seedGrid)
-        known.forEach(::seedProtection)
+        known.forEach { seedProtection(it.id) }
         if (mqtt != null && !config.localApi && known.isNotEmpty()) {
             log("hub: recording ${known.joinToString { it.name }} from the MQTT status; local API not polled (HUB_LOCAL_API=1 to poll it)")
             known.forEach { row -> synchronized(claimed) { claimed.add(row.id) }; mqttRecorded.add(row.id) }
@@ -124,6 +131,69 @@ class HubCollector(
         }
         if (config.discoverMinutes > 0) scope.launch(Dispatchers.IO) { discoverLoop() }
         else if (config.batteries.isEmpty()) log("hub: no BATTERIES and discovery is off, nothing to record")
+    }
+
+    /**
+     * One of two servers: batteries are recorded from the MQTT status only and mostly learned from the
+     * other server. The network is searched only for a battery that answers on this broker and that
+     * neither server has recorded; a second server searching on its own would ask the batteries' local
+     * API next to the first, which Control 148 can hang on.
+     */
+    private fun startPaired(gateway: MqttGateway) {
+        log("hub: one of two servers; recording from the MQTT status")
+        scope.launch(Dispatchers.IO) {
+            while (isActive) {
+                runCatching { followRecords() }.onFailure { if (it is CancellationException) throw it else log("hub: reading the battery records failed: $it") }
+                delay(MQTT_CHECK_MILLIS)
+            }
+        }
+        val unknownHere = { role.active && role.lastHere && gateway.ids.size > mqttRecorded.size }
+        if (config.discoverMinutes > 0) scope.launch(Dispatchers.IO) { watchBroker(gateway, unknownHere) }
+        scope.launch(Dispatchers.IO) { watchCallers(unknownHere) }
+    }
+
+    /** Records batteries that came from the other server and stops with the ones removed there. */
+    private suspend fun followRecords() {
+        val rows = repository.devices()
+        val gone = mqttRecorded - rows.map { it.id }.toSet()
+        gone.forEach { forget(it) }
+        val new = rows.filter { row -> synchronized(claimed) { claimed.add(row.id) } }
+        new.forEach { row ->
+            log("hub: recording ${row.name} from the MQTT status")
+            mqttRecorded.add(row.id)
+            scope.launch(Dispatchers.IO) { recordFromMqtt(row) }
+        }
+        if (gone.isNotEmpty() || new.isNotEmpty()) recordsChanged()
+    }
+
+    /** Batteries whose alerts are this server's business now; see [onDuty]. */
+    private val duty = mutableSetOf<String>()
+
+    /**
+     * Whether alerts about a battery are raised here; under [alertLock]. On taking over, what is still open
+     * is read from the events first, so nothing is reported twice and nothing stays open.
+     */
+    private fun onDuty(id: String, name: String): Boolean {
+        if (!role.paired) return true
+        if (!role.active) {
+            if (duty.remove(id)) { rules.forget(id); protection.forget(id) }
+            return false
+        }
+        if (duty.add(id)) {
+            fun open(from: AlertKind, to: AlertKind) = runCatching { repository.events(id, 1, kinds = setOf(from.name, to.name)) }
+                .getOrDefault(emptyList()).firstOrNull()?.takeIf { it.kind == from.name }
+                ?.let { Alert(id, name, from, if (it.severity == "info") Severity.Info else Severity.Warning, it.title, it.message, it.ts, it.params) }
+            rules.takeOver(
+                id,
+                listOfNotNull(
+                    open(AlertKind.LowBattery, AlertKind.BatteryRecovered), open(AlertKind.Offline, AlertKind.BackOnline), open(AlertKind.GridLost, AlertKind.GridBack),
+                ),
+                Instant.now(),
+            )
+            protection.forget(id)
+            seedProtection(id)
+        }
+        return true
     }
 
     /** A battery named in BATTERIES: wait for it at that address (or found again nearby), then record it. */
@@ -237,10 +307,10 @@ class HubCollector(
      * [HubConfig.discoverMinutes], to register it; while there are no more batteries on the broker
      * than recorded ones, nothing is sent.
      */
-    private suspend fun watchBroker(gateway: MqttGateway) {
+    private suspend fun watchBroker(gateway: MqttGateway, wanted: () -> Boolean = { gateway.ids.size > mqttRecorded.size }) {
         while (scope.isActive) {
             delay(config.discoverMinutes * 60_000)
-            if (gateway.ids.size <= mqttRecorded.size) continue
+            if (!wanted()) continue
             log("hub: a battery on the broker isn't recorded yet; searching the network for it")
             for (subnet in searchSubnets()) {
                 runCatching {
@@ -282,7 +352,7 @@ class HubCollector(
                 val environment = environmentFor(config.lanSubnet ?: HubConfig.Subnet.parse("$address/24"))
                 val identity = runCatching { driver.probe(address, environment) }.getOrNull() ?: continue
                 if (!claim(identity)) continue
-                if (mqtt != null && mqttRecorded.isNotEmpty()) recordFoundOnBroker(identity)
+                if (mqtt != null && (role.paired || mqttRecorded.isNotEmpty())) recordFoundOnBroker(identity)
                 else {
                     log("hub: found ${identity.name} (${identity.id}) at ${identity.addresses.host}, which called this server")
                     scope.launch(Dispatchers.IO) { record(identity, environment) }
@@ -306,7 +376,7 @@ class HubCollector(
     private suspend fun watchSilence(id: String, name: String) {
         while (currentCoroutineContext().isActive) {
             delay(TICK_MILLIS)
-            dispatch(alertLock.withLock { rules.onTick(id, name, Instant.now()) })
+            dispatch(alertLock.withLock { if (onDuty(id, name)) rules.onTick(id, name, Instant.now()) else emptyList() })
         }
     }
 
@@ -347,10 +417,10 @@ class HubCollector(
                     runCatching { repository.insertSample(sample) }
                         .onFailure { log("hub: storing a reading failed: $it") }
                     readings?.put(row.id, LiveReadings.Extras(sample.temperatureC, sample.wifiRssi))
-                    dispatch(alertLock.withLock { rules.onReading(row.id, row.name, reading.stateOfCharge, reading.timestamp, reading.activity) })
+                    dispatch(alertLock.withLock { if (onDuty(row.id, row.name)) rules.onReading(row.id, row.name, reading.stateOfCharge, reading.timestamp, reading.activity) else emptyList() })
                 }
                 val flags = VenusMqttReadings.protectionFlags(status.payload)
-                if (flags.isNotEmpty()) dispatch(alertLock.withLock { protection.onFlags(row.id, row.name, flags, Instant.ofEpochMilli(status.at)) })
+                if (flags.isNotEmpty()) dispatch(alertLock.withLock { if (onDuty(row.id, row.name)) protection.onFlags(row.id, row.name, flags, Instant.ofEpochMilli(status.at)) else emptyList() })
             }
             delay(MQTT_CHECK_MILLIS)
         }
@@ -366,7 +436,7 @@ class HubCollector(
         delay(BMS_FIRST_MILLIS)
         while (currentCoroutineContext().isActive) {
             val id = gateway.idFor(row.id, mqttRecorded.size)
-            if (id != null && gateway.status(id)?.online == true) {
+            if (id != null && role.active && gateway.status(id)?.online == true) {
                 val answer = runCatching { gateway.request(id, BMS_READ) }
                     .onFailure { if (it is CancellationException) throw it else log("hub: BMS read of ${row.name} failed: $it") }
                     .getOrNull()
@@ -399,11 +469,11 @@ class HubCollector(
     }
 
     /** The protection flags last stored, so a restart neither repeats a change nor misses one. */
-    private fun seedProtection(row: DeviceRow) {
+    private fun seedProtection(deviceId: String) {
         val kinds = setOf(AlertKind.ProtectionTrip, AlertKind.ProtectionCleared, AlertKind.ProtectionFlags).map { it.name }.toSet()
-        val stored = runCatching { repository.events(row.id, 20, kinds = kinds) }.getOrDefault(emptyList())
+        val stored = runCatching { repository.events(deviceId, 20, kinds = kinds) }.getOrDefault(emptyList())
         for (flag in listOf("ei", "eb")) {
-            stored.firstOrNull { it.params["flag"] == flag }?.params?.get("code")?.let { protection.seed(row.id, flag, it) }
+            stored.firstOrNull { it.params["flag"] == flag }?.params?.get("code")?.let { protection.seed(deviceId, flag, it) }
         }
     }
 

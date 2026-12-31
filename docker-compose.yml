@@ -13,6 +13,7 @@
 #   dns       DNS that points the battery's vendor names at this server; see deploy/dns/Corefile
 #   postgres  PostgreSQL/TimescaleDB for history instead of the SQLite file (set DATABASE_URL too)
 #   web       the web UI on port WEB_PORT (default 8081): the dashboard in a browser
+#   address   the address two servers share; the installer adds it (docs/two-servers.md)
 services:
   venus-local:
     image: ghcr.io/themagnusv/venus-local:${VENUS_TAG:-latest}
@@ -74,7 +75,7 @@ services:
     restart: unless-stopped
     command: ["-conf", "/Corefile"]
     environment:
-      SERVER_IP: ${SERVER_IP:-}             # this server's LAN address
+      ANSWER_IP: ${SHARED_ADDRESS:-${SERVER_IP:-}} # this server's LAN address, or the one two servers share
       UPSTREAM_DNS: ${UPSTREAM_DNS:-}       # your normal resolver, e.g. the router
       BATTERY_MQTT_HOST: ${BATTERY_MQTT_HOST:-a40nr6osvmmaw-ats.iot.eu-west-3.amazonaws.com}
     ports:
@@ -83,6 +84,25 @@ services:
       - "${SERVER_IP:-0.0.0.0}:53:53/tcp"
     volumes:
       - ./deploy/dns/Corefile:/Corefile:ro
+
+  address:
+    # Two servers only (docs/two-servers.md): the address that moves to the machine that works, with the
+    # battery's DNS names on it. Linux only: on Docker Desktop a container can't join the LAN.
+    profiles: [address]
+    image: ghcr.io/themagnusv/venus-address:1
+    build: deploy/address
+    container_name: venus-local-address
+    restart: unless-stopped
+    init: true
+    network_mode: host
+    cap_add: [NET_ADMIN, NET_BROADCAST, NET_RAW]
+    environment:
+      SHARED_ADDRESS: ${SHARED_ADDRESS:-}
+      SERVER_IP: ${SERVER_IP:-}
+      PEER_URL: ${PEER_URL:-}
+      COMPOSE_PROFILES: ${COMPOSE_PROFILES:-}
+      UPSTREAM_DNS: ${UPSTREAM_DNS:-}
+      BATTERY_MQTT_HOST: ${BATTERY_MQTT_HOST:-a40nr6osvmmaw-ats.iot.eu-west-3.amazonaws.com}
 
   db:
     profiles: [postgres]

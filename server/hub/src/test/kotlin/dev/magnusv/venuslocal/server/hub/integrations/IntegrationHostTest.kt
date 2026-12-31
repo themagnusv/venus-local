@@ -3,6 +3,7 @@ package dev.magnusv.venuslocal.server.hub.integrations
 import dev.magnusv.venuslocal.core.device.change.Change
 import dev.magnusv.venuslocal.core.device.setting.SettingId
 import dev.magnusv.venuslocal.driver.marstek.MarstekVenusDriver
+import dev.magnusv.venuslocal.server.cloud.PairRole
 import dev.magnusv.venuslocal.server.hub.devices.DeviceHost
 import dev.magnusv.venuslocal.server.hub.devices.FakeRelay
 import dev.magnusv.venuslocal.server.integration.Alert
@@ -134,4 +135,39 @@ class IntegrationHostTest {
         assertEquals(null, host.test("nothing"))
         assertTrue(!host.restart("nothing"))
     }
+
+    @Test fun `what needs the batteries runs only on the server they are on, notifiers on both`() = runBlocking {
+        val role = PairRole(paired = true)
+        role.peerSays(answeredMillisAgo = 0, winsTie = false)
+        RecordingFactory.started = null
+        val host = IntegrationHost(null, ZoneId.of("Europe/Kyiv"), { if (it == "BRIDGE" || it == "RECORDING") "1" else null }, null, scope, role = role, settleMillis = 300) {}
+        host.start()
+        delay(700)
+        assertTrue(RecordingFactory.started != null)
+        assertEquals(emptyList<String>(), BridgeFactory.events)
+        assertEquals("Runs on the other server", host.statuses().single { it.id == "bridge" }.text)
+        delay(20)
+        role.answered()
+        delay(150)
+        assertEquals(emptyList<String>(), BridgeFactory.events)
+        withTimeout(5_000) { while (BridgeFactory.events.isEmpty()) delay(20) }
+        delay(20)
+        role.peerSays(answeredMillisAgo = 0, winsTie = false)
+        withTimeout(5_000) { while (BridgeFactory.events.size < 2) delay(20) }
+        assertEquals(listOf("start", "stop"), BridgeFactory.events)
+    }
+}
+
+/** Shows the batteries somewhere, like Home Assistant's. */
+class BridgeFactory : IntegrationFactory {
+    override val id = "bridge"
+    override val needsBatteries = true
+    override fun create(settings: Settings): Integration? = settings["BRIDGE"]?.let {
+        Integration { _, scope ->
+            events += "start"
+            scope.coroutineContext[kotlinx.coroutines.Job]!!.invokeOnCompletion { events += "stop" }
+        }
+    }
+
+    companion object { val events = CopyOnWriteArrayList<String>() }
 }

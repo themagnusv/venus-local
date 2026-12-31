@@ -14,6 +14,7 @@ class HubClientTest {
     private lateinit var server: HttpServer
     private var lastAuth: String? = null
     private var lastQuery: String? = null
+    private var serverInfo = ""
 
     @Before
     fun start() {
@@ -31,6 +32,11 @@ class HubClientTest {
             ex.sendResponseHeaders(code, bytes.size.toLong())
             ex.responseBody.use { it.write(bytes) }
         }
+        server.createContext("/api/v2/server") { ex ->
+            val bytes = serverInfo.toByteArray()
+            ex.sendResponseHeaders(200, bytes.size.toLong())
+            ex.responseBody.use { it.write(bytes) }
+        }
         server.start()
     }
 
@@ -46,6 +52,18 @@ class HubClientTest {
         assertEquals(40, energy.buckets.single().backupWh)
         assertEquals("Bearer t", lastAuth)
         assertEquals("period=month&date=2026-11-14", lastQuery)
+    }
+
+    @Test
+    fun readsTheSecondServerAndDoesWithoutOne() = runBlocking {
+        fun info(peer: String) =
+            """{"version":"v","startedAt":"s","zone":"z","cloud":true,"broker":true,"historyStore":"SQLite","availability":{"recordedSince":"r","last7Days":1.0,"last30Days":1.0,"outages":[]}$peer}"""
+        serverInfo = info(""","peer":{"url":"http://192.168.0.11:8080","batteriesHere":false,"reachable":true}""")
+        val peer = HubClient(address).server().peer!!
+        assertEquals("http://192.168.0.11:8080", peer.url)
+        assertEquals(false, peer.batteriesHere)
+        serverInfo = info("")
+        assertEquals(null, HubClient(address).server().peer)
     }
 
     @Test

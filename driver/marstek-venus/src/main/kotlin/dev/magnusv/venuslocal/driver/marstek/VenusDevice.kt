@@ -121,7 +121,12 @@ internal class VenusDevice(
      * is the everyday reading: the app then leaves the battery's local API alone, since polling it
      * wedges and restarts Control 148 within minutes (docs/mqtt-protocol.md).
      */
-    private val mqttReading: StateFlow<Pair<MqttStatus, java.time.Instant>?> = mqttLink?.reading ?: MutableStateFlow(null)
+    private val mqttReading: StateFlow<Pair<MqttStatus, java.time.Instant>?> = mqttLink?.let { link ->
+        // Until the hub answers, its last reading from the previous session; without it the dashboard
+        // would open on the local API's last one, which can be weeks old once a hub is in use.
+        val last = environment.storage.get(identity.id, KEY_HUB)?.let(::savedHubReading)
+        link.reading.map { it ?: last }.stateIn(scope, SharingStarted.Eagerly, last)
+    } ?: MutableStateFlow(null)
 
     /**
      * Starts from the last known state: if the battery answered recently, assume it still does and
@@ -266,6 +271,11 @@ internal class VenusDevice(
             // Every MQTT status carries the whole schedule (UPS included).
             scope.launch {
                 link.reading.filterNotNull().collect { (status, at) -> status.schedulePayload()?.let { scheduleStore.update(it, at) } }
+            }
+            scope.launch {
+                link.reading.filterNotNull().collect { (status, at) ->
+                    environment.storage.put(identity.id, KEY_HUB, "${at.toEpochMilli()} ${status.payload()}")
+                }
             }
         }
         scope.launch {
@@ -474,6 +484,12 @@ internal class VenusDevice(
         _online.value = true
     }
 
+    /** `<epoch millis> <status>`, as the init block saves it. */
+    private fun savedHubReading(saved: String): Pair<MqttStatus, java.time.Instant>? {
+        val at = saved.substringBefore(' ').toLongOrNull() ?: return null
+        return MqttStatus.parse(saved.substringAfter(' ')) to java.time.Instant.ofEpochMilli(at)
+    }
+
     private enum class Search { None, Soon, Now }
 
     private companion object {
@@ -488,6 +504,7 @@ internal class VenusDevice(
         const val OFFLINE_AFTER_MILLIS = 60_000L
         const val KEY_SCHEDULE = "schedule"
         const val KEY_WIFI = "wifi-snapshot"
+        const val KEY_HUB = "hub-reading"
         const val KEY_DETAILS = "details"
         const val KEY_HOST = "host"
         const val KEY_PASSIVE = "passive-run"

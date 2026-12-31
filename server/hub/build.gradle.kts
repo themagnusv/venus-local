@@ -1,6 +1,7 @@
 // Records the batteries, keeps history and statistics, raises alerts.
 plugins {
     id("venus.jvm.library")
+    alias(libs.plugins.kotlin.serialization)
     `java-test-fixtures`
 }
 

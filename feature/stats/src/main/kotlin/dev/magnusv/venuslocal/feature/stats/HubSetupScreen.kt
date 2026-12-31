@@ -1,22 +1,14 @@
 package dev.magnusv.venuslocal.feature.stats
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -25,157 +17,109 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.magnusv.venuslocal.core.designsystem.component.BusyIndicator
 import dev.magnusv.venuslocal.core.designsystem.component.PrimaryButton
 import dev.magnusv.venuslocal.core.designsystem.component.SectionCard
 import dev.magnusv.venuslocal.core.designsystem.component.SettingRow
 import dev.magnusv.venuslocal.core.designsystem.component.VenusTopBar
-import dev.magnusv.venuslocal.core.designsystem.theme.EnergyColors
 import dev.magnusv.venuslocal.core.device.driver.LocalNetwork
-import dev.magnusv.venuslocal.core.hubapi.FoundHub
 import dev.magnusv.venuslocal.core.hubapi.HubClient
 import dev.magnusv.venuslocal.core.hubapi.HubConnection
-import dev.magnusv.venuslocal.core.hubapi.HubDiscovery
+import dev.magnusv.venuslocal.core.hubapi.HubException
 import dev.magnusv.venuslocal.core.hubapi.HubSettings
 import kotlinx.coroutines.launch
 
-/** Where the home hub runs. Saving tests the connection first, so a typo can't be stored. */
+/** The home server: how it is, its address and password. Without one, or to change it, the search. */
 @Composable
 internal fun HubSetupScreen(hub: HubConnection, network: LocalNetwork, onBack: () -> Unit) {
     val current by hub.settings.collectAsStateWithLifecycle()
-    var address by remember(current) { mutableStateOf(current?.address.orEmpty()) }
-    var token by remember(current) { mutableStateOf(current?.token.orEmpty()) }
-    var busy by remember { mutableStateOf(false) }
-    var result by remember { mutableStateOf<Pair<Boolean, String>?>(null) }
-    val scope = rememberCoroutineScope()
-    val connectedText = stringResource(R.string.hub_connected)
-    var search by remember { mutableStateOf<HubSearch?>(null) }
+    var searching by rememberSaveable { mutableStateOf(false) }
+    val connected = current
+    BackHandler(enabled = searching && connected != null) { searching = false }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        topBar = { VenusTopBar(stringResource(R.string.hub_title), onBack = onBack) },
+        topBar = {
+            VenusTopBar(stringResource(R.string.hub_title), onBack = { if (searching && connected != null) searching = false else onBack() })
+        },
     ) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text(stringResource(R.string.hub_intro), style = MaterialTheme.typography.bodyLarge)
-            OutlinedTextField(
-                value = address,
-                onValueChange = { address = it.trim(); result = null },
-                label = { Text(stringResource(R.string.hub_address)) },
-                placeholder = { Text("192.168.0.132:8080") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
-                modifier = Modifier.fillMaxWidth().testTag("hub.address"),
-            )
-            HubSearchSection(
-                search = search,
-                selected = address,
-                onSearch = {
-                    scope.launch {
-                        val ip = network.localIpv4()
-                        if (ip == null) {
-                            search = HubSearch(found = emptyList(), running = false, noWifi = true)
-                            return@launch
-                        }
-                        search = HubSearch(found = emptyList(), running = true)
-                        HubDiscovery().search(HubDiscovery.subnetHosts(ip, network.prefixLength() ?: 24)).collect { hub ->
-                            val found = search!!.found + hub
-                            search = search!!.copy(found = found)
-                            // The common case is one server: take it right away.
-                            if (address.isBlank()) address = hub.address
-                        }
-                        search = search!!.copy(running = false)
-                    }
-                },
-                onPick = { address = it.address; result = null },
-            )
-            OutlinedTextField(
-                value = token,
-                onValueChange = { token = it.trim(); result = null },
-                label = { Text(stringResource(R.string.hub_token)) },
-                supportingText = { Text(stringResource(R.string.hub_token_hint)) },
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
-                modifier = Modifier.fillMaxWidth().testTag("hub.token"),
-            )
-            result?.let { (ok, text) ->
-                Text(text, color = if (ok) EnergyColors.Charging else MaterialTheme.colorScheme.error)
+            if (connected == null || searching) {
+                ServerSearch(
+                    network, connected,
+                    onConnected = { settings ->
+                        // The first server: back to where it was missed. A changed one: its page.
+                        val first = connected == null
+                        hub.save(settings)
+                        if (first) onBack() else searching = false
+                    },
+                )
+            } else {
+                ConnectedServer(hub, connected, onChange = { searching = true })
             }
-            PrimaryButton(
-                stringResource(R.string.hub_save), busy = busy, enabled = address.isNotBlank(), testTag = "hub.save",
-                onClick = {
-                    busy = true
-                    scope.launch {
-                        val settings = HubSettings(address, token.ifBlank { null })
-                        result = runCatching { HubClient(settings.address, settings.token).devices() }.fold(
-                            onSuccess = { devices ->
-                                hub.save(settings)
-                                true to connectedText.format(devices.size)
-                            },
-                            onFailure = { false to (it.message ?: it.toString()) },
-                        )
-                        busy = false
-                        // Let the confirmation show for a moment, then go back to where the user came from.
-                        if (result?.first == true) {
-                            kotlinx.coroutines.delay(900)
-                            onBack()
-                        }
-                    }
-                },
-            )
-            if (current != null) {
-                TextButton({ scope.launch { hub.save(null); result = null } }, Modifier.fillMaxWidth().testTag("hub.remove")) {
-                    Text(stringResource(R.string.hub_remove), color = MaterialTheme.colorScheme.error)
-                }
-            }
-            Text(stringResource(R.string.hub_where), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
-
-/** One run of "search this network": what answered so far, and whether it's still looking. */
-private data class HubSearch(val found: List<FoundHub>, val running: Boolean, val noWifi: Boolean = false)
 
 @Composable
-private fun HubSearchSection(search: HubSearch?, selected: String, onSearch: () -> Unit, onPick: (FoundHub) -> Unit) {
-    TextButton(onSearch, enabled = search?.running != true, modifier = Modifier.testTag("hub.search")) {
-        Icon(Icons.Rounded.Search, null)
-        Spacer(Modifier.width(8.dp))
-        Text(stringResource(R.string.hub_search))
+private fun ConnectedServer(hub: HubConnection, settings: HubSettings, onChange: () -> Unit) {
+    val server by rememberServerState(settings)
+    val scope = rememberCoroutineScope()
+    var asking by remember(settings) { mutableStateOf(true) }
+
+    val pair = server?.pair
+    if (pair != null) ServerPairDiagram(pair, Modifier.padding(vertical = 8.dp))
+    else SingleServer(server?.answer, Modifier.padding(vertical = 16.dp))
+
+    SectionCard {
+        SettingRow(stringResource(if (pair?.shared != null) R.string.hub_shared_address else R.string.hub_address), description = settings.address.substringAfter("://"), testTag = "hub.server") {
+            TextButton(onChange, Modifier.testTag("hub.change")) { Text(stringResource(R.string.hub_change)) }
+        }
     }
-    when {
-        search == null -> Unit
-        search.noWifi -> Text(stringResource(R.string.hub_search_no_wifi), color = MaterialTheme.colorScheme.error)
-        search.found.isEmpty() && search.running -> Row(verticalAlignment = Alignment.CenterVertically) {
-            BusyIndicator()
-            Spacer(Modifier.width(12.dp))
-            Text(stringResource(R.string.hub_searching), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        search.found.isEmpty() -> Text(stringResource(R.string.hub_search_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        else -> SectionCard(title = stringResource(R.string.hub_found)) {
-            search.found.forEach { hub ->
-                SettingRow(
-                    title = hub.address,
-                    description = hub.zone,
-                    onClick = { onPick(hub) },
-                    enabled = true,
-                    testTag = "hub.found.${hub.address}",
-                ) {
-                    RadioButton(selected = hub.address == selected, onClick = { onPick(hub) })
-                }
-            }
-        }
+    // Asked by itself once the server refuses: without a password, or after it was changed there.
+    if (server?.answer == Answer.WrongPassword) {
+        if (asking) PasswordDialog(settings.address, onDismiss = { asking = false }, onConnected = { hub.save(it) })
+        else PrimaryButton(stringResource(R.string.hub_enter_password), busy = false, enabled = true, testTag = "hub.password", onClick = { asking = true })
+    }
+    TextButton({ scope.launch { hub.save(null) } }, Modifier.fillMaxWidth().testTag("hub.remove")) {
+        Text(stringResource(R.string.hub_remove), color = MaterialTheme.colorScheme.error)
     }
 }
 
+/** Why a server can't be used; [Other] says it in the server's words. */
+internal sealed interface Refusal {
+    data object Password : Refusal
+    data object NoAnswer : Refusal
+    data class Other(val message: String) : Refusal
+
+    @Composable
+    fun text(): String = when (this) {
+        Password -> stringResource(R.string.hub_state_wrong_password)
+        NoAnswer -> stringResource(R.string.hub_pair_no_answer)
+        is Other -> message
+    }
+}
+
+/** Null when [settings] work. Checked before saving, so a typo can't be stored. */
+internal suspend fun tryServer(settings: HubSettings): Refusal? = try {
+    HubClient(settings.address, settings.token).devices()
+    null
+} catch (e: HubException) {
+    when (e.status) {
+        null -> Refusal.NoAnswer
+        401, 403 -> Refusal.Password
+        else -> Refusal.Other(e.message.orEmpty())
+    }
+} catch (e: kotlinx.serialization.SerializationException) {
+    // Something answers there, but not a Venus Local server.
+    Refusal.NoAnswer
+}

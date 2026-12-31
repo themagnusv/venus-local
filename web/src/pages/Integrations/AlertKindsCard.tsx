@@ -14,6 +14,7 @@ const GROUPS: { label: Key; kinds: string[] }[] = [
   { label: "integrations.grid", kinds: ["GridLost", "GridBack"] },
   { label: "event_plain.BatteryFailure", kinds: ["BatteryFailure"] },
   { label: "event_plain.ProtectionTrip", kinds: ["ProtectionTrip", "ProtectionCleared"] },
+  { label: "event_plain.OtherServerDown", kinds: ["OtherServerDown", "OtherServerBack"] },
 ];
 
 /** Which alerts go to the integrations; one switched off is still recorded (Events shows it). */
@@ -36,7 +37,8 @@ export function AlertKindsCard({ kinds, onChanged }: { kinds: Record<string, boo
   return (
     <Card title={t("integrations.alerts")}>
       <ul className={styles.kinds}>
-        {GROUPS.map((g) => (
+        {/* The server names only kinds it can raise: the last pair needs a second server. */}
+        {GROUPS.filter((g) => g.kinds.some((k) => k in kinds)).map((g) => (
           <li key={g.label}>
             <span>{t(g.label)}</span>
             <span className={styles.switch}>

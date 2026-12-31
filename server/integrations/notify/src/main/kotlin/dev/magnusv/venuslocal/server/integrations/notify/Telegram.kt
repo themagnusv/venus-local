@@ -39,4 +39,4 @@ class TelegramFactory(private val api: String = "https://api.telegram.org") : In
     }
 }
 
-private val ALL_CLEAR = setOf(AlertKind.BatteryRecovered, AlertKind.BackOnline, AlertKind.GridBack)
+private val ALL_CLEAR = setOf(AlertKind.BatteryRecovered, AlertKind.BackOnline, AlertKind.GridBack, AlertKind.OtherServerBack)

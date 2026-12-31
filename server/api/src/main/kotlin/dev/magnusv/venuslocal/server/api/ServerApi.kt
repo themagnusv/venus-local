@@ -13,6 +13,7 @@ import dev.magnusv.venuslocal.core.hubapi.IntegrationFieldDto
 import dev.magnusv.venuslocal.core.hubapi.IntegrationStatusDto
 import dev.magnusv.venuslocal.core.hubapi.IntegrationTestDto
 import dev.magnusv.venuslocal.core.hubapi.OutageDto
+import dev.magnusv.venuslocal.core.hubapi.PeerDto
 import dev.magnusv.venuslocal.core.hubapi.ServerInfoDto
 import dev.magnusv.venuslocal.core.hubapi.ServerSettingDto
 import dev.magnusv.venuslocal.core.hubapi.ServerSettingsDto
@@ -22,11 +23,13 @@ import dev.magnusv.venuslocal.core.hubapi.SetupFindingDto
 import dev.magnusv.venuslocal.server.LogBuffer
 import dev.magnusv.venuslocal.server.cloud.CloudActivity
 import dev.magnusv.venuslocal.server.cloud.MqttGateway
+import dev.magnusv.venuslocal.server.cloud.PairRole
 import dev.magnusv.venuslocal.server.hub.alerts.AlertRules
 import dev.magnusv.venuslocal.server.hub.api.toDto
 import dev.magnusv.venuslocal.server.hub.db.HistoryRepository
 import dev.magnusv.venuslocal.server.hub.devices.DeviceHost
 import dev.magnusv.venuslocal.server.hub.integrations.IntegrationHost
+import dev.magnusv.venuslocal.server.hub.peer.PeerLink
 import dev.magnusv.venuslocal.server.hub.setup.SetupCheck
 import dev.magnusv.venuslocal.server.hub.status.ServerLife
 import dev.magnusv.venuslocal.server.hub.status.SupportPackage
@@ -92,6 +95,10 @@ class ServerApi(
     private val serverSettings: ServerSettings? = null,
     /** Raw logs exist (the stand-in cloud runs): their retention is a setting then. */
     private val rawLogs: Boolean = true,
+    private val role: PairRole = PairRole(),
+    /** The second server; null without one. */
+    private val peer: (() -> PeerLink.Status)? = null,
+    private val sharedAddress: String? = null,
 ) {
     fun Route.serverRoutes() {
         get("/api/v2/setup") { call.respond(io { findings() }) }
@@ -167,7 +174,7 @@ class ServerApi(
         }
     }
 
-    private fun alertKinds(stored: ServerSettings) = AlertKind.entries.associate { it.name to stored.sends(it.name) }
+    private fun alertKinds(stored: ServerSettings) = AlertKind.entries.filter { peer != null || it !in PEER_KINDS }.associate { it.name to stored.sends(it.name) }
 
     private fun settingsDto(stored: ServerSettings) = ServerSettingsDto(
         logKeepHours = ServerSettingDto(stored.logKeepHours, stored.logKeepLocked, ServerSettings.MIN_LOG_KEEP_HOURS, ServerSettings.MAX_LOG_KEEP_HOURS),
@@ -193,6 +200,10 @@ class ServerApi(
             last30Days = life.availability(Duration.ofDays(30)),
             outages = life.outages().take(50).map { OutageDto(it.from.toString(), it.to.toString(), it.length.seconds, it.clean) },
         ),
+        peer = peer?.invoke()?.let {
+            PeerDto(it.url, role.active, it.reachable, it.lastContact?.toString(), it.version, it.problem, it.catchingUp, it.clockAheadMillis)
+        },
+        sharedAddress = sharedAddress,
     )
 
     /** Each recorded battery with its traffic, plus callers the hub doesn't know (another battery, a phone's vendor app). */
@@ -310,13 +321,14 @@ class ServerApi(
 
     private companion object {
         val pretty = Json { prettyPrint = true; encodeDefaults = true; explicitNulls = false }
+        val PEER_KINDS = setOf(AlertKind.OtherServerDown, AlertKind.OtherServerBack)
         val SECRET = Regex("TOKEN|PASSWORD|SECRET|KEY")
         val SETTINGS = listOf(
             "TZ", "CLOUD", "HUB", "COMPOSE_PROFILES", "DATABASE_URL", "MQTT_BROKER", "MQTT_POLL_SECONDS", "MQTT_IDS",
             "POLL_SECONDS", "HUB_LOCAL_API", "LAN_SUBNET", "BATTERIES", "DISCOVER_MINUTES", "API_PORT", "API_TOKEN", "WEB_PASSWORD",
             "ALERT_LOW_BATTERY_PERCENT", "ALERT_OFFLINE_MINUTES", "NTFY_URL", "NTFY_TOKEN", "HA_WEBHOOK_URL", "HA_MQTT_URL",
             "HA_MQTT_USER", "HA_MQTT_PASSWORD", "HA_ALLOW_RISKY", "UNTESTED_ROUTES", "PLUGINS_DIR", "LOG_KEEP_HOURS",
-            "ANSWER_TIME", "ANSWER_LEGACY_API", "CAPTURE", "VENUS_VERSION",
+            "ANSWER_TIME", "ANSWER_LEGACY_API", "CAPTURE", "PEER_URL", "PEER_SECRET", "VENUS_VERSION",
         )
         const val README = """Venus Local support package
 Version %s, made %s, covering the last %d days.

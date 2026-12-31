@@ -100,6 +100,15 @@ class ServerSettings(
     fun setSends(kinds: Map<String, Boolean>) =
         save(stored.copy(alertsOff = stored.alertsOff - kinds.filterValues { it }.keys + kinds.filterValues { !it }.keys))
 
+    /** The other of two servers replaced the file: takes it as it is now. The names of the settings and integrations that differ. */
+    @Synchronized
+    fun reload(): Set<String> {
+        val before = stored
+        stored = read()
+        return (before.values.keys + stored.values.keys).filter { before.values[it] != stored.values[it] && !locked(it) }.toSet() +
+            (before.off - stored.off) + (stored.off - before.off)
+    }
+
     private fun envValue(name: String) = env(name)?.takeIf { it.isNotEmpty() }
 
     private fun clamp(hours: Long) = hours.coerceIn(MIN_LOG_KEEP_HOURS, MAX_LOG_KEEP_HOURS)

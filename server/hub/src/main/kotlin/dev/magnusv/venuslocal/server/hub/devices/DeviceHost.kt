@@ -112,17 +112,23 @@ class DeviceHost(
     fun start() {
         scope.launch {
             while (isActive) {
-                records.withLock {
-                    runCatching { batteries() }
-                        .onSuccess { known -> refreshRecords(known) }
-                        .onFailure { log("hub: listing batteries for the API failed: $it") }
-                }
+                refresh()
                 delay(REFRESH_MILLIS)
             }
         }
     }
 
+    /** Takes over the hub's records as they are now: new batteries, new names, and ones removed elsewhere. */
+    suspend fun refresh() = records.withLock {
+        runCatching { batteries() }
+            .onSuccess { known -> refreshRecords(known) }
+            .onFailure { log("hub: listing batteries for the API failed: $it") }
+    }
+
     private fun refreshRecords(known: List<HubDevice>) {
+        val gone = _devices.value - known.map { it.id }.toSet()
+        _devices.update { it - gone.keys }
+        gone.values.forEach { it.close() }
         known.forEach { battery -> _devices.value[battery.id]?.update(battery) ?: open(battery) }
     }
 

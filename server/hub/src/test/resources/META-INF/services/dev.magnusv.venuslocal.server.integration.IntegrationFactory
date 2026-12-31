@@ -1,3 +1,4 @@
 dev.magnusv.venuslocal.server.hub.integrations.RecordingFactory
 dev.magnusv.venuslocal.server.hub.integrations.BrokenFactory
 dev.magnusv.venuslocal.server.hub.integrations.SettingsFactory
+dev.magnusv.venuslocal.server.hub.integrations.BridgeFactory

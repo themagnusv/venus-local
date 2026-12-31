@@ -14,6 +14,7 @@ import dev.magnusv.venuslocal.server.cloud.IncidentRecorder
 import dev.magnusv.venuslocal.server.cloud.MqttGateway
 import dev.magnusv.venuslocal.server.cloud.MqttProbe
 import dev.magnusv.venuslocal.server.cloud.MqttRecorder
+import dev.magnusv.venuslocal.server.cloud.PairRole
 import dev.magnusv.venuslocal.server.cloud.TelemetryLog
 import dev.magnusv.venuslocal.server.cloud.UpstreamFetcher
 import dev.magnusv.venuslocal.server.hub.HubCollector
@@ -26,7 +27,10 @@ import dev.magnusv.venuslocal.server.hub.devices.DeviceHost
 import dev.magnusv.venuslocal.server.hub.devices.GatewayRelay
 import dev.magnusv.venuslocal.server.hub.devices.LiveReadings
 import dev.magnusv.venuslocal.server.hub.integrations.IntegrationHost
+import dev.magnusv.venuslocal.server.hub.peer.PeerJoin
+import dev.magnusv.venuslocal.server.hub.peer.PeerLink
 import dev.magnusv.venuslocal.server.hub.setup.SetupCheck
+import dev.magnusv.venuslocal.server.hub.setup.SharedAddress
 import dev.magnusv.venuslocal.server.hub.status.ServerLife
 import dev.magnusv.venuslocal.server.integration.Alert
 import dev.magnusv.venuslocal.server.integration.AlertKind
@@ -36,6 +40,7 @@ import dev.magnusv.venuslocal.transport.udp.UdpTraffic
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import java.io.IOException
 import java.net.ServerSocket
 import java.nio.file.Path
 import java.time.Duration
@@ -62,21 +67,23 @@ private fun log(line: String, full: String = line) {
     recent.add(full)
 }
 
-fun main() {
+fun main(args: Array<String>) {
+    if (args.firstOrNull() == "join") return join(args.drop(1))
     val config = ServerConfig.fromEnvironment()
+    val hub = HubConfig.fromEnvironment()
+    val role = PairRole(paired = hub?.peer != null)
     // What the web page may change, with the .env rule.
     val settings = ServerSettings(config.dataDir.resolve("settings.json"), config.logKeepHours) { System.getenv(it) }
     // Shared: the cloud serves backups to the battery, the hub API keeps them in line with it.
     val backups = if (config.cloud) BackupStore(config.dataDir.resolve("backups")) else null
     // Incidents found in the cloud's log become hub events once the hub runs.
     val incidentEvents = AtomicReference<((IncidentRecorder.Incident) -> Unit)?>(null)
-    val cloud = if (config.cloud) startCloud(config, settings, backups!!) { incident -> incidentEvents.get()?.invoke(incident) }
+    val cloud = if (config.cloud) startCloud(config, settings, backups!!, role) { incident -> incidentEvents.get()?.invoke(incident) }
     else null.also { log("cloud stand-in: off (CLOUD=0)") }
     val mqtt = cloud?.gateway
 
-    val hub = HubConfig.fromEnvironment()
     if (hub == null) log("hub: off (HUB=0)")
-    else runCatching { startHub(hub, config.zone, backups, mqtt, cloud?.activity, config.dataDir, settings, incidentEvents, ::log) }
+    else runCatching { startHub(hub, config.zone, backups, mqtt, cloud?.activity, config.dataDir, config.keyStore, settings, incidentEvents, role, ::log) }
         .onFailure {
             // The stand-in's threads would keep a server without its hub running: exit, to be started again.
             log("hub: start failed: $it")
@@ -87,6 +94,21 @@ fun main() {
     CountDownLatch(1).await()
 }
 
+/** `join URL CODE ADDRESS`: fetches the pair's settings and certificates from the first server; the settings go to stdout as KEY=value. */
+private fun join(args: List<String>) {
+    require(args.size == 3) { "join URL CODE ADDRESS" }
+    try {
+        val certs = Path.of(System.getenv("KEYSTORE") ?: "/certs/server.p12").parent
+        PeerJoin.ask(args[0], args[1], args[2], certs).toSortedMap().forEach { (key, value) -> println("$key=$value") }
+    } catch (e: IOException) {
+        System.err.println("The first server doesn't answer at ${args[0]} (${e.javaClass.simpleName})")
+        exitProcess(1)
+    } catch (e: IllegalStateException) {
+        System.err.println(e.message)
+        exitProcess(1)
+    }
+}
+
 /** History, statistics and alerts. Runs next to the cloud stand-in in the same process. */
 private fun startHub(
     config: HubConfig,
@@ -95,8 +117,10 @@ private fun startHub(
     mqtt: MqttGateway?,
     activity: CloudActivity?,
     dataDir: Path,
+    keyStore: Path,
     settings: ServerSettings,
     incidentEvents: AtomicReference<((IncidentRecorder.Incident) -> Unit)?>,
+    role: PairRole,
     log: (String) -> Unit,
 ) {
     // The server's own life, so outages of the server aren't taken for the battery's.
@@ -125,13 +149,13 @@ private fun startHub(
     // Integrations read .env first, then what the web page stored; switched off or alert kinds left out there too.
     val integrations = IntegrationHost(
         devices, zone, { settings.value(it) }, config.pluginsDir, scope,
-        enabled = settings::enabled, sends = { settings.sends(it.name) }, logLine = log,
+        enabled = settings::enabled, sends = { settings.sends(it.name) }, role = role, logLine = log,
     )
     val rules = AlertRules(config.alerts)
-    collector = HubCollector(config, MarstekVenusDriver(), repository, rules, integrations::publish, scope, log, mqtt, readings) {
+    collector = HubCollector(config, MarstekVenusDriver(), repository, rules, integrations::publish, scope, log, mqtt, readings, role = role, recordsChanged = { devices?.refresh() }, callers = {
         val since = Instant.now().minus(CALLERS_RECENT)
         activity?.callers().orEmpty().filter { it.lastOf(*CloudActivity.KINDS.toTypedArray())?.isAfter(since) == true }.map { it.address }
-    }.also { it.start() }
+    }).also { it.start() }
     integrations.start()
     // Values set in .env are copied in, so they keep working once their lines go.
     settings.adopt(integrations.fieldNames())
@@ -144,18 +168,41 @@ private fun startHub(
             .onFailure { log("hub: storing the incident failed: $it") }
         integrations.publish(Alert(device?.id, device?.name ?: "Battery", AlertKind.BatteryFailure, Severity.Warning, incident.title, message, incident.at))
     }
+    val auth = ApiAuth(config.apiToken, config.webPassword, dataDir.resolve("sessions.txt"), dataDir.resolve("web-password"))
+    val version = System.getenv("VENUS_VERSION")?.takeIf { it.isNotBlank() } ?: "dev"
+    val peer = config.peer?.let { second ->
+        PeerLink(
+            second.url, second.secret, repository, role, mqtt, dataDir, version, log, integrations::publish,
+            keepsFile = { it == PeerLink.PASSWORD_FILE && auth.passwordLocked },
+            fileTaken = { name ->
+                when (name) {
+                    PeerLink.PASSWORD_FILE -> auth.reloadPassword()
+                    // Only what the change touches: Home Assistant would drop its connection for nothing.
+                    PeerLink.SETTINGS_FILE -> settings.reload().let { changed ->
+                        integrations.statuses().map { it.id }.filter { id -> id in changed || integrations.fields(id).orEmpty().any { it.name in changed } }
+                            .forEach(integrations::restart)
+                    }
+                }
+            },
+        )
+    }
     HubApi(
-        repository, zone, ApiAuth(config.apiToken, config.webPassword, dataDir.resolve("sessions.txt"), dataDir.resolve("web-password")), backups, mqtt, log, dataDir.resolve("incidents"), recent,
+        repository, zone, auth, backups, mqtt, log, dataDir.resolve("incidents"), recent,
         devices = devices?.let { DeviceApi(it, zone, log, integrations.alerts) },
         server = ServerApi(
-            version = System.getenv("VENUS_VERSION")?.takeIf { it.isNotBlank() } ?: "dev",
+            version = version,
             zone = zone, life = life, repository = repository, dataDir = dataDir,
             cloud = activity, gateway = mqtt, devices = devices, integrations = integrations, rules = rules,
-            setup = SetupCheck(activity, mqtt, repository::devices), logs = recent,
+            setup = SetupCheck(activity, mqtt, repository::devices, role = role, peer = peer?.let { it::status }, shared = config.sharedAddress?.let { SharedAddress(it, config.apiPort) }), logs = recent,
             // Raw logs exist only with the stand-in cloud.
             serverSettings = settings, rawLogs = activity != null,
+            role = role, peer = peer?.let { it::status }, sharedAddress = config.sharedAddress,
         ),
+        role = role,
+        peer = peer,
+        join = keyStore.parent?.let { PeerJoin(dataDir, it, log) },
     ).start(config.apiPort)
+    peer?.start(scope)
     val access = when {
         config.apiToken != null && config.webPassword != null -> " (token or password required)"
         config.apiToken != null -> " (token required)"
@@ -169,10 +216,10 @@ private fun startHub(
 private class Cloud(val activity: CloudActivity, val gateway: MqttGateway?)
 
 /** Answers the battery's cloud calls so it stays stable while its internet access is blocked. */
-private fun startCloud(config: ServerConfig, settings: ServerSettings, backups: BackupStore, onIncident: (IncidentRecorder.Incident) -> Unit): Cloud {
+private fun startCloud(config: ServerConfig, settings: ServerSettings, backups: BackupStore, role: PairRole, onIncident: (IncidentRecorder.Incident) -> Unit): Cloud {
     val telemetry = TelemetryLog(config.dataDir) { settings.logKeepHours }
     runCatching { telemetry.replayActivity() }.onFailure { log("reading back the recent battery activity failed: $it") }
-    val incidents = IncidentRecorder(config.dataDir.resolve("incidents"), ::log, onIncident)
+    val incidents = IncidentRecorder(config.dataDir.resolve("incidents"), ::log, onIncident, role = role)
     telemetry.observer = incidents::consume
     // The hub's own local-API traffic to the batteries goes into the same timeline as everything else.
     UdpTraffic.tap = { e -> telemetry.record("udp-${e.kind}", e.host, null, e.fields + ("port" to e.port.toString())) }
@@ -205,6 +252,7 @@ private fun startCloud(config: ServerConfig, settings: ServerSettings, backups: 
         topicsFile = config.dataDir.resolve("mqtt-batteries.txt"),
         pairs = config.mqttIds,
         event = { kind, fields -> telemetry.record(kind, "hub", null, fields) },
+        role = role,
     )
     recorder = MqttRecorder(broker, telemetry, ::log, gateway::onMessage, messageLine = ::log)
     gateway.start()

@@ -203,6 +203,27 @@ data class ServerInfoDto(
     /** The raw logs alone (the hourly `cloud-*.jsonl` files, kept for LOG_KEEP_HOURS). */
     val logBytes: Long? = null,
     val availability: AvailabilityDto,
+    /** The second server for the same batteries; null without one. */
+    val peer: PeerDto? = null,
+    /** The IP address that moves between two servers, when this one knows it. */
+    val sharedAddress: String? = null,
+)
+
+/** The other of two servers, as this one sees it. */
+@Serializable
+data class PeerDto(
+    val url: String,
+    /** The batteries are on this server; false: on the other one. */
+    val batteriesHere: Boolean,
+    val reachable: Boolean,
+    val lastContact: String? = null,
+    val version: String? = null,
+    /** Why it can't be reached. */
+    val problem: String? = null,
+    /** Its history is still being fetched. */
+    val catchingUp: Boolean = false,
+    /** How far its clock is ahead of this server's. */
+    val clockAheadMillis: Long? = null,
 )
 
 /** Shares are 0..1 of the time since [recordedSince] at most. */

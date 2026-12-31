@@ -7,6 +7,7 @@ import { Card } from "../../ui/Card";
 import { SetupList } from "../../ui/SetupList";
 import { CallersCard } from "./CallersCard";
 import { OutagesCard } from "./OutagesCard";
+import { PeerCard } from "./PeerCard";
 import { ServerCard } from "./ServerCard";
 import { useServer } from "./useServer";
 import styles from "./Server.module.css";
@@ -44,6 +45,7 @@ export function ServerPage() {
           {info ? (
             <>
               <ServerCard info={info} zone={zone} />
+              {info.peer && <PeerCard peer={info.peer} shared={info.sharedAddress} zone={zone} now={at} />}
               <OutagesCard availability={info.availability} zone={zone} />
             </>
           ) : (

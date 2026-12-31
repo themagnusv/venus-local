@@ -26,6 +26,12 @@ interface IntegrationFactory {
      */
     val fields: List<Field> get() = emptyList()
 
+    /**
+     * It shows or changes the batteries' state, so with two servers it runs only on the one the
+     * batteries are on. One that only passes alerts on runs on both: each server sends its own.
+     */
+    val needsBatteries: Boolean get() = false
+
     /** The integration, or null when it isn't configured (its settings are missing). */
     fun create(settings: Settings): Integration?
 }
@@ -118,6 +124,12 @@ enum class AlertKind {
 
     /** A change between normal values of the protection flags (on grid, off-grid): kept, not sent. */
     ProtectionFlags,
+
+    /** With two servers: the other one hasn't been reached for a few minutes. */
+    OtherServerDown,
+
+    /** The other server is reached again. */
+    OtherServerBack,
 }
 
 data class Alert(

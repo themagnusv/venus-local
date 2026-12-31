@@ -16,6 +16,8 @@ const TITLE: Record<string, Key> = {
   uploads: "setup.uploads",
   broker: "setup.broker",
   history: "setup.history",
+  peer: "setup.peer",
+  shared: "setup.shared",
 };
 
 /** The server's setup check: a mark and a title per finding (the server's own sentences aren't shown); [roomy] where it is the page. */

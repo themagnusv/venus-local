@@ -66,6 +66,11 @@ class RealBrokerTest {
         ha.publish("venus-local/0a1b2c3de4f5/setting/LedLight/set", "OFF".toByteArray(), 1, false)
         withTimeout(10_000) { while (battery.changes.isEmpty()) delay(50) }
         assertEquals(Change.SetToggle(SettingId.LedLight, false), battery.changes.single())
+
+        // The server that had the battery before dies: the broker sends its last word only now.
+        MqttClient(url, "server-before", MemoryPersistence()).run { connect(); publish("venus-local/bridge", "offline".toByteArray(), 1, true); disconnect(); close() }
+        delay(300)
+        withTimeout(5_000) { while (seen["venus-local/bridge"] != "online") delay(50) }
         ha.disconnect()
         ha.close()
     }

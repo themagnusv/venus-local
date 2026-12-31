@@ -20,11 +20,13 @@ class InferActivityTest {
             for (i in 20 until 80) insertSample(Sample(id, start.plusSeconds(i * 60L), soc = 95, batteryW = -420, gridW = 0, backupW = 400))
             for (i in 80 until 100) insertSample(Sample(id, start.plusSeconds(i * 60L), soc = 90, batteryW = 1500, gridW = 0, backupW = 400))
         }
-        // As a database from before the activity was recorded: no activity, and the last migration not yet run.
+        // As a database from before the activity was recorded: no activity, and the migrations since not yet run.
         DriverManager.getConnection(url).use { c ->
             c.createStatement().use { it.executeUpdate("UPDATE sample SET activity = NULL") }
-            val version = c.createStatement().use { st -> st.executeQuery("PRAGMA user_version").use { it.next(); it.getInt(1) } }
-            c.createStatement().use { it.executeUpdate("PRAGMA user_version = ${version - 1}") }
+            for (sql in listOf(
+                "DROP INDEX event_uid", "ALTER TABLE event DROP COLUMN uid", "ALTER TABLE device DROP COLUMN name_at",
+                "DROP TABLE removed_device", "PRAGMA user_version = 3",
+            )) c.createStatement().use { it.executeUpdate(sql) }
         }
         val repo = SqliteHistoryRepository(url)
         val rows = repo.activityChanges(id, start.minusSeconds(60), start.plusSeconds(100 * 60L))

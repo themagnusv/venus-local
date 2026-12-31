@@ -68,6 +68,7 @@ class ServerApiTest {
 
     @Test fun `server info, activity and active alerts`() = server {
         val info = client.get("/api/v2/server").bodyAsText()
+        assertFalse(info, info.contains("peer")) // one server: nothing about a second
         assertTrue(info, info.contains("\"version\":\"abc123\"") && info.contains("\"historyStore\":\"SQLite\"") && info.contains("\"last7Days\":1.0"))
         val activity = client.get("/api/v2/activity").bodyAsText()
         assertTrue(activity, activity.contains("\"deviceId\":\"0a1b2c3de4f5\"") && activity.contains("\"cloudId\":\"123456789012345678901234\"") &&

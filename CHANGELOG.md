@@ -6,8 +6,28 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-31
+
+### Server
+- Two servers for the same batteries (`PEER_URL`, `PEER_SECRET`): when one dies the battery connects to
+  the other, and both keep the same history, settings and backups. See `docs/two-servers.md`. With one
+  server nothing changes.
+- The installer starts with one pasted command and a menu: quick or custom setup, a second server
+  (one line to paste on the other machine sets it up), a check, and updates.
+- New image `venus-address`: the address two servers share moves by itself to the one that works
+  (`SHARED_ADDRESS`, compose profile `address`), with the battery's DNS names on it.
+
+### Web UI
+- The Server page shows the second server and the shared address.
+
 ### App
+- The charge ring shows the reserve, as in the web page.
+- Home server on one page: how the server is; with two, both of them, the address they share and which
+  one the battery is on. The search starts by itself, shows a pair as one server, and the password is
+  asked only when the server needs it.
+- With two servers the app moves to the address they share by itself.
 - Install and update through Obtainium or the project's own F-Droid repository.
+- Opening the app shows the last values from the home server instead of an old state for a few seconds.
 
 ## [0.1.1] - 2026-12-12
 

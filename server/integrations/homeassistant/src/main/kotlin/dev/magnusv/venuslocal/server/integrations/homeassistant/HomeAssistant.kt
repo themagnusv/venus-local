@@ -41,6 +41,7 @@ import java.util.concurrent.ConcurrentHashMap
  */
 class HomeAssistantFactory : IntegrationFactory {
     override val id = "homeassistant"
+    override val needsBatteries = true
     override val fields = listOf(
         Field("HA_MQTT_URL", required = true),
         Field("HA_MQTT_USER"),
@@ -98,6 +99,8 @@ internal class HomeAssistantBridge(
         port.subscribe("${topics.base}/+/clock/sync") { topic, _ -> onClockSync(topic) }
         // Home Assistant announces its own restarts; it then wants every config and state again.
         port.subscribe("${topics.discovery}/status") { _, payload -> if (payload == "online") republish() }
+        // The other of two servers was here before: its last word, sent when its broker gives it up, comes after this one's "online".
+        port.subscribe(topics.bridge) { _, payload -> if (payload == "offline") port.publish(topics.bridge, "online") }
         port.connect(will = topics.bridge to "offline") {
             port.publish(topics.bridge, "online")
             republish()

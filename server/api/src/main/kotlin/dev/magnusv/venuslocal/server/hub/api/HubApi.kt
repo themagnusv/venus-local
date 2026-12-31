@@ -13,8 +13,11 @@ import dev.magnusv.venuslocal.core.hubapi.MqttStatusDto
 import dev.magnusv.venuslocal.server.LogBuffer
 import dev.magnusv.venuslocal.server.cloud.BackupStore
 import dev.magnusv.venuslocal.server.cloud.MqttGateway
+import dev.magnusv.venuslocal.server.cloud.PairRole
 import dev.magnusv.venuslocal.server.hub.db.EnergyUnit
 import dev.magnusv.venuslocal.server.hub.db.HistoryRepository
+import dev.magnusv.venuslocal.server.hub.peer.PeerJoin
+import dev.magnusv.venuslocal.server.hub.peer.PeerLink
 import dev.magnusv.venuslocal.server.hub.history.Outages
 import io.ktor.http.HttpStatusCode
 import io.ktor.serialization.kotlinx.json.json
@@ -39,8 +42,10 @@ import io.ktor.server.request.httpMethod
 import io.ktor.http.HttpMethod
 import dev.magnusv.venuslocal.server.api.auth.ApiAuth
 import dev.magnusv.venuslocal.server.api.auth.sessionRoutes
+import io.ktor.server.request.contentLength
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
+import io.ktor.server.response.respondBytes
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.put
@@ -96,6 +101,12 @@ class HubApi(
     private val devices: DeviceApi? = null,
     /** The server itself: setup check, info, activity, integrations, active alerts, support package. */
     private val server: ServerApi? = null,
+    /** With a second server: whether the batteries are on that one. */
+    private val role: PairRole = PairRole(),
+    /** The second server's questions; null without one. */
+    private val peer: PeerLink? = null,
+    /** Takes in a second machine while the installer has an invitation open. */
+    private val join: PeerJoin? = null,
 ) {
     fun start(port: Int): EmbeddedServer<*, *> =
         embeddedServer(
@@ -111,12 +122,39 @@ class HubApi(
 
     fun Application.module() {
         installApi(auth)
+        if (role.paired) intercept(ApplicationCallPipeline.Plugins) {
+            if (call.request.httpMethod == HttpMethod.Get || !TO_BATTERY.containsMatchIn(call.request.path()) || !role.onPeer) return@intercept
+            call.respond(HttpStatusCode.Conflict, ErrorDto("The battery is connected to the other server"))
+            finish()
+        }
         routing {
             auth?.let { sessionRoutes(it) }
             devices?.let { api -> with(api) { deviceRoutes() } }
             server?.let { api -> with(api) { serverRoutes() } }
             route("/api/v1") {
-                get("/health") { call.respond(HealthDto(ok = true, zone = zone.id, service = HubDiscovery.SERVICE)) }
+                get("/health") { call.respond(HealthDto(ok = true, zone = zone.id, service = HubDiscovery.SERVICE, peer = peer?.url)) }
+
+                join?.let { door ->
+                    post(PeerJoin.PATH.removePrefix("/api/v1")) {
+                        val size = call.request.contentLength()
+                        if (size == null || size > PeerJoin.MAX_REQUEST) return@post call.respond(HttpStatusCode.PayloadTooLarge, ErrorDto("too large"))
+                        val request = call.receive<ByteArray>()
+                        val reply = withContext(Dispatchers.IO) { door.serve(request) }
+                        if (reply == null) call.respond(HttpStatusCode.Forbidden, ErrorDto("no invitation with this code"))
+                        else call.respondBytes(reply)
+                    }
+                }
+
+                peer?.let { link ->
+                    post(PeerLink.PATH.removePrefix("/api/v1")) {
+                        val size = call.request.contentLength()
+                        if (size == null || size > PeerLink.MAX_REQUEST) return@post call.respond(HttpStatusCode.PayloadTooLarge, ErrorDto("too large"))
+                        val request = call.receive<ByteArray>()
+                        val reply = withContext(Dispatchers.IO) { link.serve(request) }
+                        if (reply == null) call.respond(HttpStatusCode.Forbidden, ErrorDto("not sealed with this server's PEER_SECRET"))
+                        else call.respondBytes(reply)
+                    }
+                }
 
                 get("/devices") {
                     call.respond(repository.devices().map { it.toDto() })
@@ -221,6 +259,11 @@ class HubApi(
         }
     }
 
+    private companion object {
+        /** What reaches the battery; names and removals only change the records. */
+        val TO_BATTERY = Regex("^/api/(v1/devices/[^/]+/mqtt|v2/devices/[^/]+/(settings|mode|schedule|clock)(/.*)?)$")
+    }
+
     private suspend fun mqttId(key: String): String? {
         val gateway = mqtt ?: return null
         val devices = withContext(Dispatchers.IO) { runCatching { repository.devices().size }.getOrDefault(0) }
@@ -253,6 +296,8 @@ internal fun Application.installApi(auth: ApiAuth?) {
         val path = call.request.path()
         val method = call.request.httpMethod
         if (path == "/api/v1/health" && method == HttpMethod.Get) return@intercept
+        // Sealed with PEER_SECRET instead: only the other server can write or read it.
+        if ((path == PeerLink.PATH || path == PeerJoin.PATH) && method == HttpMethod.Post) return@intercept
         if (path == "/api/v2/session" || (path == "/api/v2/session/password" && method == HttpMethod.Post)) return@intercept
         if (auth.bearerOk(call.request.header("Authorization"))) return@intercept
         if (auth.sessionOk(call.request.cookies[ApiAuth.COOKIE])) {

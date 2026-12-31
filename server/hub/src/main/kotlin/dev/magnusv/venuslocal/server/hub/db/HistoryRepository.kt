@@ -86,6 +86,8 @@ data class EventRow(
     val message: String,
     /** The values in the texts (`name`, `soc`, `minutes`); empty for events stored before they were kept. */
     val params: Map<String, String> = emptyMap(),
+    /** The same on both of two servers; [id] is only this store's. */
+    val uid: String? = null,
 )
 
 /** A reading where what the battery does changes, or the first after a gap in the data ([gapBefore]). */
@@ -149,6 +151,23 @@ interface HistoryRepository : AutoCloseable {
 
     /** Newest first; from [from] on and only of [kinds] when given. */
     fun events(deviceId: String?, limit: Int, from: Instant? = null, kinds: Set<String>? = null): List<EventRow>
+
+    /** Every battery, as the other of two servers takes it over. */
+    fun syncDevices(): List<SyncDevice>
+
+    /** Batteries removed here, and when. */
+    fun removedDevices(): Map<String, Instant>
+
+    /** At most [limit] readings from [from] on, oldest first. */
+    fun samplesFrom(deviceId: String, from: Instant, limit: Int): List<Sample>
+
+    fun bmsFrom(deviceId: String, from: Instant, limit: Int): List<BmsSample>
+
+    /** At most [limit] events from [from] on, oldest first. */
+    fun eventsFrom(from: Instant, limit: Int): List<EventRow>
+
+    /** Merges the other server's rows, all or nothing; rows already here are skipped. */
+    fun importRows(rows: SyncRows): ImportCount
 
     companion object {
         /**

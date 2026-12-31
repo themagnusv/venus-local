@@ -34,7 +34,15 @@ data class HubConfig(
     val alerts: AlertSettings,
     /** Integration plugins (JARs) to load besides the built-in ones; each reads its own settings. */
     val pluginsDir: java.nio.file.Path? = null,
+    /** A second server for the same batteries (PEER_URL, PEER_SECRET). */
+    val peer: Peer? = null,
+    /** The address that moves between the two servers (SHARED_ADDRESS); the battery and the app use it. */
+    val sharedAddress: String? = null,
 ) {
+    data class Peer(val url: String, val secret: String) {
+        override fun toString() = url
+    }
+
     data class BatteryAddress(val host: String, val port: Int?) {
         /** The network to search when the battery moves: [lanSubnet] or the /24 around [host]. */
         fun subnet(lanSubnet: Subnet?): Subnet? = lanSubnet ?: Subnet.parse("$host/24")
@@ -74,6 +82,8 @@ data class HubConfig(
             // Without a database server, history goes into a SQLite file next to the logs.
             val url = env["DATABASE_URL"]?.takeIf { it.isNotBlank() }
                 ?: "jdbc:sqlite:${env["DATA_DIR"]?.takeIf { it.isNotBlank() } ?: "/data"}/history.db"
+            val peer = peerOf(env["PEER_URL"], env["PEER_SECRET"])
+            require(peer == null || !env["MQTT_BROKER"].isNullOrBlank() && env["CLOUD"] != "0") { "PEER_URL needs MQTT_BROKER: two servers share batteries over the broker only" }
             return HubConfig(
                 databaseUrl = url,
                 databaseUser = env["DATABASE_USER"] ?: "venus",
@@ -94,8 +104,21 @@ data class HubConfig(
                     offlineMinutes = env["ALERT_OFFLINE_MINUTES"]?.toLongOrNull()?.coerceAtLeast(1) ?: 10,
                 ),
                 pluginsDir = java.nio.file.Path.of(env["PLUGINS_DIR"]?.takeIf { it.isNotBlank() } ?: "/plugins"),
+                peer = peer,
+                sharedAddress = env["SHARED_ADDRESS"]?.trim()?.takeIf { it.isNotEmpty() },
             )
         }
+
+        /** Both or neither; a server that thinks it is alone would ask the batteries next to the other one. */
+        fun peerOf(url: String?, secret: String?): Peer? {
+            val address = url?.trim()?.trimEnd('/').orEmpty()
+            if (address.isEmpty() && secret.isNullOrBlank()) return null
+            require(address.startsWith("http://") || address.startsWith("https://")) { "PEER_URL: the other server's address expected, e.g. http://192.168.0.11:8081" }
+            require((secret?.trim()?.length ?: 0) >= MIN_SECRET) { "PEER_SECRET: the same secret on both servers, at least $MIN_SECRET characters" }
+            return Peer(address, secret!!.trim())
+        }
+
+        private const val MIN_SECRET = 16
 
         fun parseBatteries(raw: String?): List<BatteryAddress> = raw.orEmpty()
             .split(',', ' ', ';')

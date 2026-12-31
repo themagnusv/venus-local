@@ -2,7 +2,9 @@ package dev.magnusv.venuslocal.server.hub.setup
 
 import dev.magnusv.venuslocal.server.cloud.CloudActivity
 import dev.magnusv.venuslocal.server.cloud.MqttGateway
+import dev.magnusv.venuslocal.server.cloud.PairRole
 import dev.magnusv.venuslocal.server.hub.db.DeviceRow
+import dev.magnusv.venuslocal.server.hub.peer.PeerLink
 import dev.magnusv.venuslocal.server.hub.setup.SetupCheck.State
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -55,5 +57,18 @@ class SetupCheckTest {
         val findings = SetupCheck(activity, gateway, { listOf(battery) }) { now }.run().associate { it.id to it.state }
         assertEquals(State.Fail, findings["cloud"])
         assertEquals(State.Warn, findings["time"])
+    }
+
+    @Test fun `with the battery on the other server nothing is wrong here`() {
+        val role = PairRole(paired = true)
+        role.peerSays(answeredMillisAgo = 0, winsTie = false)
+        val link = PeerLink.Status("http://192.168.0.11:8081", true, now, "abc", null, false, 20)
+        fun states(link: PeerLink.Status) = SetupCheck(activity, gateway, { listOf(battery) }, role, { link }) { now }.run().associate { it.id to it.state }
+        assertEquals(
+            mapOf("peer" to State.Ok, "cloud" to State.Off, "time" to State.Off, "uploads" to State.Off, "broker" to State.Off, "history" to State.Ok),
+            states(link),
+        )
+        assertEquals(State.Warn, states(link.copy(clockAheadMillis = -9_000))["peer"])
+        assertEquals(State.Fail, states(link.copy(reachable = false, problem = "No answer"))["peer"])
     }
 }

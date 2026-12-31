@@ -2,7 +2,8 @@ name: Install test
 
 # A new user's install on an empty machine: the installer with its defaults and a web password, then
 # a fake battery (tools/fake-battery.py) pointed at the server's DNS. Passes when every setup check is
-# green, the battery is listed in the API and the web password signs in.
+# green, the battery is listed in the API and the web password signs in. After that two empty machines
+# become a pair and one of them loses power (tools/pair-test.sh).
 
 on:
   push:
@@ -38,9 +39,11 @@ jobs:
           docker buildx build --load -t "ghcr.io/$owner/venus-local:latest" -f server/Dockerfile \
             --build-arg GRADLE_JVM_ARGS="-Xmx2g -Dfile.encoding=UTF-8" --build-arg GRADLE_MAX_WORKERS=4 \
             --build-arg KOTLIN_COMPILER_EXECUTION_STRATEGY=daemon .
-          docker buildx build --load -t "ghcr.io/$owner/venus-web:latest" -f web/Dockerfile .
+          docker buildx build --load -t "ghcr.io/$owner/venus-web:latest" -f web/Dockerfile . &
+          docker buildx build --load -t "ghcr.io/$owner/venus-address:1" deploy/address &
+          wait -n; wait -n
       - name: Install with the defaults
-        run: printf '\n\n\n\n\n\n\nsecret-pass-1\nsecret-pass-1\n\n\n\n' | ./deploy/install.sh
+        run: printf '\nsecret-pass-1\nsecret-pass-1\n' | ./deploy/install.sh quick
       - name: A battery appears
         run: |
           # Built first: once it uses the server's DNS, names outside the battery's resolve through
@@ -65,6 +68,8 @@ jobs:
           curl -fsS -H "Authorization: Bearer $token" http://localhost:8080/api/v2/devices | grep -q '"online":true'
           curl -fsS -o /dev/null http://localhost:8081/
           curl -fsS -o /dev/null -H 'Content-Type: application/json' -d '{"secret":"secret-pass-1"}' http://localhost:8081/api/v2/session
+      - name: Two servers
+        run: tools/pair-test.sh
       - name: Logs
         if: always()
         run: |

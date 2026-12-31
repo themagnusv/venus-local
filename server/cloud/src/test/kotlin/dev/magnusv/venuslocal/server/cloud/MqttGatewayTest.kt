@@ -98,4 +98,23 @@ class MqttGatewayTest {
         assertEquals(id, paired.idFor("0A1B2C3DE4F5", knownDevices = 2))
         assertNull(paired.idFor("aabbccddeeff", knownDevices = 2))
     }
+
+    @Test fun `while the battery is on the other server nothing is asked, but one that announces itself is`() {
+        val sent = Collections.synchronizedList(mutableListOf<String>())
+        val role = PairRole(paired = true)
+        lateinit var g: MqttGateway
+        g = MqttGateway(
+            publish = { _, payload -> sent += payload; thread { g.onMessage(answer, status) } },
+            console = {}, pollSeconds = 1, gapMillis = 10, answerMillis = 300, role = role,
+        )
+        role.peerSays(answeredMillisAgo = 1_000, winsTie = false)
+        g.learn(listOf(request, "nonsense"))
+        assertEquals(setOf(id), g.ids)
+        g.start()
+        Thread.sleep(2_500)
+        assertEquals(emptyList<String>(), sent)
+        g.onMessage(request, MqttGateway.POLL)
+        Thread.sleep(1_500)
+        assertTrue(sent.isNotEmpty() && role.active)
+    }
 }

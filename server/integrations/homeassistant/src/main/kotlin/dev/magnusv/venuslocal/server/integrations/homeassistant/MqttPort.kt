@@ -117,7 +117,7 @@ internal class PahoPort(
     }
 
     override fun publish(topic: String, payload: String) {
-        if (!client.isConnected) return
+        if (closed || !client.isConnected) return
         runCatching { client.publish(topic, payload.toByteArray(), 1, true) }
             .onFailure { log("homeassistant: publishing $topic failed: ${it.message}") }
     }
