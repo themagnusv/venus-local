@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Two servers, two brokers, one fake battery and an address that moves: everything a real pair does,
-on this machine in Docker. Needs only Docker and a built server; takes about four minutes.
+on this machine in Docker. Needs only Docker and a built server; takes about seven minutes.
 
-  ./gradlew :server:app:installDist
-  tools/pair-test/pair-test.py [--keep]
+  ./gradlew :server:app:installDist && tools/pair-test/pair-test.py [--keep]
+  tools/pair-test/pair-test.py --server IMAGE --address IMAGE     # built images, as in install-test.yml
+
+A "machine" is a container that owns the network; its server, broker and address container join it, so
+no Docker runs inside Docker. The installer's own steps for a pair: tools/pair-test.sh, by hand before
+a release.
 
 Server A keeps its history in TimescaleDB, server B in SQLite. "Machine off" takes the network away
 and kills the containers, so the battery's connection dies without a goodbye, like in a power cut.
@@ -21,6 +25,7 @@ NAMES = ["eu.hamedata.com", "a40nr6osvmmaw-ats.iot.eu-west-3.amazonaws.com"]
 DEVID = "123456789012345678901234"
 work = Path(tempfile.mkdtemp(prefix="pair-test-"))
 failed = []
+images = {"server": "venus-pair-test-server", "address": "venus-pair-test-address"}
 
 
 def sh(*args, check=True, stdin=None):
@@ -81,7 +86,7 @@ def start_server(s):
     database = ["-e", f"DATABASE_URL=jdbc:postgresql://{DB_IP}:5432/venus", "-e", "DATABASE_PASSWORD=venus"] if s == "a" else []
     run(f"{s}-server", "--network", f"container:{name(s)}", "-v", f"{work}/{s}/data:/data", "-v", f"{work}/{s}/certs:/certs",
         "-e", "TZ=Europe/Kyiv", "-e", "MQTT_PORT=0", "-e", "MQTT_BROKER=tcp://127.0.0.1:1883", "-e", f"LAN_SUBNET={SUBNET}",
-        "-e", f"PEER_URL=http://{IP[other]}:8080", "-e", f"PEER_SECRET={SECRET}", *database, "venus-pair-test-server")
+        "-e", f"PEER_URL=http://{IP[other]}:8080", "-e", f"PEER_SECRET={SECRET}", *database, images["server"])
 
 
 def start_broker(s):
@@ -90,24 +95,31 @@ def start_broker(s):
         "-v", f"{work}/{s}/certs:/certs:ro", "eclipse-mosquitto:2.0.21")
 
 
+def start_address(s):
+    other = "b" if s == "a" else "a"
+    run(f"{s}-address", "--init", "--network", f"container:{name(s)}", "--cap-add", "NET_ADMIN", "--cap-add", "NET_BROADCAST", "--cap-add", "NET_RAW",
+        "-e", f"SHARED_ADDRESS={SHARED}", "-e", f"SERVER_IP={IP[s]}", "-e", f"PEER_URL=http://{IP[other]}:8080", images["address"])
+
+
+def stop_address(s):
+    sh("docker", "stop", name(f"{s}-address"))
+    sh("docker", "rm", name(f"{s}-address"))
+
+
 def machine_on(s):
     run(s, "--network", NET, "--ip", IP[s], "--cap-add", "NET_ADMIN", "alpine:3", "sleep", "infinity")
     start_server(s)
     start_broker(s)
+    start_address(s)
 
 
 def machine_off(s):
     sh("docker", "exec", name(s), "ip", "link", "set", "eth0", "down")
-    sh("docker", "rm", "-f", name(f"{s}-server"), name(f"{s}-broker"), name(s))
+    sh("docker", "rm", "-f", *[name(f"{s}-{part}") for part in ("server", "broker", "address")], name(s))
 
 
-def take_address(s):
-    sh("docker", "exec", name(s), "ip", "addr", "add", f"{SHARED}/24", "dev", "eth0")
-    sh("docker", "exec", name(s), "arping", "-U", "-c", "2", "-I", "eth0", SHARED, check=False)
-
-
-def drop_address(s):
-    sh("docker", "exec", name(s), "ip", "addr", "del", f"{SHARED}/24", "dev", "eth0")
+def holds(s):
+    return f" {SHARED}/" in sh("docker", "exec", name(s), "ip", "-4", "-o", "addr", "show")
 
 
 def active(s):
@@ -144,7 +156,7 @@ def scenario():
     step("Server A has the battery and its history; server B joins with nothing")
     run("db", "--network", NET, "--ip", DB_IP, "-e", "POSTGRES_DB=venus", "-e", "POSTGRES_USER=venus", "-e", "POSTGRES_PASSWORD=venus", "timescale/timescaledb:latest-pg17")
     machine_on("a")
-    take_address("a")
+    until("A holds the shared address", lambda: holds("a"), 120)
     # The very first server has to be listening when a battery announces itself; later ones learn of it from the other.
     until("A listens on its broker", lambda: "recording all topics" in sh("docker", "logs", name("a-server")))
     run("battery", "--network", NET, "--ip", BATTERY_IP, *[f"--add-host={n}:{SHARED}" for n in NAMES], "venus-pair-test-battery")
@@ -156,6 +168,7 @@ def scenario():
     until("B answers", lambda: api("b", "/api/v1/health"))
     until("B has A's whole history", lambda: api("b", "/api/v1/devices")[0]["name"] == "Garage" and not api("b", "/api/v2/server")["peer"]["catchingUp"], 60)
     until("A is active, B isn't", lambda: active("a") and not active("b"), 20)
+    expect("the address stayed on A", holds("a") and not holds("b"))
     upload = json.dumps({"devid": DEVID, "content": "wm=1;ss=home;pw=secret;time=1"}).encode()
     urllib.request.urlopen(urllib.request.Request(f"http://{IP['a']}/external-services/api/v2/devices/backup-configs", data=upload, method="POST", headers={"Content-Type": "application/json"}), timeout=5)
     until("a backup saved on A is on B", lambda: (work / "b/data/backups" / f"{DEVID}.txt").exists() or "pw=secret" in sh("docker", "exec", name("b-server"), "cat", f"/data/backups/{DEVID}.txt"), 5)
@@ -167,15 +180,16 @@ def scenario():
 
     step("A loses power; the address moves to B")
     machine_off("a")
-    take_address("b")
-    until("the battery is on B", lambda: active("b") and last_reading_age("b") < 15, 150)
+    until("the address is on B", lambda: holds("b"), 60)
+    until("the battery is on B", lambda: active("b") and last_reading_age("b") < 15, 300)
     until("B controls it", lambda: api("b", f"/api/v2/devices/{BATTERY}/name", {"name": "Cellar"}, "PUT"), 70)
 
-    step("A comes back, without the address")
+    step("A comes back; the address stays on B")
     machine_on("a")
     until("A answers", lambda: api("a", "/api/v1/health"))
     until("A has what B recorded, and B's new name", lambda: api("a", "/api/v1/devices")[0]["name"] == "Cellar" and last_reading_age("a") < 40, 60)
-    expect("B stays active", active("b") and not active("a"))
+    time.sleep(15)  # long enough for A to claim it, if it did
+    expect("B keeps the address and the battery", holds("b") and not holds("a") and active("b") and not active("a"))
 
     step("Only B's server restarts (an update); the battery stays on B's broker")
     connections = len(battery_log("broker connected"))
@@ -186,9 +200,10 @@ def scenario():
     expect("the battery never reconnected", len(battery_log("broker connected")) == connections)
 
     step("Back to A on purpose: the address moves while both run")
-    drop_address("b")
-    take_address("a")
-    until("the battery is on A", lambda: active("a") and not active("b") and last_reading_age("a") < 15, 150)
+    stop_address("b")
+    until("the address is on A", lambda: holds("a"), 60)
+    start_address("b")
+    until("the battery is on A", lambda: active("a") and not active("b") and last_reading_age("a") < 15, 300)
 
     step("Both lose power and come back together")
     machine_off("a")
@@ -196,8 +211,8 @@ def scenario():
     time.sleep(5)
     machine_on("b")
     machine_on("a")
-    take_address("a")
-    until("the battery is on A again", lambda: active("a") and not active("b") and last_reading_age("a") < 15, 150)
+    until("exactly one holds the address", lambda: holds("a") != holds("b"), 120)
+    until("the battery is on that one", lambda: active("a") == holds("a") and active("b") == holds("b") and holds("a") != holds("b") and last_reading_age("a" if holds("a") else "b") < 15, 300)
     time.sleep(12)
 
     step("What is left")
@@ -216,15 +231,24 @@ def scenario():
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--keep", action="store_true", help="leave the containers running")
+    parser.add_argument("--server", help="a server image, instead of the one built here with installDist")
+    parser.add_argument("--address", help="a venus-address image, instead of building deploy/address")
     args = parser.parse_args()
     cleanup()
-    sh("docker", "build", "-q", "-t", "venus-pair-test-server", "-f", f"{ROOT}/tools/pair-test/Dockerfile.server", str(ROOT))
+    if args.server:
+        images["server"] = args.server
+    else:
+        sh("docker", "build", "-q", "-t", images["server"], "-f", f"{ROOT}/tools/pair-test/Dockerfile.server", str(ROOT))
+    if args.address:
+        images["address"] = args.address
+    else:
+        sh("docker", "build", "-q", "-t", images["address"], f"{ROOT}/deploy/address")
     sh("docker", "build", "-q", "-t", "venus-pair-test-battery", "-f", f"{ROOT}/tools/pair-test/Dockerfile.battery", str(ROOT))
     sh("docker", "network", "create", "--subnet", SUBNET, NET)
     try:
         scenario()
     finally:
-        for part in ("a-server", "b-server", "a-broker", "b-broker", "battery"):
+        for part in ("a-server", "b-server", "a-broker", "b-broker", "a-address", "b-address", "battery"):
             r = subprocess.run(["docker", "logs", name(part)], capture_output=True, text=True)
             Path(work / f"{part}.log").write_text(r.stdout + r.stderr)
         print(f"\nlogs in {work}")

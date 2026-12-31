@@ -2,8 +2,8 @@ name: Install test
 
 # A new user's install on an empty machine: the installer with its defaults and a web password, then
 # a fake battery (tools/fake-battery.py) pointed at the server's DNS. Passes when every setup check is
-# green, the battery is listed in the API and the web password signs in. After that two empty machines
-# become a pair and one of them loses power (tools/pair-test.sh).
+# green, the battery is listed in the API and the web password signs in. After that two servers share a
+# battery through power cuts, returns and an update (tools/pair-test/pair-test.py).
 
 on:
   push:
@@ -69,9 +69,12 @@ jobs:
           curl -fsS -o /dev/null http://localhost:8081/
           curl -fsS -o /dev/null -H 'Content-Type: application/json' -d '{"secret":"secret-pass-1"}' http://localhost:8081/api/v2/session
       - name: Two servers
-        run: tools/pair-test.sh
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          tools/pair-test/pair-test.py --server "ghcr.io/$owner/venus-local:latest" --address "ghcr.io/$owner/venus-address:1"
       - name: Logs
         if: always()
         run: |
           docker compose logs --no-color venus-local | tail -100
           docker logs fake-battery 2>&1 | tail -30 || true
+          tail -n 40 /tmp/pair-test-*/*.log || true

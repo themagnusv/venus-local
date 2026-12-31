@@ -3,6 +3,9 @@
 # setup on the first, "Add a second server", the line it shows on the second. Then a fake battery uses
 # the shared address, the first machine loses power, and the battery has to be on the second.
 #
+# By hand, before a release that changes the installer: it runs Docker inside Docker, which not every
+# machine does well. The takeover itself is tested on every push by tools/pair-test/pair-test.py.
+#
 #   tools/pair-test.sh [IMAGE_TAG]     images venus-local, venus-web (this tag) and venus-address:1 must exist
 #   KEEP=1 leaves the machines running for a look; clean up with: tools/pair-test.sh --clean
 set -euo pipefail
