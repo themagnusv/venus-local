@@ -19,8 +19,9 @@ finish() {
     status=$?
     if [ $status -ne 0 ]; then
         tail -n 40 "$work"/*.log || true
-        for m in vp-a vp-b; do echo "== $m"; docker exec $m sh -c 'docker ps -a; docker logs --tail 25 venus-local-address; docker logs --tail 15 venus-local' 2>&1 || true; done
+        for m in vp-a vp-b; do echo "== $m"; docker exec $m sh -c 'docker ps -a; docker logs --tail 25 venus-local-address; docker logs --tail 12 venus-local-mqtt; docker logs --tail 15 venus-local' 2>&1 || true; done
         docker logs --tail 15 vp-battery 2>&1 || true
+        sudo -n dmesg 2>/dev/null | grep -i 'apparmor="DENIED"' | tail -n 5 || true
     fi
     [ -n "${KEEP:-}" ] || clean
     rm -rf "$work"
