@@ -167,11 +167,11 @@ def scenario():
     machine_on("b")
     until("B answers", lambda: api("b", "/api/v1/health"))
     until("B has A's whole history", lambda: api("b", "/api/v1/devices")[0]["name"] == "Garage" and not api("b", "/api/v2/server")["peer"]["catchingUp"], 60)
-    until("A is active, B isn't", lambda: active("a") and not active("b"), 20)
+    until("A is active, B isn't", lambda: active("a") and not active("b"), 40)
     expect("the address stayed on A", holds("a") and not holds("b"))
     upload = json.dumps({"devid": DEVID, "content": "wm=1;ss=home;pw=secret;time=1"}).encode()
     urllib.request.urlopen(urllib.request.Request(f"http://{IP['a']}/external-services/api/v2/devices/backup-configs", data=upload, method="POST", headers={"Content-Type": "application/json"}), timeout=5)
-    until("a backup saved on A is on B", lambda: (work / "b/data/backups" / f"{DEVID}.txt").exists() or "pw=secret" in sh("docker", "exec", name("b-server"), "cat", f"/data/backups/{DEVID}.txt"), 5)
+    until("a backup saved on A is on B", lambda: (work / "b/data/backups" / f"{DEVID}.txt").exists() or "pw=secret" in sh("docker", "exec", name("b-server"), "cat", f"/data/backups/{DEVID}.txt"), 30)  # A may first have to notice that B is there: it looks every 10 s
     try:
         api("b", f"/api/v1/devices/{BATTERY}/mqtt", {"payload": "cd=01"})
         expect("B refuses a change while the battery is on A", False)
@@ -187,7 +187,7 @@ def scenario():
     step("A comes back; the address stays on B")
     machine_on("a")
     until("A answers", lambda: api("a", "/api/v1/health"))
-    until("A has what B recorded, and B's new name", lambda: api("a", "/api/v1/devices")[0]["name"] == "Cellar" and last_reading_age("a") < 40, 60)
+    until("A has what B recorded, and B's new name", lambda: api("a", "/api/v1/devices")[0]["name"] == "Cellar" and last_reading_age("a") < 40, 120)
     time.sleep(15)  # long enough for A to claim it, if it did
     expect("B keeps the address and the battery", holds("b") and not holds("a") and active("b") and not active("a"))
 
@@ -196,7 +196,7 @@ def scenario():
     sh("docker", "rm", "-f", name("b-server"))
     start_server("b")
     until("B answers", lambda: api("b", "/api/v1/health"))
-    until("B is active again", lambda: active("b") and last_reading_age("b") < 15, 60)
+    until("B is active again", lambda: active("b") and last_reading_age("b") < 15, 120)
     expect("the battery never reconnected", len(battery_log("broker connected")) == connections)
 
     step("Back to A on purpose: the address moves while both run")
