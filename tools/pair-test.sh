@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TAG=${1:-latest}
-OWNER=ghcr.io/themagnusv
+IMAGES=ghcr.io/themagnusv
 NET=venus-pair-test
 A=10.213.77.10 B=10.213.77.11 SHARED=10.213.77.250
 work=$(mktemp -d)
@@ -45,7 +45,7 @@ for m in "vp-a $A" "vp-b $B"; do
     docker run -d --privileged --name "$1" --hostname "$1" --network $NET --ip "$2" -e DOCKER_TLS_CERTDIR= venus-test-machine >/dev/null
 done
 printf 'FROM python:3-alpine\nRUN pip install -q paho-mqtt\n' | docker build -q -t venus-fake-battery - >/dev/null
-docker save "$themagnusv/venus-local:$TAG" "$themagnusv/venus-web:$TAG" $themagnusv/venus-address:1 eclipse-mosquitto:2.0.21 coredns/coredns:1.15.0 -o "$work/images.tar"
+docker save "$IMAGES/venus-local:$TAG" "$IMAGES/venus-web:$TAG" $IMAGES/venus-address:1 eclipse-mosquitto:2.0.21 coredns/coredns:1.15.0 -o "$work/images.tar"
 prepare() {
     wait_for 40 "$1: Docker" docker exec "$1" docker info
     docker exec -i "$1" docker load -q < "$work/images.tar" >/dev/null
@@ -72,7 +72,7 @@ grep -q '\[  ok  \] The other server is reached' "$work/join.log"
 [ "$(docker exec vp-b sed -n 's/^API_TOKEN=//p' /venus/.env)" = "$TOKEN" ]
 [ "$(docker exec vp-a sha256sum /venus/certs/server.p12)" = "$(docker exec vp-b sha256sum /venus/certs/server.p12)" ]
 # The code is used up.
-! docker exec vp-b docker run --rm "$themagnusv/venus-local:$TAG" join "http://$A:8080" "${line##* }" "$B" 2>/dev/null
+! docker exec vp-b docker run --rm "$IMAGES/venus-local:$TAG" join "http://$A:8080" "${line##* }" "$B" 2>/dev/null
 
 step "A battery on the shared address"
 on() { docker exec "$1" ip -4 -o addr show | grep -q " $SHARED/"; }

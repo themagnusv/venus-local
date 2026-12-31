@@ -85,6 +85,8 @@ class PairedCollectorTest {
     @Test fun `the second server needs an address, a real secret and the broker`() {
         val good = mapOf("PEER_URL" to "http://192.168.0.11:8081/", "PEER_SECRET" to "0123456789abcdef", "MQTT_BROKER" to "tcp://mqtt:1883")
         assertEquals("http://192.168.0.11:8081", HubConfig.fromEnvironment(good)!!.peer!!.url)
+        assertEquals(8081, HubConfig.fromEnvironment(good)!!.sharedPort)
+        assertEquals(8080, HubConfig.fromEnvironment(emptyMap())!!.sharedPort)
         assertEquals(null, HubConfig.fromEnvironment(mapOf("PEER_URL" to "", "PEER_SECRET" to ""))!!.peer)
         for (bad in listOf(good - "PEER_SECRET", good - "PEER_URL", good - "MQTT_BROKER", good + ("PEER_SECRET" to "short"), good + ("PEER_URL" to "192.168.0.11"))) {
             assertThrows(IllegalArgumentException::class.java) { HubConfig.fromEnvironment(bad) }

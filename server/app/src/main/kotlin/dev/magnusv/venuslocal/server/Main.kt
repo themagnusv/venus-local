@@ -193,7 +193,7 @@ private fun startHub(
             version = version,
             zone = zone, life = life, repository = repository, dataDir = dataDir,
             cloud = activity, gateway = mqtt, devices = devices, integrations = integrations, rules = rules,
-            setup = SetupCheck(activity, mqtt, repository::devices, role = role, peer = peer?.let { it::status }, shared = config.sharedAddress?.let { SharedAddress(it, config.apiPort) }), logs = recent,
+            setup = SetupCheck(activity, mqtt, repository::devices, role = role, peer = peer?.let { it::status }, shared = config.sharedAddress?.let { SharedAddress(it, config.sharedPort) }), logs = recent,
             // Raw logs exist only with the stand-in cloud.
             serverSettings = settings, rawLogs = activity != null,
             role = role, peer = peer?.let { it::status }, sharedAddress = config.sharedAddress,

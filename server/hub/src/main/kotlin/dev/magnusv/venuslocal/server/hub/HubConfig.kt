@@ -39,6 +39,9 @@ data class HubConfig(
     /** The address that moves between the two servers (SHARED_ADDRESS); the battery and the app use it. */
     val sharedAddress: String? = null,
 ) {
+    /** The API's port on the shared address: the one the two servers find each other on, which can differ from [apiPort] behind a proxy. */
+    val sharedPort: Int get() = peer?.let { java.net.URI(it.url) }?.let { if (it.port > 0) it.port else if (it.scheme == "https") 443 else 80 } ?: apiPort
+
     data class Peer(val url: String, val secret: String) {
         override fun toString() = url
     }
